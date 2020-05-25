@@ -1,0 +1,1 @@
+[[https://n-g-media.com/wp-content/uploads/logoS.png]]
