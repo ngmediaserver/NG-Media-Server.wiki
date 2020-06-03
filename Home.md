@@ -12,4 +12,3 @@ Welcome to the NG Media Server documentation.
 
 [[REST over WebSocket]]
 
-[[Statistics (rtp_streams)]]
