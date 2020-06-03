@@ -1,0 +1,162 @@
+# UCS API Upgrade Guide
+
+This document provides information for migrating from the Web Services API to the [[UCS API]].
+
+## Requests
+ Messages sent by the Client to NG Media Server.
+
+| Command (Web Services)		| operationId				| Method 	| Path										| Remarks
+| ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
+| - 				 			| GetCalls  				| GET   	| /calls    				 				|
+| MAKECALL 				 		| MakeCall					| POST		| /calls									| The call id is now allocated by the server and returned in the Response
+| - 				 			| GetCall					| GET		| /calls/{id}								|
+| CLEARCALL 				 	| ClearCall					| POST		| /calls/{id}/clear							| 
+| - 				 			| AcceptCall				| POST		| /calls/{id}/accept						| The Client is now responsible to accept the call 
+| ANSWERCALL 				 	| AnswerCall				| POST		| /calls/{id}/answer						| 
+| DEFLECTCALL 				 	| DeflectCall				| POST		| /calls/{id}/deflect						| 
+| HOLDCALL 				 		| HoldCall					| POST		| /calls/{id}/hold							| 
+| RETRIEVECALL 				 	| RetrieveCall				| POST		| /calls/{id}/retrieve						| 
+| SINGLESTEPTRANSFERCALL 		| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer			| 
+| TRANSFERCALL 				 	| TransferCall				| POST		| /calls/{id}/transfer						| 
+| ~~REMOTEANSWERCALL?~~ 		| RemoteAnswerCall			| POST		| /calls/{id}/remoteAnswer					| 
+| ~~REMOTEHOLDCALL?~~ 			| RemoteHoldCall			| POST		| /calls/{id}/remoteHold					|
+| ~~REMOTERETRIEVECALL?~~ 		| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve				|
+| - 				 			| GetCallConferences		| GET		| /calls/{id}/conferences					|
+| ADDTOCONF 				 	|AddCallConference			| POST		| /calls/{id}/conferenceAdd					| 
+| REMFROMCONF 				 	|RemoveCallConference		| POST		| /calls/{id}/conferenceRemove				| 
+| - 				 			| GetCallPlayMedias			| GET		| /calls/{id}/playMedias					|
+| PLAY 				 			| StartCallPlayMedia		| POST		| /calls/{id}/playMedias					| 
+| - 				 			| GetCallPlayMedia			| GET		| /calls/{id}/playMedias/{mediaId}			|
+| STOPPLAY 				 		| StopCallPlayMedia			| POST		| /calls/{id}/playMediaStop					| 
+| SETPLAYVOLUME 				| SetVolumeCallPlayMedia	| POST		| /calls/{id}/playMediaSetVolume			|
+| - 				 			| GetCallRecordMedias		| GET		| /calls/{id}/recordMedias					|
+| RECORD 				 		| StartCallRecordMedia		| POST		| /calls/{id}/recordMedias					|
+| - 				 			| GetCallRecordMedia		| GET		| /calls/{id}/recordMedias/{mediaId}		|
+| STOPRECORD 				 	| StopCallRecordMedia		| POST		| /calls/{id}/recordMediaStop				|
+| PAUSERECORD 				 	| PauseCallRecordMedia		| POST		| /calls/{id}/recordMediaPause				|
+| RESUMERECORD 				 	| ResumeCallRecordMedia		| POST		| /calls/{id}/recordMediaResume				|
+| - 				 			| GetCallGenerateDigits		| GET		| /calls/{id}/generateDigits				|
+| SENDDTMF 				 		| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits				|
+| - 				 			| GetCallGenerateDigit		| GET		| /calls/{id}/generateDigits/{digitId}		|
+| - 				 			| StopCallGenerateDigit		| POST		| /calls/{id}/generateDigitStop				|
+| - 				 			| GetCallDetectDigits		| GET		| /calls/{id}/detectDigits					|
+| - 				 			| StartCallDetectDigit		| POST		| /calls/{id}/detectDigits					| The client is now responsible to start DTMF detection on the call
+| - 				 			| GetCallDetectDigit		| GET		| /calls/{id}/detectDigits/{digitId}		|
+| - 				 			| StopCallDetectDigit		| POST		| /calls/{id}/detectDigitStop				|
+| - 				 			| GetCallGenerateTones		| GET		| /calls/{id}/generateTones					|
+| SENDTONE 				 		| StartCallGenerateTone		| POST		| /calls/{id}/generateTones					|
+| - 				 			| GetCallGenerateTone		| GET		| /calls/{id}/generateTones/{toneId}		|
+| STOPSENDTONE			 		| StopCallGenerateTone		| POST		| /calls/{id}/generateToneStop				|
+| - 				 			| GetCallDetectTones		| GET		| /calls/{id}/detectTones					|
+| RECOGNIZETONE					| StartCallDetectTone		| POST		| /calls/{id}/detectTones					|
+| - 				 			| GetCallDetectTone			| GET		| /calls/{id}/detectTones/{toneId}			|
+| STOPRECOGNIZETONE				| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop				|
+| - 				 			| GetCallSynthesizeSpeechs	| GET		| /calls/{id}/synthesizeSpeechs				|
+| SPEAK			 				| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechs				|
+| - 				 			| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeechs/{speechId}	|	
+| STOPSPEAK						| StopCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechStop			|
+| - 				 			| GetCallRecognizeSpeechs	| GET		| /calls/{id}/recognizeSpeechs				|
+| RECOGNIZE						| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs				|
+| - 				 			| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
+| STOPRECOGNIZE					| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop			|
+
+MAKECALL is now a 2 step process: 
+1. The Client sends a request : POST /calls, providing a request id, but without call id
+1. The Client later receives a response, with the matching request id, and with the body containing the call id allocated by the server.
+
+TRACE and STOPTRACE are now part of the /traces collection.
+
+### Responses
+Communications are based on messages exchanged over networks:
+* **Requests** from the Client can send messages to the network.
+* Messages received from the network can deliver **notifications** to the Client.
+
+Typically, a **request** does not need a **response**, because if the request is well-formed, the **response** should be 200 OK. And if the operation canno't complete (because a state changed in the meantime, like remote disconnected), then a **notification** should report the state change.
+
+One exception is **MAKECALL**:
+
+the MAKECALL **request** requires a **response**, because MAKECALL creates a new /call resource on the server, and the response is used to convey the id of the created resource back.
+Also a **response** may be requested with other **requests** for debugging purposes, like in development, but it should not be needed in production.
+
+
+## Notifications
+ Messages sent by NG Media Server to the Client.
+
+| Event (Web Services)			| operationId 				| Method 	| Path										| Remarks
+| ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
+| DIALIN 				 		| MakeCall					| POST		| /calls/									|
+| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: acceptAck }
+| RINGING 	 				 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: accept, State: ringing }
+| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflectAck }
+| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflect }
+| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Incoming call. { Op: answerAck, State: ringing }
+| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Outgoing call. { Op: answer, State: ringing }
+| DISCONNECTED					| ModifyCall				| PATCH		| /calls/{id}								| Cleared localy. { Op: clearAck, State: disconnected, LocalClear: true }
+| DISCONNECTED					| ModifyCall				| PATCH		| /calls/{id}								| Cleared remotely. { Op: clear, State: disconnected, LocalClear: true }
+| HOLDCALLENDED Success:true 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: holdAck, LocalHold: true }
+| HOLDCALLENDED Success:false 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: holdRej }
+| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: hold, RemoteHold: true }
+| RETRIEVECALLENDED Success:true| ModifyCall				| PATCH		| /calls/{id}								| { Op: retrieveAck, LocalHold: false }
+| RETRIEVECALLENDED Success:false| ModifyCall				| PATCH		| /calls/{id}								| { Op: retrieveRej }
+| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: retrieve, RemoteHold: false }
+| TRANSFERCALLENDED Success:true| ModifyCall				| PATCH		| /calls/{id}								| { Op: transferAck }
+| TRANSFERCALLENDED Success:false| ModifyCall				| PATCH		| /calls/{id}								| { Op: transferRej }
+| UPDATE						| ModifyCall				| PATCH		| /calls/{id}								| { Op: transfer }
+| SINGLESTEPTRANSFERCALLENDED Success:true 	| ModifyCall	| PATCH		| /calls/{id}								| { Op: singleStepTransferAck }
+| SINGLESTEPTRANSFERCALLENDED Success:false	| ModifyCall	| PATCH		| /calls/{id}								| { Op: singleStepTransferRej }
+| ~~UPDATE~~					| ModifyCall				| PATCH		| /calls/{id}								| ~~{ Op: singleStepTransfer }~~
+| DTMF				 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: digit }
+| TONE				 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: tone, ... }
+| CALLANALYSIS		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: cpa }
+| LINKDOWN (5.3)	 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkDown, LinkUp: false} 
+| LINKUP (5.3)		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkUp, LinkUp: true}
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}								|
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}/playMedias/{mediaId}			|
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}/recordMedias/{mediaId}		|
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}/generateTones/{toneId}		|
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}/detectTones/{toneId}			|
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	|
+| - 				 			| DeleteCall				| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	|
+
+The PATCH Method notifies that an event occured on the call. The event is provided in the Op parameter. Updated call information (eg State, ...) is provided. 
+
+The DELETE Method notifies that the resource was deleted from the server.
+
+However as the HTTP DELETE message typically has no body, for the widest compatibility, when an event leads to a resource deletion 2 messages are delivered instead of one:
+1. An initial PATCH message is delivered to inform that the resource state changed (eg. disconnected) and with information contained in the body.
+1. A DELETE message follows to inform that the resource was deleted from the server.
+
+## Parameters
+
+Most parameters from the Web Services API were preserved.
+
+Some exceptions:
+* `Caller`/`Called` parameter name prefixes were renamed into `From`/`To` to natively match most recent protocols coming from the web standards (rfcs). The meaning is unchanged.
+* `Number` parameter name postfixes were renamed into `Uri`: the new names and meaning natively match most recent protocols coming from the web standards (rfcs). The meaning evolved from describing a phone Number to describing a Uri. To easily switch from a phone Numbers to a Uri, you can use the "callto" Uri scheme: the phone number 2000 can be expressed as the URL callto:2000. Note that this also perfectly matches numbers with some special characters, like callto:+12345678901 (number with E.164 international prefix), callto:34#2000 (number with a function code interpreted by a PBX or operator), or callto:bob (translated as sip:bob@host with SIP, the host being the remote domain of the trunk used).
+* The `Cause` for CLEARCALL was encoded as a 16-bit hexadecimal number with the format 0x34XX for Q.850 cause and 0x33YY for error protocol layer 1/2/3. It is now a signed integer with positive values representing a Q.850 cause (as a decimal number) and negative values representing other causes.
+
+| Web Services API				| UCS API	 				
+| ----------------------------- | -------------------------
+| 0x3401 			 			| 1
+| 0x3402 			 			| 2
+| ... 				 			| ...
+| 0x347E 			 			| 126
+| 0x347F 			 			| 127
+| 0x3301 			 			| -1
+| 0x3302 			 			| -2
+| 0x3303 			 			| -3
+
+* The `UUI` parameter was renamed into `Uui`. The UUI was encoded as an hexadecimal buffer. The Uui is now a string. The string must contain only characters between 0 and 255; JSON escaping rules are used to encode non printable characters. For example "\u0004Some Info" is used to indicate user information "Some Info" with protocol discriminator 4 (IA5 characters). This is equivalent to hexadecimal buffer 04536F6D6520496E666F.
+* The `Filename` parameter was renamed into `Uri`. 
+* For the MAKECALL request, the `CallId` parameter was renamed into `id`. The `id` is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the id is provided, it must be unique for the calls resources and it must not be a negative number.
+* An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
+* The `Key` parameter (in DTMF notification) was renamed into `Digit`.
+* In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
+* In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead `Cpa` now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Detected` results.
+
+* TODO below:
+* ---- Conference : !!! TO DO !!!
+* --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
+* --- Listen/Subscribe for calls and other events
+* --- Listen/Subscribe for cpa in MakeCall
+
