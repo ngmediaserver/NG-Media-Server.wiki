@@ -2,6 +2,8 @@
 
 Welcome to the NG Media Server documentation.
 
+**This site is under construction.**
+
 ## Table of contents
 
 [[NGMS 6.1]]
