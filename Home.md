@@ -1,8 +1,8 @@
 [[https://n-g-media.com/wp-content/uploads/logoS.png]]
 
-Welcome to the NG Media Server documentation.
-
 **(This site is under construction)**
+
+Welcome to the NG Media Server documentation.
 
 ## Table of contents
 
