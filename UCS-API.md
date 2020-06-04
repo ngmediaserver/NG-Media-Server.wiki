@@ -24,7 +24,7 @@ This document is based on the Open API specifications. It can be viewed and test
 
 **The UCS API must be accessed with the [[REST over WebSocket]] protocol**.
 
-The corresponding WebSocket URL is: wss://localhost:5081/ngms/ucs; replace localhost:5081 with the host name and port of your NG Media Server. Authentication username and password must be passed using the HTTP basic authentication mechanism. When the HTTP basic authentication is not available in an environment, a userinfo parameter may be provided in the URL using the format userinfo=username:password
+The corresponding WebSocket URL is: **[wss://localhost:5081/ngms/ucs](wss://localhost:5081/ngms/ucs)**; replace localhost:5081 with the host name and port of your NG Media Server. Authentication username and password must be passed using the HTTP basic authentication mechanism. When the HTTP basic authentication is not available in an environment, a userinfo parameter may be provided in the URL using the format userinfo=username:password
 
 *Note: the UCS API may be accessed with the HTTP protocol for test purposes (like with Swagger UI). However subscriptions - to receive Notifications - are not supported by the UCS API with the HTTP protocol.*
 
