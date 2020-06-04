@@ -28,11 +28,11 @@ The corresponding WebSocket URL is: **wss://localhost:5081/ngms/ucs**.
 
 Replace localhost:5081 with the host name and port of your NG Media Server. Authentication username and password must be passed using the HTTP basic authentication mechanism. When the HTTP basic authentication is not available in an environment, a userinfo parameter may be provided in the URL using the format userinfo=username:password
 
+The [[UCS API Upgrade Guide]] explains how to upgrade from the Web Services API to the UCS API.
+
 *Note: the UCS API may be accessed with the HTTP protocol for test purposes (like with Swagger UI). However subscriptions - to receive Notifications - are not supported by the UCS API with the HTTP protocol.*
 
 *The UCS API may also be used with the JSON-RPC 2.0 over WebSocket protocol for test purposes (WebSocket TEXT frames are used to transport JSON-RPC 2.0 Requests and Responses objects, JSON-RPC 2.0 methods being based on the Open API operationId). The corresponding WebSocket URL is wss://localhost:5081/ngms/ucs-rpc. This support may be discontinued in a near future.*
-
-The [[UCS API Upgrade Guide]] explains how to upgrade from the Web Services API to the UCS API.
 
 ## UCS API Tester
 The [UCS API Tester](https://ngmediaserver.com/ngmediahub#ucsapitester) web page enables to test calls directly from the UCS API. Based on the [[REST over WebSocket]] protocol, it can also be used as a sample client implementation reference.
