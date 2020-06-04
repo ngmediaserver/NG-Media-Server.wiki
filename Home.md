@@ -1,6 +1,6 @@
 [[https://n-g-media.com/wp-content/uploads/logoS.png]]
 
-**(This site is under construction)**
+**_(This site is under construction)_**
 
 Welcome to the NG Media Server documentation.
 
