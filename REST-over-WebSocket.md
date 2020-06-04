@@ -71,7 +71,7 @@ Compared to REST over HTTP, it provides 3 main enhancements:
   * A request that does not need a response simply provides no "id". The receiving side must not send a response then. This is particularly important with notifications, because often a notification is just informative, and any response to such request is typically ignored.
   * Short names are used (like "body" and "type") and distinction between requests and responses is implicit: requests provide a "method" (and "path") whereas responses provide a "code" (and "text")
   * No initial handshake is necessary.
-* A JSON message is a collection representing the HTTP message. Optionaly, it can also be an array of 1 or more HTTP messages:
+* A JSON message is a collection representing the HTTP message. Optionally, it can also be an array of 1 or more HTTP messages:
   * An array of 0 message MUST not be used. In particular, it is not a valid practice  for KeepAlive, as routing extensions may be added on a per HTTP message level.
   * ??? Several HTTP messages in one JSON messages are not guaranteed to be delivered all together in the same JSON message. A proxy may route some HTTP messages to different locations ???
   * The id sent in the request may be delivered modified to the remote party, like routing information may be appended in the middle. The side receiving the id must not interpret this information considered as opaque; it must simply send a response using the id received. The response delivered to the initiator of the request will contain an id matching the one of the original request; any routing information previously appended must have been removed previously.
