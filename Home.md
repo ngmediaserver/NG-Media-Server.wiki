@@ -2,7 +2,7 @@
 
 Welcome to the NG Media Server documentation.
 
-**This site is under construction.**
+**(This site is under construction)**
 
 ## Table of contents
 
