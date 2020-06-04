@@ -71,7 +71,7 @@ Communications are based on messages exchanged over networks:
 * **Requests** from the Client can send messages to the network.
 * Messages received from the network can deliver **notifications** to the Client.
 
-Typically, a **request** does not need a **response**, because if the request is well-formed, the **response** should be 200 OK. And if the operation canno't complete (because a state changed in the meantime, like remote disconnected), then a **notification** should report the state change.
+Typically, a **request** does not need a **response**, because if the request is well-formed, the **response** should be 200 OK. And if the operation cannot complete (because a state changed in the meantime, like remote disconnected), then a **notification** should report the state change.
 
 One exception is **MAKECALL**:
 
@@ -118,7 +118,7 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | - 				 			| DeleteCall				| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	|
 | - 				 			| DeleteCall				| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	|
 
-The PATCH Method notifies that an event occured on the call. The event is provided in the Op parameter. Updated call information (eg State, ...) is provided. 
+The PATCH Method notifies that an event occurred on the call. The event is provided in the Op parameter. Updated call information (State, ...) is provided. 
 
 The DELETE Method notifies that the resource was deleted from the server.
 
