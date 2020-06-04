@@ -19,7 +19,7 @@ The UCS API is a specific part of the general NG Media Server REST API: it is th
 ## Reference documentation
 The UCS API definition file is based on the [Open API](https://www.openapis.org/) specification.
 
-The latest UCS API documentation can be viewed at https://ngmediaserver.com/ngmsapi.
+The latest UCS API documentation can be viewed at https://ngmediaserver.com/ngmsapi. To view the documentation of the Notifications, go in POST /subscriptions and then click on Callbacks.
 
 The UCS API definition file of your NG Media Server is available at https://localhost:5081/ngms/ws/api.json; replace localhost:5081 with the host name and port of your NG Media Server. The corresponding documentation can be viewed at https://ngmediaserver.com/ngmshub.
 
