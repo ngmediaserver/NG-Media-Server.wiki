@@ -12,16 +12,16 @@ const adminUsername = 'AdministratorUsernameNGMediaServerUI';
 const adminPassword = 'AdministratorPasswordNGMediaServerUI';
 const ngmsHost = 'AdresseIpNgms';
 
-//Notre serveur nodejs C)coute sur le port 3000
+// Notre serveur nodejs C)coute sur le port 3000
 const server = new Hapi.Server({
 	port: 3000,
 });
 
 async function main() {
-	//Démarrage du serveur NodeJS
+	// Démarrage du serveur NodeJS
 	await server.start();
 
-	//Fonction à appeler qui génère le token
+	// Fonction à appeler qui génère le token
 	async function hmacSha1(password, data) {
 		return new Promise((resolve, reject) => {
 			const hmac = crypto.createHmac('sha1', password);
