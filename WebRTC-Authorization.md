@@ -6,8 +6,11 @@ This authorization parameter must be computed on your server.
 
 Here is a sample node.js code computing the authorization parameter:
 
-`
+`This is my sample coede`
 
+Hello
+
+`
 // Sample Code
 const crypto = require('crypto');
 const Hapi = require('hapi');
@@ -19,7 +22,7 @@ const ngmsHost = 'AdresseIpNgms';
 
 // Notre serveur nodejs C)coute sur le port 3000
 const server = new Hapi.Server({
-	port: 3000,
+  port: 3000,
 });
 
 async function main() {
