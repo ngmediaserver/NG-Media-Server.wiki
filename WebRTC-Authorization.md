@@ -2,6 +2,8 @@
 Test
 
 `
+
+// Sample Code
 const crypto = require('crypto');
 const Hapi = require('hapi');
 
