@@ -7,14 +7,6 @@ This authorization parameter must be computed on your server.
 Here is a sample node.js code computing the authorization parameter:
 
 `
-This is my sample code
-
-Going from one line to another line
-`
-
-Hello
-
-`
 // Sample Code
 const crypto = require('crypto');
 const Hapi = require('hapi');
