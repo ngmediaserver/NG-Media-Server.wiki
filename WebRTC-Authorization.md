@@ -1,5 +1,10 @@
+This sample web page shows 
 
-Test
+NG Media Server requests an authorization parameter in order to allow outgoing calls.
+
+This authorization parameter must be computed on your server.
+
+Here is a sample node.js code computing the authorization parameter:
 
 `
 
