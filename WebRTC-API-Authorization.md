@@ -22,35 +22,36 @@ const server = new hapi.Server({
 });
 
 async function main() {
-	// Node.js server starting
-	await server.start();
+  // Node.js server starting
+  await server.start();
 
-	// This function is gnerating the authorization token
-	async function hmacSha1(password, data) {
-		return new Promise((resolve, reject) => {
-			const hmac = crypto.createHmac('sha1', password);
+  // This function is generating the authorization token
+  async function hmacSha1(password, data) {
+    return new Promise((resolve, reject) => {
+      const hmac = crypto.createHmac('sha1', password);
 
-			hmac.on('readable', () => {
-				let hash = hmac.read();
-				if (hash) {
-					resolve(hash.toString('base64'));
-					return;
-				} else {
-					return 'hmac error';
-				}
-			});
+      hmac.on('readable', () => {
+        let hash = hmac.read();
+        if (hash) {
+          resolve(hash.toString('base64'));
+          return;
+        } else {
+          return 'hmac error';
+        }
+      });
 
-			hmac.write(data);
-			hmac.end();
-		});
-	}
+      hmac.write(data);
+      hmac.end();
+    });
+  }
 
 	server.route({
 		method: 'GET',
-		path: '/api/computeAuthorization',  // The client page must call this URL is order to request an authorization parameter
+		path: '/api/computeAuthorization',  // The client page must call this URL is order to get the authorization parameter
 		handler: async (request, reply) => {
 		
-			// Ici en gros on vC)rifie qu'une session est active (que l'utilisation qui fait la requC*te est donc
+			// *** here your code should verify that the client page requesting the authorization token is allowed.
+Ici en gros on vC)rifie qu'une session est active (que l'utilisation qui fait la requC*te est donc
 			// au prC)alable authentifiC), si c'est le cas, on va automatiquement rC)cupC)rer son username dans le from
 			// afin de passer C)galement ce paramC(tres dans la fonction qui va gC)nC)rer notre token
 			var time = new Date().getTime();
