@@ -1,23 +1,23 @@
-This document provides sample code to 
+This document provides sample code to compute an authorization token with the RTC API.
 
-NG Media Server requests an authorization parameter in order to allow outgoing calls.
+NG Media Server requests an authorization parameter in order to allow outgoing calls and to register to receive incoming calls.
 
 This authorization parameter must be computed on your server.
 
-Here is a sample node.js code computing the authorization parameter:
+Here is a sample Node.js code computing the authorization parameter:
 
 ```
 // Sample Code
 const crypto = require('crypto');
-const Hapi = require('hapi');
+const hapi = require('hapi');
 
-// NGMS Infos
-const adminUsername = 'AdministratorUsernameNGMediaServerUI';
-const adminPassword = 'AdministratorPasswordNGMediaServerUI';
-const ngmsHost = 'AdresseIpNgms';
+// The following settings must match those of your NG Media Server
+const ngmsUsername = 'your-ngms-administrator-username';
+const ngmsPassword = 'your-ngms-administrator-password';
+const ngmsHost = 'your-ngms-host-address';
 
-// Notre serveur nodejs C)coute sur le port 3000
-const server = new Hapi.Server({
+// Here this sample Notre serveur nodejs C)coute sur le port 3000
+const server = new hapi.Server({
   port: 3000,
 });
 
@@ -58,9 +58,9 @@ async function main() {
 			if (request.query.to !== undefined) {
 				let data = '\n\n' + request.query.to + '\n\n' + request.query.from + '\n\n\n\n';
 				let expiry = Math.floor(new Date() / 1000) + 10000;
-				let tmpUsername = expiry + ':' + adminUsername;
+				let tmpUsername = expiry + ':' + ngmsUsername;
 
-				const token = await hmacSha1(adminPassword, data + tmpUsername) + ':' + tmpUsername;
+				const token = await hmacSha1(ngmsPassword, data + tmpUsername) + ':' + tmpUsername;
 				return {
 					authorization: token,
 					from: request.query.from,
