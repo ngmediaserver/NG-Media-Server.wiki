@@ -22,7 +22,7 @@ const server = new hapi.Server({
 });
 
 async function main() {
-  // Node.js server is starting
+  // Start the server
   await server.start();
 
   // This function generates the authorization token
