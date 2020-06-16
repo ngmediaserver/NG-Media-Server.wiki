@@ -16,16 +16,16 @@ const ngmsUsername = 'your-ngms-administrator-username';
 const ngmsPassword = 'your-ngms-administrator-password';
 const ngmsHost = 'your-ngms-host-address';
 
-// Here this sample Notre serveur nodejs C)coute sur le port 3000
+// This sample Node.js application server is listening on port 3000
 const server = new hapi.Server({
   port: 3000,
 });
 
 async function main() {
-	// Démarrage du serveur NodeJS
+	// Node.js server starting
 	await server.start();
 
-	// Fonction à appeler qui génère le token
+	// This function is gnerating the authorization token
 	async function hmacSha1(password, data) {
 		return new Promise((resolve, reject) => {
 			const hmac = crypto.createHmac('sha1', password);
@@ -47,7 +47,7 @@ async function main() {
 
 	server.route({
 		method: 'GET',
-		path: '/api/user/authcallagent',  // URL que le client devra contacter pour demander son Token, en passant un "to:'numC)roAappeler'" en paramC(tre
+		path: '/api/computeAuthorization',  // The client page must call this URL is order to request an authorization parameter
 		handler: async (request, reply) => {
 		
 			// Ici en gros on vC)rifie qu'une session est active (que l'utilisation qui fait la requC*te est donc
