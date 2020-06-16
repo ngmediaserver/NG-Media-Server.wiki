@@ -1,4 +1,4 @@
-This sample web page shows 
+This document provides sample code to 
 
 NG Media Server requests an authorization parameter in order to allow outgoing calls.
 
