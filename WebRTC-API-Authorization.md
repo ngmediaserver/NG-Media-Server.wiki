@@ -53,10 +53,9 @@ async function main() {
     // output:
     // - authorization: the authorization parameter to pass in MakeCall or Register.
     // - from (optional): the Caller URI (/number) that should be used. 
-    // Here the from information is useful only when the NG Media Server should receive a Caller URI (/number) 
-    // and if the web page is not aware of this information (for example, this sample may be modified and a user 
-    // that has registered a session with the identifier "johnsmith@localdomain.com" may need to call 
-    // NG Media Server indicating a Caller URI (/number) 3005)
+    // Here a returned from parameter is useful only when this information is not already known by the client page.
+    // For example, the user may have started a session with the identifier "johnsmith@localdomain.com", but when 
+    // making a call, the associated Caller URI (/number) 3005 should be provided to NG Media Server for that user.
     method: 'GET',
     path: '/api/computeAuthorization',
     handler: async (request, reply) => {
