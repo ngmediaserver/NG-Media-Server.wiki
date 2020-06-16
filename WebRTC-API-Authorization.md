@@ -49,19 +49,21 @@ async function main() {
     // The client page must perform a GET on /api/computeAuthorization in order to get the authorization parameter
     // input:
     // - to: the requested called URI (/number)
-    // - from (optional): an optional caller URI (/number)
+    // - from (optional): an optional requested caller URI (/number)
     // output:
     // - authorization: the authorization parameter to pass in MakeCall or Register.
     // - from (optional): the Caller URI (/number) that should be used. 
-    // Here a returned from parameter is useful only when this information is not already known by the client page.
+    // A returned from parameter is needed only when this information is not already known by the client page.
     // For example, the user may have started a session with the identifier "johnsmith@localdomain.com", but when 
     // making a call, the associated Caller URI (/number) 3005 should be provided to NG Media Server for that user.
     method: 'GET',
     path: '/api/computeAuthorization',
     handler: async (request, reply) => {
 		
-      // *** here your code MUST verify that the client page requesting the authorization token is allowed. ***
+      // *** Here your code MUST verify that the client page requesting the authorization token is allowed. ***
       // *** Typically you MAY check that the requests is associated with an active user session. ***
+      // *** An authorization parameter MUST be delivered only if all input parameters are allowed. ***
+      // The authorization parameter signs the input parameters (and the optional output parameter 'from')
 
       var time = new Date().getTime();
       var utcDateNow = new Date(time);
