@@ -1,6 +1,6 @@
 This document provides sample code to compute an authorization token with the RTC API.
 
-NG Media Server requests an authorization parameter in order to allow outgoing calls and to register to receive incoming calls.
+NG Media Server requests an authorization parameter in order to allow outgoing calls and registrations for incoming calls.
 
 This authorization parameter must be computed on your server.
 
