@@ -46,7 +46,7 @@ async function main() {
   }
 
   server.route({
-    // The client page must perform a GET on /api/computeAuthorization in order to get the authorization parameter
+    // With this sample, the client page must performs a GET on /api/computeAuthorization in order to get the authorization parameter
     // input:
     // - to: the requested called URI (/number)
     // - from (optional): an optional requested caller URI (/number)
@@ -66,7 +66,6 @@ async function main() {
       // The authorization parameter signs the input parameters (and the optional output parameter 'from')
 
       var time = new Date().getTime();
-      var utcDateNow = new Date(time);
       if (request.query.to !== undefined) {
         let data = '\n\n' + request.query.to + '\n\n' + request.query.from + '\n\n\n\n';
         let expiry = Math.floor(new Date() / 1000) + 10000;
