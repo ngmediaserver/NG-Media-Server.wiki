@@ -16,7 +16,7 @@ const ngmsUsername = 'your-ngms-administrator-username';
 const ngmsPassword = 'your-ngms-administrator-password';
 const ngmsHost = 'your-ngms-host-address';
 
-// This sample Node.js application server is listening on port 3000
+// This sample is listening on port 3000
 const server = new hapi.Server({
   port: 3000,
 });
