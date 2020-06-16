@@ -14,7 +14,7 @@ const hapi = require('hapi');
 // The following settings must match those of your NG Media Server
 const ngmsUsername = 'your-ngms-administrator-username';
 const ngmsPassword = 'your-ngms-administrator-password';
-const ngmsHost = 'your-ngms-host-address';
+const ngmsHost     = 'your-ngms-host-address';
 
 // This sample is listening on port 3000
 const server = new hapi.Server({
@@ -53,9 +53,9 @@ async function main() {
     // output:
     // - authorization: the authorization parameter to pass in MakeCall or Register.
     // - from (optional): the Caller URI (/number) that should be used. 
-    // A returned from parameter is needed only when this information is not already known by the client page.
-    // For example, the user may have started a session with the identifier "johnsmith@localdomain.com", but when 
-    // making a call, the associated Caller URI (/number) 3005 should be provided to NG Media Server for that user.
+    //   A returned from parameter is needed only when this information is not already known by the client page.
+    //   For example, the user may have started a session with the identifier "johnsmith@localdomain.com", but when 
+    //   making a call, the associated Caller URI (/number) 3005 should be provided to NG Media Server for that user.
     method: 'GET',
     path: '/api/computeAuthorization',
     handler: async (request, reply) => {
