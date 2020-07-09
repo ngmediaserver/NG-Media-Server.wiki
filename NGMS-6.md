@@ -1,10 +1,10 @@
-# NGMS 6.1:
-NGMS 6.1 puts Data at the heart of Audio and Video services:
+# NGMS 6 (RC2):
+NGMS 6 (RC2) puts Data at the heart of Audio and Video services:
 * Data must be widely available
 * Data must be easily accessible
 * Data must be real time
 
-NG Media Server 6.1 is now fully based on a RESTful API managing:
+NG Media Server 6 (RC2) is now fully based on a RESTful API managing:
 * Communications ([[UCS API]])
 * Configuration (Configuration Database)
 * Monitoring (Probe)
@@ -19,8 +19,8 @@ It is the foundation for Cloud Services and Clusters of Servers.
 The [[UCS API]] is the evolution of the Web Services API. It introduces:
 * Messages exchanged using the WebSocket standard
 * Messages encoded using the JSON standard
-* NGMS 6.1 uses a RESTful architecture as the core of the UCS API.
-* NGMS 6.1 uses the OpenAPI specification to describe the UCS API.
+* NGMS 6 uses a RESTful architecture as the core of the UCS API.
+* NGMS 6 uses the OpenAPI specification to describe the UCS API.
 
 The UCS API can be tested online using the UCS API Tester application at https://ngmediaserver.com/ngmediahub/index.html
 
@@ -33,7 +33,7 @@ Third party tools supporting the OpenAPI specification can be used to view the A
   
 ## PBX server functionalities
 
-NGMS 6.1 adds support for specific network-side signaling, enabling NGMS to act as a PBX.
+NGMS 6 adds support for specific network-side signaling, enabling NGMS to act as a PBX.
 
 * **HopCounter**
 (Call Routing).
