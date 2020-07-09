@@ -8,7 +8,7 @@ Welcome to the NG Media Server documentation.
 
 [[WebRTC API Authorization]]
 
-[[NGMS 6.1]]
+[[NGMS 6]]
 
 [[UCS API]]
 
