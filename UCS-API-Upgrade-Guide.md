@@ -154,10 +154,9 @@ Some exceptions:
 * In MAKECALL requests, the `CallAnalysis` parameter was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
 * In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead the `Cpa` parameter now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Cpa` results.
-* In ADDTOCONF requests, the `CallId` and `DataPath` parameters were modified. The main CallId is now part of the path (this change is generic to all requests). The Main DataPath parameter is now available as the only one `DataPath` parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and `DataPath`. The `ListenOnly` parameter is still available.
-* In REMFROMCONF requests, it is now possible to partly remove conference interconnections; in this case, a `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and explicitly indicates the conference interconnections that must be removed.
+* In ADDTOCONF requests, the `CallId` and `DataPath` parameters were modified. The main CallId is now part provided in the Path, as with all other request. The Main DataPath parameter is still available as the optional `DataPath` parameter, but it is now the only DataPath parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and optional `DataPath`. The optional `ListenOnly` parameter is still available.
+* In REMFROMCONF requests, it is now possible to partly remove conference interconnections; in this case, the optional `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and it explicitly indicates the conference interconnections that must be removed.
 
 * TODO below:
-* ---- Conference : ListenOnly !!! TO DO !!!
 * --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
 * --- Listen/Subscribe for calls and other events
