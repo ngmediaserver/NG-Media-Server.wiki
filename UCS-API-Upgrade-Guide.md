@@ -148,7 +148,7 @@ Some exceptions:
 
 * The `UUI` parameter was renamed into `Uui`. The UUI was encoded as an hexadecimal buffer. The Uui is now a string. The string must contain only characters between 0 and 255; JSON escaping rules are used to encode non printable characters. For example "\u0004Some Info" is used to indicate user information "Some Info" with protocol discriminator 4 (IA5 characters). This is equivalent to hexadecimal buffer 04536F6D6520496E666F.
 * The `Filename` parameter was renamed into `Uri`. 
-* For the MAKECALL request, the `CallId` parameter was renamed into `id`. The `id` is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the id is provided, it must be unique for the calls resources and it must not be a negative number.
+* For the MAKECALL request, ~~the `CallId` parameter was renamed into `id`. The `id` is optional and SHOULD not be used (NOT IN FORCE)~~ the `CallId` parameter is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the id is provided, it must be unique for the calls resources and it must not be a negative number.
 * An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
