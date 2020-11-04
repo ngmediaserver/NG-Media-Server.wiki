@@ -175,8 +175,8 @@ Exceptions:
 The UCS API introduces some new capabilities, like to deliver PBX server functionalities.
 
 News:
-* **Call Accept request** (New + Change): incoming calls were automatically accepted with the Web Services API, no action was required. Now incoming calls must be accepted by the application (request POST /calls/{id}/accept). When accepting a call, the caller is notified that the remote was reached - the call is ringing - and a ringback tone is typically received by the caller. Now applications should:
-  * accept incoming calls as soon as the call is reported (notification POST /calls), this is the default behavior
+* **Call Accept request** (New + Change): incoming calls were automatically accepted with the Web Services API, no action was required. Now incoming calls must be accepted by the application (request POST /calls/{id}/accept). When accepting a call, the caller is notified that the remote was reached - the call is ringing - and a ringback tone is typically received by the caller. Now:
+  * by default applications should accept incoming calls as soon as the call is reported (notification POST /calls)
   * when acting as an intermediate element in the call path (like a PBX), call acceptance may be forwarded instead: the incoming call leg may be accepted only once the outgoing call leg is ringing (notification PATCH /calls/{id} with State: ringing)
   * when a call is reported and when the call should be immediately answered or cleared, the call should not need to be accepted then.
 * ToDo: --- **HopCounter**
