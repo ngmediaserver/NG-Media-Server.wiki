@@ -148,14 +148,16 @@ Some exceptions:
 
 * The `UUI` parameter was renamed into `Uui`. The UUI was encoded as an hexadecimal buffer. The Uui is now a string. The string must contain only characters between 0 and 255; JSON escaping rules are used to encode non printable characters. For example "\u0004Some Info" is used to indicate user information "Some Info" with protocol discriminator 4 (IA5 characters). This is equivalent to hexadecimal buffer 04536F6D6520496E666F.
 * The `Filename` parameter was renamed into `Uri`. 
-* The `CallId` parameter (in MAKECALL request) was renamed into `id`. The `id` is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the id is provided, it must be unique for the calls resources and it must not be a negative number. [WARNING: in release 6.1 the name `CallId` MUST be used. After release 6.1 the name `id` SHOULD be used but the name `CallId` is still supported].
+* The `CallId` parameter (in MAKECALL request) was renamed into `id` (after Release 6.1). This call id is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the call id is provided, it must be unique for the calls resources and it must not be a negative number. For compatibility with Release 6.1, the legacy name `CallId` may be used.
 * An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
-* The `CallAnalysis` parameter (in MAKECALL request) was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
+* In MAKECALL requests, the `CallAnalysis` parameter was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
 * In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead the `Cpa` parameter now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Cpa` results.
+* In ADDTOCONF requests, the `CallId` and `DataPath` parameters were modified. The main CallId is now part of the path (this change is generic to all requests). The Main DataPath parameter is now available as the only one `DataPath` parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and `DataPath`. The `ListenOnly` parameter is still available.
+* In REMFROMCONF requests, it is now possible to partly remove conference interconnections; in this case, a `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and explicitly indicates the conference interconnections that must be removed.
 
 * TODO below:
-* ---- Conference : !!! TO DO !!!
+* ---- Conference : ListenOnly !!! TO DO !!!
 * --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
 * --- Listen/Subscribe for calls and other events
