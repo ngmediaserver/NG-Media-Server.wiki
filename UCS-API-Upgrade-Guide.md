@@ -61,7 +61,7 @@ This document provides information for migrating from the Web Services API to th
 | STOPRECOGNIZE					| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop			|
 
 MAKECALL is now a 2 step process: 
-1. The Client sends a request : POST /calls, providing a request id, but without call id
+1. The Client sends a request : POST /calls, providing a request id, but without a call id
 1. The Client later receives a response, with the matching request id, and with the body containing the call id allocated by the server.
 
 TRACE and STOPTRACE are now part of the /traces collection.
@@ -128,9 +128,9 @@ However as the HTTP DELETE message typically has no body, for the widest compati
 
 ## Parameters
 
-Most parameters from the Web Services API were preserved.
+Most parameters from the Web Services API were kept unchanged.
 
-Some exceptions:
+Exceptions:
 * `Caller`/`Called` parameter name prefixes were renamed into `From`/`To` to natively match most recent protocols coming from the web standards (rfcs). The meaning is unchanged.
 * `Number` parameter name postfixes were renamed into `Uri`: the new names and meaning natively match most recent protocols coming from the web standards (rfcs). The meaning evolved from describing a phone Number to describing a Uri. To easily switch from a phone Numbers to a Uri, you can use the "callto" Uri scheme: the phone number 2000 can be expressed as the URL callto:2000. Note that this also perfectly matches numbers with some special characters, like callto:+12345678901 (number with E.164 international prefix), callto:34#2000 (number with a function code interpreted by a PBX or operator), or callto:bob (translated as sip:bob@host with SIP, the host being the remote domain of the trunk used).
 * The `Cause` parameter (in CLEARCALL request) was encoded as a 16-bit hexadecimal number with the format 0x34XX for Q.850 cause and 0x33YY for error protocol layer 1/2/3. It is now a signed integer with positive values representing a Q.850 cause (as a decimal number) and negative values representing other causes.
@@ -167,7 +167,18 @@ Some exceptions:
   ```
   { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
+* ToDo: --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
+* ToDo: --- Listen/Subscribe for calls and other events
 
-* TODO below:
-* --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
-* --- Listen/Subscribe for calls and other events
+## New in the UCS API
+
+The UCS API introduces some new capabilities, like to deliver PBX server functionalities.
+
+News:
+* **accept** (New + Change): incoming calls were automatically accepted with the Web Services API, no action was required. Now incoming calls must be accepted by the application (request POST /calls/{id}/accept). When accepting a call, the caller is notified that the remote was reached and that the call is ringing and a ringback tone is typically generated. Now applications should:
+  * accept incoming calls as soon as the call is reported (notification POST /calls), this is the default behavior
+  * when acting as an intermediate element in the call path (like a PBX), call acceptance may be forwarded instead: the incoming call leg may be accepted only once the outgoing call leg is ringing (notification PATCH /calls/{id} with State: ringing)
+  * when a call is reported and when the call should be immediately answered or cleared, the call should not need to be accepted then.
+* ToDo: --- HopCounter
+* ToDo: --- Call Redirection notification
+* ToDo: --- Call Hold notification
