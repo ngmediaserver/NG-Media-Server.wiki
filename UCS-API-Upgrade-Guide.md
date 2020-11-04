@@ -134,29 +134,39 @@ Some exceptions:
 * `Caller`/`Called` parameter name prefixes were renamed into `From`/`To` to natively match most recent protocols coming from the web standards (rfcs). The meaning is unchanged.
 * `Number` parameter name postfixes were renamed into `Uri`: the new names and meaning natively match most recent protocols coming from the web standards (rfcs). The meaning evolved from describing a phone Number to describing a Uri. To easily switch from a phone Numbers to a Uri, you can use the "callto" Uri scheme: the phone number 2000 can be expressed as the URL callto:2000. Note that this also perfectly matches numbers with some special characters, like callto:+12345678901 (number with E.164 international prefix), callto:34#2000 (number with a function code interpreted by a PBX or operator), or callto:bob (translated as sip:bob@host with SIP, the host being the remote domain of the trunk used).
 * The `Cause` parameter (in CLEARCALL request) was encoded as a 16-bit hexadecimal number with the format 0x34XX for Q.850 cause and 0x33YY for error protocol layer 1/2/3. It is now a signed integer with positive values representing a Q.850 cause (as a decimal number) and negative values representing other causes.
-
-| Web Services API				| UCS API	 				
-| ----------------------------- | -------------------------
-| 0x3401 			 			| 1
-| 0x3402 			 			| 2
-| ... 				 			| ...
-| 0x347E 			 			| 126
-| 0x347F 			 			| 127
-| 0x3301 			 			| -1
-| 0x3302 			 			| -2
-| 0x3303 			 			| -3
+  | Web Services API				| UCS API	 				
+  | ----------------------------- | -------------------------
+  | 0x3401 			 			| 1
+  | 0x3402 			 			| 2
+  | ... 				 			| ...
+  | 0x347E 			 			| 126
+  | 0x347F 			 			| 127
+  | 0x3301 			 			| -1
+  | 0x3302 			 			| -2
+  | 0x3303 			 			| -3
 
 * The `UUI` parameter was renamed into `Uui`. The UUI was encoded as an hexadecimal buffer. The Uui is now a string. The string must contain only characters between 0 and 255; JSON escaping rules are used to encode non printable characters. For example "\u0004Some Info" is used to indicate user information "Some Info" with protocol discriminator 4 (IA5 characters). This is equivalent to hexadecimal buffer 04536F6D6520496E666F.
 * The `Filename` parameter was renamed into `Uri`. 
 * The `CallId` parameter (in MAKECALL request) was renamed into `id` (after Release 6.1). This call id is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the call id is provided, it must be unique for the calls resources and it must not be a negative number. For compatibility with Release 6.1, the legacy name `CallId` may be used.
+  ```
+  { "method":"POST", "path":"/calls", "body":{"ToUri":"callto:2005", "CallId":"myAppGeneratedCallId"} }
+  ```
 * An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
 * In MAKECALL requests, the `CallAnalysis` parameter was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
+  ```
+  { "method":"POST", "path":"/calls", "body":{"ToUri":"callto:2005", "Events":"cp ca"} }
+  ```
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
 * In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead the `Cpa` parameter now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Cpa` results.
 * In ADDTOCONF requests, the `CallId` and `DataPath` parameters were modified. The main CallId is now part provided in the Path, as with all other request. The Main DataPath parameter is still available as the optional `DataPath` parameter, but it is now the only DataPath parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and optional `DataPath`. The optional `ListenOnly` parameter is still available.
+  ```
+  { "method":"POST", "path":"/calls/1/conferenceAdd", "body":{"ListenOnly":true, "Participants":[{"id":"-1"}, {"id":"-2"}]} }
+  ```
 * In REMFROMCONF requests, it is now possible to partly remove conference interconnections; in this case, the optional `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and it explicitly indicates the conference interconnections that must be removed.
-`POST /ngms/ws/calls/1/conferenceRemove { "Participants": [{"id":"-1"}, {"id":"-2"} }`
+  ```
+  { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
+  ```
 
 * TODO below:
 * --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
