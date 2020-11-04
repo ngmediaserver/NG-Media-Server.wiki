@@ -84,7 +84,7 @@ Also a **response** may be requested with other **requests** for debugging purpo
 
 | Event (Web Services)			| operationId 				| Method 	| Path										| Remarks
 | ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
-| DIALIN 				 		| MakeCall					| POST		| /calls/									|
+| DIALIN 				 		| MakeCall					| POST		| /calls									|
 | -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: acceptAck }
 | RINGING 	 				 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: accept, State: ringing }
 | -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflectAck }
@@ -151,6 +151,7 @@ Some exceptions:
 * For the MAKECALL request, the `CallId` parameter was renamed into `id`. The `id` is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the id is provided, it must be unique for the calls resources and it must not be a negative number. [ISSUE: current release (as of 6.1) still use the parameter name `CallId`]
 * An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
+* The `CallAnalysis` parameter (in MAKECALL request) was removed. Instead `Events` now enables to subscribe for `cp` and `ca`. Use values `cp` for Call Progress only, `ca` for Call Analysis only and `cp ca` for both.
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
 * In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead `Cpa` now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Detected` results.
 
