@@ -89,8 +89,8 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | RINGING 	 				 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: accept, State: ringing }
 | -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflectAck }
 | -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflect }
-| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Incoming call. { Op: answerAck, State: ringing }
-| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Outgoing call. { Op: answer, State: ringing }
+| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Incoming call. { Op: answerAck, State: connected }
+| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Outgoing call. { Op: answer, State: connected }
 | DISCONNECTED					| ModifyCall				| PATCH		| /calls/{id}								| Cleared localy. { Op: clearAck, State: disconnected, LocalClear: true }
 | DISCONNECTED					| ModifyCall				| PATCH		| /calls/{id}								| Cleared remotely. { Op: clear, State: disconnected, LocalClear: true }
 | HOLDCALLENDED Success:true 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: holdAck, LocalHold: true }
