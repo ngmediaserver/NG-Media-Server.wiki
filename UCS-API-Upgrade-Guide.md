@@ -105,21 +105,21 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | SINGLESTEPTRANSFERCALLENDED Success:true 	| ModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferAck }
 | SINGLESTEPTRANSFERCALLENDED Success:false	| ModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferRej }
 | ~~UPDATE~~					| ModifyCall	| PATCH		| /calls/{id}					| ~~{ Op: singleStepTransfer }~~
-| DTMF				 		| ModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| {Digit: ... }
-| TONE				 		| ModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| {Tone: ... }
-| CALLANALYSIS		 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: cpa }
-| LINKDOWN (5.3)	 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: linkDown, LinkUp: false} 
-| LINKUP (5.3)		 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: linkUp, LinkUp: true}
+| DTMF				 		| ModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| { Digit: ... }
+| TONE				 		| ModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| { Tone: ... }
+| CALLANALYSIS		 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: cpa }
+| LINKDOWN (5.3)	 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: linkDown, LinkUp: false } 
+| LINKUP (5.3)		 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: linkUp, LinkUp: true }
 | - 				 		| DeleteCall	| DELETE	| /calls/{id}					|
-| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		| {State: completed, Success: ..., Comment: ...}
-| RECORDENDED			 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| {State: completed, Success: ..., Comment: ...}
-| SENDTONEENDED				 	| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		| {State: completed, Success: ..., Comment: ...}
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectTones/{toneId}		| {Success: ..., Comment: ...}
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectDigits/{digitId}		| {Success: ..., Comment: ...}
-| SPEAKENDED			 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| {State: completed, Success: ..., Comment: ...}
-| RECOGNIZEENDED		 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| {State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ...}
+| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		| { State: completed, Success: ..., Comment: ...}
+| RECORDENDED			 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| { State: completed, Success: ..., Comment: ...}
+| SENDTONEENDED				 	| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		| { State: completed, Success: ..., Comment: ...}
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectTones/{toneId}		| { Success: ..., Comment: ...}
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectDigits/{digitId}		| { Success: ..., Comment: ...}
+| SPEAKENDED			 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| { State: completed, Success: ..., Comment: ...}
+| RECOGNIZEENDED		 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ...}
 
-The PATCH Method notifies that an event occurred on the call or a resource of the call. The event is provided in the Op parameter with Path indicating a call. Updated call information (State, ...) is provided. 
+The PATCH Method notifies that an event occurred on the call or a resource of the call. The event is provided in the Op parameter when the Path indicates a call. Updated call information (State, ...) is provided. 
 
 The DELETE Method notifies that the resource was deleted from the server.
 
@@ -168,6 +168,7 @@ Exceptions:
   ```
   { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
+* An optional `State` parameter can be reported on notifications with playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs resources. When not provided, the default assumed value is completed. When completed, this indicates that the operation on the resource is terminated. In future versions other State value may be reported to notify of progress on the resource (like a PATCH may be received with a state indicating queued, active). When the State value is not understood, the other parameters may be ignored.
 * ToDo: --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
 * ToDo: --- Listen/Subscribe for calls and other events
 
