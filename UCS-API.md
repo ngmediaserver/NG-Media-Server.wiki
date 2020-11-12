@@ -1,6 +1,6 @@
 # UCS API
 
-This document provides information about the NG Media Server UCS (Unified Communications Server) API.
+This document provides information about the NG Media Server 6.1 UCS (Unified Communications Server) API.
 
 
 ## Summary
