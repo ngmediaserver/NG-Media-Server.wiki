@@ -1,10 +1,10 @@
-# NGMS 6 (RC2):
-NGMS 6 (RC2) puts Data at the heart of Audio and Video services:
+# NGMS 6.1:
+NGMS 6.1 puts Data at the heart of Audio and Video services:
 * Data must be widely available
 * Data must be easily accessible
 * Data must be real time
 
-NG Media Server 6 (RC2) is now fully based on a RESTful API managing:
+NG Media Server 6.1 is now fully based on a RESTful API managing:
 * Communications ([[UCS API]])
 * Configuration (Configuration Database)
 * Monitoring (Probe)
