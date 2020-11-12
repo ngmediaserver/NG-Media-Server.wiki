@@ -5,7 +5,7 @@ This document provides information for migrating from the Web Services API to th
 ## Requests
  Messages sent by the Client to NG Media Server.
 
-| Command (Web Services)		| operationId				| Method 	| Path										| Remarks
+| Command (Web Services)		| operationId			| Method 	| Path						| Remarks
 | ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
 | - 				 	| GetCalls  			| GET   	| /calls    				 	|
 | MAKECALL 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
@@ -82,41 +82,41 @@ Also a **response** may be requested with other **requests** for debugging purpo
 ## Notifications
  Messages sent by NG Media Server to the Client.
 
-| Event (Web Services)			| operationId 				| Method 	| Path										| Remarks
+| Event (Web Services)				| operationId 	| Method 	| Path						| Remarks
 | ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
-| DIALIN 				 		| MakeCall					| POST		| /calls									|
-| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: acceptAck }
-| RINGING 	 				 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: accept, State: ringing }
-| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflectAck }
-| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: deflect }
-| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Incoming call. { Op: answerAck, State: connected }
-| CONNECTED						| ModifyCall				| PATCH		| /calls/{id}								| Outgoing call. { Op: answer, State: connected }
-| DISCONNECTED					| ModifyCall				| PATCH		| /calls/{id}								| Cleared localy. { Op: clearAck, State: disconnected, LocalClear: true }
-| DISCONNECTED					| ModifyCall				| PATCH		| /calls/{id}								| Cleared remotely. { Op: clear, State: disconnected, LocalClear: true }
-| HOLDCALLENDED Success:true 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: holdAck, LocalHold: true }
-| HOLDCALLENDED Success:false 	| ModifyCall				| PATCH		| /calls/{id}								| { Op: holdRej }
-| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: hold, RemoteHold: true }
-| RETRIEVECALLENDED Success:true| ModifyCall				| PATCH		| /calls/{id}								| { Op: retrieveAck, LocalHold: false }
-| RETRIEVECALLENDED Success:false| ModifyCall				| PATCH		| /calls/{id}								| { Op: retrieveRej }
-| -								| ModifyCall				| PATCH		| /calls/{id}								| { Op: retrieve, RemoteHold: false }
-| TRANSFERCALLENDED Success:true| ModifyCall				| PATCH		| /calls/{id}								| { Op: transferAck }
-| TRANSFERCALLENDED Success:false| ModifyCall				| PATCH		| /calls/{id}								| { Op: transferRej }
-| UPDATE						| ModifyCall				| PATCH		| /calls/{id}								| { Op: transfer }
-| SINGLESTEPTRANSFERCALLENDED Success:true 	| ModifyCall	| PATCH		| /calls/{id}								| { Op: singleStepTransferAck }
-| SINGLESTEPTRANSFERCALLENDED Success:false	| ModifyCall	| PATCH		| /calls/{id}								| { Op: singleStepTransferRej }
-| ~~UPDATE~~					| ModifyCall				| PATCH		| /calls/{id}								| ~~{ Op: singleStepTransfer }~~
-| DTMF				 			| ModifyCall				| PATCH		| /calls/{id}/detectDigits/{digitId}								| {Digit: ... }
-| TONE				 			| ModifyCall				| PATCH		| /calls/{id}/detectTones/{toneId}								| {Tone: ... }
-| CALLANALYSIS		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: cpa }
-| LINKDOWN (5.3)	 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkDown, LinkUp: false} 
-| LINKUP (5.3)		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkUp, LinkUp: true}
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}								|
-| PLAYENDED 				 			| DeleteCall				| DELETE	| /calls/{id}/playMedias/{mediaId}			|
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}/recordMedias/{mediaId}		|
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}/generateTones/{toneId}		|
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}/detectTones/{toneId}			|
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	|
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	|
+| DIALIN 					| MakeCall	| POST		| /calls					|
+| -						| ModifyCall	| PATCH		| /calls/{id}					| { Op: acceptAck }
+| RINGING 	 				| ModifyCall	| PATCH		| /calls/{id}					| { Op: accept, State: ringing }
+| -						| ModifyCall	| PATCH		| /calls/{id}					| { Op: deflectAck }
+| -						| ModifyCall	| PATCH		| /calls/{id}					| { Op: deflect }
+| CONNECTED					| ModifyCall	| PATCH		| /calls/{id}					| Incoming call. { Op: answerAck, State: connected }
+| CONNECTED					| ModifyCall	| PATCH		| /calls/{id}					| Outgoing call. { Op: answer, State: connected }
+| DISCONNECTED					| ModifyCall	| PATCH		| /calls/{id}					| Cleared localy. { Op: clearAck, State: disconnected, LocalClear: true }
+| DISCONNECTED					| ModifyCall	| PATCH		| /calls/{id}					| Cleared remotely. { Op: clear, State: disconnected, LocalClear: true }
+| HOLDCALLENDED Success:true 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: holdAck, LocalHold: true }
+| HOLDCALLENDED Success:false 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: holdRej }
+| -						| ModifyCall	| PATCH		| /calls/{id}					| { Op: hold, RemoteHold: true }
+| RETRIEVECALLENDED Success:true		| ModifyCall	| PATCH		| /calls/{id}					| { Op: retrieveAck, LocalHold: false }
+| RETRIEVECALLENDED Success:false		| ModifyCall	| PATCH		| /calls/{id}					| { Op: retrieveRej }
+| -						| ModifyCall	| PATCH		| /calls/{id}					| { Op: retrieve, RemoteHold: false }
+| TRANSFERCALLENDED Success:true		| ModifyCall	| PATCH		| /calls/{id}					| { Op: transferAck }
+| TRANSFERCALLENDED Success:false		| ModifyCall	| PATCH		| /calls/{id}					| { Op: transferRej }
+| UPDATE					| ModifyCall	| PATCH		| /calls/{id}					| { Op: transfer }
+| SINGLESTEPTRANSFERCALLENDED Success:true 	| ModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferAck }
+| SINGLESTEPTRANSFERCALLENDED Success:false	| ModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferRej }
+| ~~UPDATE~~					| ModifyCall	| PATCH		| /calls/{id}					| ~~{ Op: singleStepTransfer }~~
+| DTMF				 		| ModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| {Digit: ... }
+| TONE				 		| ModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| {Tone: ... }
+| CALLANALYSIS		 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: cpa }
+| LINKDOWN (5.3)	 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: linkDown, LinkUp: false} 
+| LINKUP (5.3)		 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: linkUp, LinkUp: true}
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}					|
+| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		|
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		|
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		|
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectTones/{toneId}		|
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	|
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	|
 
 The PATCH Method notifies that an event occurred on the call. The event is provided in the Op parameter. Updated call information (State, ...) is provided. 
 
