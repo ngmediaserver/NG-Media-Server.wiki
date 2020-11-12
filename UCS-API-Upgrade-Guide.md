@@ -111,12 +111,12 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | LINKDOWN (5.3)	 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: linkDown, LinkUp: false} 
 | LINKUP (5.3)		 			| ModifyCall	| PATCH		| /calls/{id}					| {Op: linkUp, LinkUp: true}
 | - 				 		| DeleteCall	| DELETE	| /calls/{id}					|
-| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		|
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		|
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		|
+| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		| {State: completed, Success: ..., Comment: ...}
+| RECORDENDED			 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| {State: completed, Success: ..., Comment: ...}
+| SENDTONEENDED				 	| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		| {State: completed, Success: ..., Comment: ...}
 | - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectTones/{toneId}		|
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	|
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	|
+| SPEAKENDED			 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| {State: completed, Success: ..., Comment: ...}
+| RECOGNIZEENDED		 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| {State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ...}
 
 The PATCH Method notifies that an event occurred on the call. The event is provided in the Op parameter. Updated call information (State, ...) is provided. 
 
@@ -136,14 +136,14 @@ Exceptions:
 * The `Cause` parameter (in CLEARCALL request) was encoded as a 16-bit hexadecimal number with the format 0x34XX for Q.850 cause and 0x33YY for error protocol layer 1/2/3. It is now a signed integer with positive values representing a Q.850 cause (as a decimal number) and negative values representing other causes.
   | Web Services API				| UCS API	 				
   | ----------------------------- | -------------------------
-  | 0x3401 			 			| 1
-  | 0x3402 			 			| 2
-  | ... 				 			| ...
-  | 0x347E 			 			| 126
-  | 0x347F 			 			| 127
-  | 0x3301 			 			| -1
-  | 0x3302 			 			| -2
-  | 0x3303 			 			| -3
+  | 0x3401 			 		| 1
+  | 0x3402 			 		| 2
+  | ... 				 	| ...
+  | 0x347E 			 		| 126
+  | 0x347F 			 		| 127
+  | 0x3301 			 		| -1
+  | 0x3302 			 		| -2
+  | 0x3303 			 		| -3
 
 * The `UUI` parameter was renamed into `Uui`. The UUI was encoded as an hexadecimal buffer. The Uui is now a string. The string must contain only characters between 0 and 255; JSON escaping rules are used to encode non printable characters. For example "\u0004Some Info" is used to indicate user information "Some Info" with protocol discriminator 4 (IA5 characters). This is equivalent to hexadecimal buffer 04536F6D6520496E666F.
 * The `Filename` parameter was renamed into `Uri`. 
