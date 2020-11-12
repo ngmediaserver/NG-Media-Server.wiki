@@ -105,8 +105,8 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | SINGLESTEPTRANSFERCALLENDED Success:true 	| ModifyCall	| PATCH		| /calls/{id}								| { Op: singleStepTransferAck }
 | SINGLESTEPTRANSFERCALLENDED Success:false	| ModifyCall	| PATCH		| /calls/{id}								| { Op: singleStepTransferRej }
 | ~~UPDATE~~					| ModifyCall				| PATCH		| /calls/{id}								| ~~{ Op: singleStepTransfer }~~
-| DTMF				 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: digit }
-| TONE				 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: tone, ... }
+| DTMF				 			| ModifyCall				| PATCH		| /calls/{id}/detectDigits/{digitId}								| {Digit: "..." }
+| TONE				 			| ModifyCall				| PATCH		| /calls/{id}/detectTones/{toneId}								| {Tone: "..." }
 | CALLANALYSIS		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: cpa }
 | LINKDOWN (5.3)	 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkDown, LinkUp: false} 
 | LINKUP (5.3)		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkUp, LinkUp: true}
