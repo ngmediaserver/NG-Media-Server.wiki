@@ -35,6 +35,7 @@ This document provides information for migrating from the Web Services API to th
 | STOPRECORD 				| StopCallRecordMedia		| POST		| /calls/{id}/recordMediaStop			|
 | PAUSERECORD 				| PauseCallRecordMedia		| POST		| /calls/{id}/recordMediaPause			|
 | RESUMERECORD 				| ResumeCallRecordMedia		| POST		| /calls/{id}/recordMediaResume			|
+| DELETERECORD \*			| -				| -		| -						|
 | - 				 	| GetCallGenerateDigits		| GET		| /calls/{id}/generateDigits			|
 | SENDDTMF 				| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits			|
 | - 				 	| GetCallGenerateDigit		| GET		| /calls/{id}/generateDigits/{digitId}		|
@@ -59,6 +60,18 @@ This document provides information for migrating from the Web Services API to th
 | RECOGNIZE				| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs			|
 | - 				 	| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
 | STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
+| KEEPALIVE \*\*			| -				| -		| -						|
+
+\* : DELETERECORD is currently not supported under the UCS API in this Release 6.1 (it may be added in a next version):
+* Workaround #1: use the Web Services API to perform DELETERECORD.
+* Workaround #2: if the client application is located on the same PC than NG Media Server, the client application may be able to delete recorded files directly.
+
+\*\* : KEEPALIVE is currently not supported under the UCS API:
+* Workaround #1: instead the UCS API is using the Ping/Pong frames of the WebSocket protocol.
+* Workaround #2: the client application can also use a GET /ngms/ws/product to query the version and build of the NG Media Server
+    ```
+    { "method":"GET", "path":"/product", "id": "123" }
+    ```
 
 MAKECALL is now a 2 step process: 
 1. The Client sends a request : POST /calls, providing a request id, but without a call id
