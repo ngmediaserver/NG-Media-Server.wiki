@@ -111,13 +111,13 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | LINKDOWN (5.3)	 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: linkDown, LinkUp: false } 
 | LINKUP (5.3)		 			| ModifyCall	| PATCH		| /calls/{id}					| { Op: linkUp, LinkUp: true }
 | - 				 		| DeleteCall	| DELETE	| /calls/{id}					|
-| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		| { State: completed, Success: ..., Comment: ...}
-| RECORDENDED			 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| { State: completed, Success: ..., Comment: ...}
-| SENDTONEENDED				 	| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		| { State: completed, Success: ..., Comment: ...}
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectTones/{toneId}		| { Success: ..., Comment: ...}
-| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectDigits/{digitId}		| { Success: ..., Comment: ...}
-| SPEAKENDED			 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| { State: completed, Success: ..., Comment: ...}
-| RECOGNIZEENDED		 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ...}
+| PLAYENDED 				 	| DeleteCall	| DELETE	| /calls/{id}/playMedias/{mediaId}		| { State: completed, Success: ..., Comment: ... }
+| RECORDENDED			 		| DeleteCall	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| { State: completed, Success: ..., Comment: ... }
+| SENDTONEENDED				 	| DeleteCall	| DELETE	| /calls/{id}/generateTones/{toneId}		| { State: completed, Success: ..., Comment: ... }
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectTones/{toneId}		| { Success: ..., Comment: ... }
+| - 				 		| DeleteCall	| DELETE	| /calls/{id}/detectDigits/{digitId}		| { Success: ..., Comment: ... }
+| SPEAKENDED			 		| DeleteCall	| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| { State: completed, Success: ..., Comment: ... }
+| RECOGNIZEENDED		 		| DeleteCall	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ... }
 
 The PATCH Method notifies that an event occurred on the call or a resource of the call. The event is provided in the Op parameter when the Path indicates a call. Updated call information (State, ...) is provided. 
 
