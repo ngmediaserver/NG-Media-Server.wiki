@@ -7,58 +7,58 @@ This document provides information for migrating from the Web Services API to th
 
 | Command (Web Services)		| operationId				| Method 	| Path										| Remarks
 | ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
-| - 				 			| GetCalls  				| GET   	| /calls    				 				|
-| MAKECALL 				 		| MakeCall					| POST		| /calls									| The call id is now allocated by the server and returned in the Response
-| - 				 			| GetCall					| GET		| /calls/{id}								|
-| CLEARCALL 				 	| ClearCall					| POST		| /calls/{id}/clear							| 
-| - 				 			| AcceptCall				| POST		| /calls/{id}/accept						| The Client is now responsible to accept the call 
-| ANSWERCALL 				 	| AnswerCall				| POST		| /calls/{id}/answer						| 
-| DEFLECTCALL 				 	| DeflectCall				| POST		| /calls/{id}/deflect						| 
-| HOLDCALL 				 		| HoldCall					| POST		| /calls/{id}/hold							| 
-| RETRIEVECALL 				 	| RetrieveCall				| POST		| /calls/{id}/retrieve						| 
-| SINGLESTEPTRANSFERCALL 		| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer			| 
-| TRANSFERCALL 				 	| TransferCall				| POST		| /calls/{id}/transfer						| 
-| ~~REMOTEANSWERCALL?~~ 		| RemoteAnswerCall			| POST		| /calls/{id}/remoteAnswer					| 
-| ~~REMOTEHOLDCALL?~~ 			| RemoteHoldCall			| POST		| /calls/{id}/remoteHold					|
-| ~~REMOTERETRIEVECALL?~~ 		| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve				|
-| - 				 			| GetCallConferences		| GET		| /calls/{id}/conferences					|
-| ADDTOCONF 				 	|AddCallConference			| POST		| /calls/{id}/conferenceAdd					| 
-| REMFROMCONF 				 	|RemoveCallConference		| POST		| /calls/{id}/conferenceRemove				| 
-| - 				 			| GetCallPlayMedias			| GET		| /calls/{id}/playMedias					|
-| PLAY 				 			| StartCallPlayMedia		| POST		| /calls/{id}/playMedias					| 
-| - 				 			| GetCallPlayMedia			| GET		| /calls/{id}/playMedias/{mediaId}			|
-| STOPPLAY 				 		| StopCallPlayMedia			| POST		| /calls/{id}/playMediaStop					| 
-| SETPLAYVOLUME 				| SetVolumeCallPlayMedia	| POST		| /calls/{id}/playMediaSetVolume			|
-| - 				 			| GetCallRecordMedias		| GET		| /calls/{id}/recordMedias					|
-| RECORD 				 		| StartCallRecordMedia		| POST		| /calls/{id}/recordMedias					|
-| - 				 			| GetCallRecordMedia		| GET		| /calls/{id}/recordMedias/{mediaId}		|
-| STOPRECORD 				 	| StopCallRecordMedia		| POST		| /calls/{id}/recordMediaStop				|
-| PAUSERECORD 				 	| PauseCallRecordMedia		| POST		| /calls/{id}/recordMediaPause				|
-| RESUMERECORD 				 	| ResumeCallRecordMedia		| POST		| /calls/{id}/recordMediaResume				|
-| - 				 			| GetCallGenerateDigits		| GET		| /calls/{id}/generateDigits				|
-| SENDDTMF 				 		| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits				|
-| - 				 			| GetCallGenerateDigit		| GET		| /calls/{id}/generateDigits/{digitId}		|
-| - 				 			| StopCallGenerateDigit		| POST		| /calls/{id}/generateDigitStop				|
-| - 				 			| GetCallDetectDigits		| GET		| /calls/{id}/detectDigits					|
-| - 				 			| StartCallDetectDigit		| POST		| /calls/{id}/detectDigits					| The client is now responsible to start DTMF detection on the call
-| - 				 			| GetCallDetectDigit		| GET		| /calls/{id}/detectDigits/{digitId}		|
-| - 				 			| StopCallDetectDigit		| POST		| /calls/{id}/detectDigitStop				|
-| - 				 			| GetCallGenerateTones		| GET		| /calls/{id}/generateTones					|
-| SENDTONE 				 		| StartCallGenerateTone		| POST		| /calls/{id}/generateTones					|
-| - 				 			| GetCallGenerateTone		| GET		| /calls/{id}/generateTones/{toneId}		|
-| STOPSENDTONE			 		| StopCallGenerateTone		| POST		| /calls/{id}/generateToneStop				|
-| - 				 			| GetCallDetectTones		| GET		| /calls/{id}/detectTones					|
-| RECOGNIZETONE					| StartCallDetectTone		| POST		| /calls/{id}/detectTones					|
-| - 				 			| GetCallDetectTone			| GET		| /calls/{id}/detectTones/{toneId}			|
-| STOPRECOGNIZETONE				| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop				|
-| - 				 			| GetCallSynthesizeSpeechs	| GET		| /calls/{id}/synthesizeSpeechs				|
-| SPEAK			 				| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechs				|
-| - 				 			| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeechs/{speechId}	|	
-| STOPSPEAK						| StopCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechStop			|
-| - 				 			| GetCallRecognizeSpeechs	| GET		| /calls/{id}/recognizeSpeechs				|
-| RECOGNIZE						| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs				|
-| - 				 			| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
-| STOPRECOGNIZE					| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop			|
+| - 				 	| GetCalls  			| GET   	| /calls    				 	|
+| MAKECALL 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
+| - 				 	| GetCall			| GET		| /calls/{id}					|
+| CLEARCALL 				| ClearCall			| POST		| /calls/{id}/clear				| 
+| - 				 	| AcceptCall			| POST		| /calls/{id}/accept				| The Client is now responsible to accept the call 
+| ANSWERCALL 				| AnswerCall			| POST		| /calls/{id}/answer				| 
+| DEFLECTCALL 				| DeflectCall			| POST		| /calls/{id}/deflect				| 
+| HOLDCALL 				| HoldCall			| POST		| /calls/{id}/hold				| 
+| RETRIEVECALL 				| RetrieveCall			| POST		| /calls/{id}/retrieve				| 
+| SINGLESTEPTRANSFERCALL 		| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer		| 
+| TRANSFERCALL 				| TransferCall			| POST		| /calls/{id}/transfer				| 
+| ~~REMOTEANSWERCALL?~~ 		| RemoteAnswerCall		| POST		| /calls/{id}/remoteAnswer			| 
+| ~~REMOTEHOLDCALL?~~ 			| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
+| ~~REMOTERETRIEVECALL?~~ 		| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve			|
+| - 				 	| GetCallConferences		| GET		| /calls/{id}/conferences			|
+| ADDTOCONF 				| AddCallConference		| POST		| /calls/{id}/conferenceAdd			| 
+| REMFROMCONF 				| RemoveCallConference		| POST		| /calls/{id}/conferenceRemove			| 
+| - 				 	| GetCallPlayMedias		| GET		| /calls/{id}/playMedias			|
+| PLAY 				 	| StartCallPlayMedia		| POST		| /calls/{id}/playMedias			| 
+| - 				 	| GetCallPlayMedia		| GET		| /calls/{id}/playMedias/{mediaId}		|
+| STOPPLAY 				| StopCallPlayMedia		| POST		| /calls/{id}/playMediaStop			| 
+| SETPLAYVOLUME 			| SetVolumeCallPlayMedia	| POST		| /calls/{id}/playMediaSetVolume		|
+| - 				 	| GetCallRecordMedias		| GET		| /calls/{id}/recordMedias			|
+| RECORD 				| StartCallRecordMedia		| POST		| /calls/{id}/recordMedias			|
+| - 				 	| GetCallRecordMedia		| GET		| /calls/{id}/recordMedias/{mediaId}		|
+| STOPRECORD 				| StopCallRecordMedia		| POST		| /calls/{id}/recordMediaStop			|
+| PAUSERECORD 				| PauseCallRecordMedia		| POST		| /calls/{id}/recordMediaPause			|
+| RESUMERECORD 				| ResumeCallRecordMedia		| POST		| /calls/{id}/recordMediaResume			|
+| - 				 	| GetCallGenerateDigits		| GET		| /calls/{id}/generateDigits			|
+| SENDDTMF 				| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits			|
+| - 				 	| GetCallGenerateDigit		| GET		| /calls/{id}/generateDigits/{digitId}		|
+| - 				 	| StopCallGenerateDigit		| POST		| /calls/{id}/generateDigitStop			|
+| - 				 	| GetCallDetectDigits		| GET		| /calls/{id}/detectDigits			|
+| - 				 	| StartCallDetectDigit		| POST		| /calls/{id}/detectDigits			| The client is now responsible to start DTMF detection on the call
+| - 				 	| GetCallDetectDigit		| GET		| /calls/{id}/detectDigits/{digitId}		|
+| - 				 	| StopCallDetectDigit		| POST		| /calls/{id}/detectDigitStop			|
+| - 				 	| GetCallGenerateTones		| GET		| /calls/{id}/generateTones			|
+| SENDTONE 				| StartCallGenerateTone		| POST		| /calls/{id}/generateTones			|
+| - 				 	| GetCallGenerateTone		| GET		| /calls/{id}/generateTones/{toneId}		|
+| STOPSENDTONE			 	| StopCallGenerateTone		| POST		| /calls/{id}/generateToneStop			|
+| - 				 	| GetCallDetectTones		| GET		| /calls/{id}/detectTones			|
+| RECOGNIZETONE				| StartCallDetectTone		| POST		| /calls/{id}/detectTones			|
+| - 				 	| GetCallDetectTone		| GET		| /calls/{id}/detectTones/{toneId}		|
+| STOPRECOGNIZETONE			| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop			|
+| - 				 	| GetCallSynthesizeSpeechs	| GET		| /calls/{id}/synthesizeSpeechs			|
+| SPEAK			 		| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechs			|
+| - 				 	| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeechs/{speechId}	|	
+| STOPSPEAK				| StopCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechStop		|
+| - 				 	| GetCallRecognizeSpeechs	| GET		| /calls/{id}/recognizeSpeechs			|
+| RECOGNIZE				| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs			|
+| - 				 	| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
+| STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
 
 MAKECALL is now a 2 step process: 
 1. The Client sends a request : POST /calls, providing a request id, but without a call id
@@ -111,7 +111,7 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | LINKDOWN (5.3)	 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkDown, LinkUp: false} 
 | LINKUP (5.3)		 			| ModifyCall				| PATCH		| /calls/{id}								| {Op: linkUp, LinkUp: true}
 | - 				 			| DeleteCall				| DELETE	| /calls/{id}								|
-| - 				 			| DeleteCall				| DELETE	| /calls/{id}/playMedias/{mediaId}			|
+| PLAYENDED 				 			| DeleteCall				| DELETE	| /calls/{id}/playMedias/{mediaId}			|
 | - 				 			| DeleteCall				| DELETE	| /calls/{id}/recordMedias/{mediaId}		|
 | - 				 			| DeleteCall				| DELETE	| /calls/{id}/generateTones/{toneId}		|
 | - 				 			| DeleteCall				| DELETE	| /calls/{id}/detectTones/{toneId}			|
