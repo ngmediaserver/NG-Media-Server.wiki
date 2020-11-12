@@ -168,7 +168,7 @@ Exceptions:
   ```
   { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
-* An optional `State` parameter can be reported on notifications with playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs resources. When not provided, the default assumed value is completed. When completed, this indicates that the operation on the resource is terminated. In future versions other State value may be reported to notify of progress on the resource (like a PATCH may be received with a state indicating queued, active). When the State value is not understood, the other parameters may be ignored.
+* An optional `State` parameter can be reported on notifications with playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs resources. When not provided, the default assumed value is completed. When completed, this indicates that the operation on the resource is now finished. In future versions other State value may be reported to notify of progress on the resource (like a PATCH may be received with a state indicating queued, started). When the State value is not understood, the other parameters may be ignored.
 * ToDo: --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
 * ToDo: --- Listen/Subscribe for calls and other events
 
