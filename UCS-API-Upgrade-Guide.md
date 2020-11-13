@@ -128,9 +128,12 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | RECORDENDED			 		| onCompleteCallRecordMedia	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| { State: completed, Success: ..., Comment: ... }
 | SENDTONEENDED				 	| onCompleteCallGenerateTone	| DELETE	| /calls/{id}/generateTones/{toneId}		| { State: completed, Success: ..., Comment: ... }
 | - 				 		| onCompleteCallDetectTone	| DELETE	| /calls/{id}/detectTones/{toneId}		| { Success: ..., Comment: ... }
+| - 				 		| ~~onCompleteCallGenerateDigit *~~	| ~~DELETE~~	| ~~/calls/{id}/generateDigits/{digitId}~~		| ~~Not yet implemented in 6.1. { State: completed, Success: ..., Comment: ... }~~
 | - 				 		| onCompleteCallDetectDigit	| DELETE	| /calls/{id}/detectDigits/{digitId}		| { Success: ..., Comment: ... }
 | SPEAKENDED			 		| onCompleteCallSynthesizeSpeech| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| { State: completed, Success: ..., Comment: ... }
 | RECOGNIZEENDED		 		| onCompleteCallRecognizeSpeech	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ... }
+
+* : The onCompleteCallGenerateDigit is not yet implemented in 6.1.
 
 The PATCH Method notifies that an event occurred on the call or a resource of the call. The event is provided in the Op parameter when the Path indicates a call. Updated call information (State, ...) is provided. 
 
