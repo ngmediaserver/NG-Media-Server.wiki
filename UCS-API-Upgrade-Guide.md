@@ -8,7 +8,7 @@ In the UCS API, except for the DELETERECORD and KEEPALIVE, all requests and resp
 In addition, some operations operate on sub resources of the call:
 
   | Sub resources of the call | Multiple sub items support
-  | -----------------------------
+  | ----------------------------- | -------------------
   | /calls/conference		| Yes
   | /calls/playMedias		| Yes
   | /calls/recordMedias		| No
@@ -18,6 +18,7 @@ In addition, some operations operate on sub resources of the call:
   | /calls/detectDigits		| No
   | /calls/synthesizeSpeechs	| (No)
   | /calls/recognizeSpeechs	| (No)
+
 Most call sub resources currently support having only 0 or 1 sub item ; if 1 sub item already exist, creating a new sub item will delete the currently existing one.
 
 ## Requests
