@@ -12,8 +12,8 @@ In addition, some operations operate on sub-collection resources of the call:
 
   | Sub-collection resources | Multiple sub-items support
   | ----------------------------- | -------------------
-  | /calls/conferences		| Yes, each sub-item is a conferenced call
-  | /calls/playMedias		| Yes, each sub-item is a file in the playlist
+  | /calls/conferences		| Yes (each sub-item is a conferenced call)
+  | /calls/playMedias		| Yes (each sub-item is a file in the playlist)
   | /calls/recordMedias		| No
   | /calls/generateTones	| No
   | /calls/detectTones		| No
