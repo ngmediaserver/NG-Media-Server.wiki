@@ -22,7 +22,7 @@ In addition, some operations operate on sub-collection resources of the call:
   | /calls/synthesizeSpeechs	| (No)
   | /calls/recognizeSpeechs	| No
 
-Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeechs)
+Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeechs).
 
 ## Requests
  Messages sent by the Client to NG Media Server.
