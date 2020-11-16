@@ -4,7 +4,7 @@ This document provides information for migrating from the Web Services API to th
 
 ## REST Resources
 
-The UCS API is a REST API which models resources.
+The UCS API is a REST API, therefore it models resources.
 
 Except for the DELETERECORD and KEEPALIVE, all requests and responses manipulate a call resource.
 
