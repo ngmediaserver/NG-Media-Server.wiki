@@ -4,7 +4,7 @@ This document provides information for migrating from the Web Services API to th
 
 ## REST Resources
 
-![Alt text](./https://github.com/ngmediaserver/Images/blob/main/20201115%20REST%20Call.svg)
+![Alt text](https://github.com/ngmediaserver/Images/blob/main/20201115%20REST%20Call.svg)
 <img src="https://github.com/ngmediaserver/Images/blob/main/20201115%20REST%20Call.svg">
 
 The UCS API is a REST API, therefore it models resources.
