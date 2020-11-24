@@ -59,7 +59,7 @@ Most call sub-collection resources currently support having only a Single sub-it
 | STOPRECORD 				| StopCallRecordMedia		| POST		| /calls/{id}/recordMediaStop			|
 | PAUSERECORD 				| PauseCallRecordMedia		| POST		| /calls/{id}/recordMediaPause			|
 | RESUMERECORD 				| ResumeCallRecordMedia		| POST		| /calls/{id}/recordMediaResume			|
-| DELETERECORD \*			| -				| -		| -						|
+| DELETERECORD \*			| DeleteCallRecording		| DELETE	| /call_recordings/{call_recordingId}		|
 | - 				 	| GetCallGenerateDigits		| GET		| /calls/{id}/generateDigits			|
 | SENDDTMF 				| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits			|
 | - 				 	| GetCallGenerateDigit		| GET		| /calls/{id}/generateDigits/{digitId}		|
@@ -86,7 +86,10 @@ Most call sub-collection resources currently support having only a Single sub-it
 | STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
 | KEEPALIVE \*\*			| -				| -		| -						|
 
-\* : DELETERECORD is currently not supported under the UCS API in this Release 6.1 (it may be added in a next version):
+\* : DELETERECORD is supported starting with Release 6.2:
+* The {call_recordingId} holds the URL encoded filename. The "." character must be explicitly URL encoded (%2E).
+
+With Release 6.1:
 * Workaround #1: use the Web Services API to perform DELETERECORD.
 * Workaround #2: if the client application is located on the same PC than NG Media Server, the client application may be able to delete recorded files directly.
 
