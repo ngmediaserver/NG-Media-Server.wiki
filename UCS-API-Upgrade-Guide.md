@@ -69,7 +69,7 @@ Most call sub-collection resources currently support having only a Single sub-it
 | - 				 	| GetCallDetectDigit		| GET		| /calls/{id}/detectDigits/{digitId}		|
 | - 				 	| StopCallDetectDigit		| POST		| /calls/{id}/detectDigitStop			|
 | - 				 	| GetCallGenerateTones		| GET		| /calls/{id}/generateTones			|
-| SENDTONE 				| StartCallGenerateTone		| POST		| /calls/{id}/generateTones			|
+| SENDTONE 				| StartCallGenerateTone		| POST		| /calls/{id}/generateTones			| { id: ..., Tone: ..., Duration: ..., Country: ... }
 | - 				 	| GetCallGenerateTone		| GET		| /calls/{id}/generateTones/{toneId}		|
 | STOPSENDTONE			 	| StopCallGenerateTone		| POST		| /calls/{id}/generateToneStop			|
 | - 				 	| GetCallDetectTones		| GET		| /calls/{id}/detectTones			|
@@ -197,17 +197,41 @@ Exceptions:
   ```
 * An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
-* In MAKECALL requests, the `CallAnalysis` parameter was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
+* The `Tone` parameter (in SENDTONE request) accepts tone names in addition to tone frequency (in hertz).
+  | Tone names
+  | -----------------------------
+  | busy
+  | callWaiting
+  | congestion
+  | ringing
+  | dial
+  | payphoneRecognition
+  | record
+  | ringing
+  | specialInformation
+  | pay
+* The `Country` parameter (in SENDTONE request) was added in Release 6.2. When a tone name is used, the Country parameter enables to generate the tone for the indicated country. This value should be ISO 3166-1 Alpha-2 code or an international phone number of prefix in E.164 format. If the Country parameter is not specified, the default country for the computer applies.
+  | Country format | Example
+  | ---------------|--------------
+  | ISO 3166-1 Alpha-2 code (recommended) | US (United States), GB (United Kingdom), FR (France), DE (Germany), ...
+  | ISO 3166-1 Alpha-3 code is also supported. | USA (United States), GBR (United Kingdom), FRA (France), DEU (Germany), ...
+  | A county name is supported for test purposes only\* | United States, United Kingdom, France, Germany, ...
+  | An international phone number or prefix in E.164 format | +1 (United States\**), +44 (United Kingdom), +33 (France), +49 (Germany), ...
+  
+  \*: County names may use varying spellings, it is not a reliable method for production purposes.
+
+  \**: Numbers in the North American Numbering Plan (NANP) all start with the +1 prefix (the NANP includes the United States, Canada and Caribbean nations). To select the right country, +1 should be followed by the three-digit area code. For example for +1212 is a prefix in the United States (New York), +1416 in Canada (Ontario), +1787 in Puerto Rico, ...
+* In MAKECALL request, the `CallAnalysis` parameter was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
   ```
   { "method":"POST", "path":"/calls", "body":{"ToUri":"callto:2005", "Events":"cp ca"} }
   ```
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
 * In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead the `Cpa` parameter now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Cpa` results.
-* In ADDTOCONF requests, the `CallId` and `DataPath` parameters were modified. The main CallId is now part provided in the Path, as with all other request. The Main DataPath parameter is still available as the optional `DataPath` parameter, but it is now the only DataPath parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and optional `DataPath`. The optional `ListenOnly` parameter is still available.
+* In ADDTOCONF request, the `CallId` and `DataPath` parameters were modified. The main CallId is now part provided in the Path, as with all other request. The Main DataPath parameter is still available as the optional `DataPath` parameter, but it is now the only DataPath parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and optional `DataPath`. The optional `ListenOnly` parameter is still available.
   ```
   { "method":"POST", "path":"/calls/1/conferenceAdd", "body":{"ListenOnly":true, "Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
-* In REMFROMCONF requests, it is now possible to partly remove conference interconnections; in this case, the optional `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and it explicitly indicates the conference interconnections that must be removed.
+* In REMFROMCONF request, it is now possible to partly remove conference interconnections; in this case, the optional `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and it explicitly indicates the conference interconnections that must be removed.
   ```
   { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
