@@ -86,7 +86,7 @@ Most call sub-collection resources currently support having only a Single sub-it
 | STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
 | KEEPALIVE \*\*			| -				| -		| -						|
 
-\* : DELETERECORD is supported starting with Release 6.2:
+\* : DELETERECORD is supported starting with Release 6.1.1:
 * The {call_recordingId} holds the URL encoded filename. The "." character must be explicitly URL encoded (%2E).
 
 With Release 6.1:
