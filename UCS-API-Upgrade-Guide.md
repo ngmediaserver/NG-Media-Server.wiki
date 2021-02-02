@@ -126,7 +126,7 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
 | DIALIN 					| onMakeCall	| POST		| /calls					|
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: acceptAck }
-| RINGING 	 				| onModifyCall	| PATCH		| /calls/{id}					| { Op: accept, State: ringing }
+| RINGING 	 				| onModifyCall	| PATCH		| /calls/{id}					| { Op: accept, State: delivered }
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: deflectAck }
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: deflect }
 | CONNECTED					| onModifyCall	| PATCH		| /calls/{id}					| Incoming call. { Op: answerAck, State: connected }
