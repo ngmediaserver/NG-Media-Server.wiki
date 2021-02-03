@@ -141,10 +141,9 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: retrieve, RemoteHold: false }
 | TRANSFERCALLENDED Success:true		| onModifyCall	| PATCH		| /calls/{id}					| { Op: transferAck }
 | TRANSFERCALLENDED Success:false		| onModifyCall	| PATCH		| /calls/{id}					| { Op: transferRej }
-| UPDATE					| onModifyCall	| PATCH		| /calls/{id}					| { Op: transfer }
 | SINGLESTEPTRANSFERCALLENDED Success:true 	| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferAck }
 | SINGLESTEPTRANSFERCALLENDED Success:false	| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferRej }
-| ~~UPDATE~~					| onModifyCall	| PATCH		| /calls/{id}					| ~~{ Op: singleStepTransfer }~~
+| UPDATE					| onModifyCall	| PATCH		| /calls/{id}					| { Op: transfer }
 | DTMF				 		| onModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| { Digit: ... }
 | TONE				 		| onModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| { Tone: ... }
 | CALLANALYSIS		 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: cpa }
