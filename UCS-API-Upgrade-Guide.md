@@ -157,8 +157,8 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | - 				 		| onCompleteCallDetectTone	| DELETE	| /calls/{id}/detectTones/{toneId}		| { Success: ..., Comment: ... }
 | - 				 		| ~~onCompleteCallGenerateDigit \*~~	| ~~DELETE~~	| ~~/calls/{id}/generateDigits/{digitId}~~		| ~~Not yet implemented in 6.1. { State: completed, Success: ..., Comment: ... }~~
 | - 				 		| onCompleteCallDetectDigit	| DELETE	| /calls/{id}/detectDigits/{digitId}		| { Success: ..., Comment: ... }
-| SPEAKENDED			 		| onCompleteCallSynthesizeSpeech| DELETE	| /calls/{id}/synthesizeSpeech/{speechId}	| { State: completed, Success: ..., Comment: ... }
-| RECOGNIZEENDED		 		| onCompleteCallRecognizeSpeech	| DELETE	| /calls/{id}/recognizeSpeech/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ... }
+| SPEAKENDED			 		| onCompleteCallSynthesizeSpeech| DELETE	| /calls/{id}/synthesizeSpeechs/{speechId}	| { State: completed, Success: ..., Comment: ... }
+| RECOGNIZEENDED		 		| onCompleteCallRecognizeSpeech	| DELETE	| /calls/{id}/recognizeSpeechs/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ... }
 
 \* : The onCompleteCallGenerateDigit is not yet implemented in 6.1.
 
