@@ -1,11 +1,9 @@
 This document provides sample code to compute an authorization token with the RTC API.
 
 NG Media Server requests an authorization parameter in order to allow outgoing calls and registrations for incoming calls.
-The authorization parameter is a signature used to ensure that only trusted operations can be performed.
 
-The authorization parameter can be computed on the server-side or on the client-side.
-In the general case, it MUST be computed on the server-side: this is the case where a single NGMS Username and Password is used to compute authorization token for all users. This case enables to rely on your own user management solution.
-In the very specific case of simple standalone SoftPhones pages, it CAN be computed on the client-side: in this case a specific Username and Password should be used with each Number.
+Typically, the authorization parameter MUST be computed on the server-side: this is the case where a single NGMS Username and Password is used to compute authorization token for all users. This case enables to rely on your own user management solution.
+In the very specific case of simple standalone SoftPhones pages, the authorization parameter CAN be computed on the client-side: in this case a specific Username and Password should be assigned to each Number.
 
 Here is a sample Node.js code computing the authorization parameter:
 
