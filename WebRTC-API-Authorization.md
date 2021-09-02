@@ -14,7 +14,6 @@ const hapi = require('hapi');
 // The following settings must match those of your NG Media Server
 const ngmsUsername = 'your-ngms-administrator-username';
 const ngmsPassword = 'your-ngms-administrator-password';
-const ngmsHost     = 'your-ngms-host-address';
 
 // This sample is listening on port 3000
 const server = new hapi.Server({
