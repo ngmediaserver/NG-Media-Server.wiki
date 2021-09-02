@@ -62,7 +62,7 @@ async function main() {
 
       let paramTo       = request.query.to      ;
 //    let paramFrom     = request.query.from    ;
-      let paramFrom     = undefined; // Here, the from parameter is typically empty or set according to the user logged in this session
+      let paramFrom     = undefined; // Here, the from parameter is typically empty (anonymous) or set according to the user logged in this session
       let paramFromName = request.query.fromName;
       if (paramTo !== undefined) {
         let data = '\n\n' + paramTo + '\n\n' + ((paramFrom === undefined) ? "" : paramFrom) + '\n\n\n\n'; // Warning: in JS an undefined value should be explicitly replaced by "" else it will be replaced by "undefined"
