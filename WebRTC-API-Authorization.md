@@ -25,7 +25,7 @@ async function main() {
   await server.start();
 
   // This function generates the authorization token
-  async function hmacSha1(password, data) {
+  async function hmacSha1(data, password) {
     return new Promise((resolve, reject) => {
       const hmac = crypto.createHmac('sha1', password);
 
@@ -34,7 +34,7 @@ async function main() {
         if (hash) {
           resolve(hash.toString('base64'));
           return;
-        } else {
+        }else{
           return 'hmac error';
         }
       });
@@ -64,18 +64,18 @@ async function main() {
       // *** An authorization parameter MUST be delivered only if all input parameters are allowed. ***
       // The authorization parameter signs the input parameters (and the optional output parameter 'from')
 
-      var time = new Date().getTime();
       if (request.query.to !== undefined) {
         let data = '\n\n' + request.query.to + '\n\n' + request.query.from + '\n\n\n\n';
-        let expiry = (Math.floor(new Date() / 1000) + 10);
+        const validityPeriod = 10;  // In seconds
+        let expiry = (Math.floor(new Date() / 1000) + validityPeriod); // Number of seconds since January 1, 1970
         let tmpUsername = expiry + ':' + ngmsUsername;
 
-        const token = await hmacSha1(ngmsPassword, data + tmpUsername) + ':' + tmpUsername;
+        const authorization = await hmacSha1(data + tmpUsername, ngmsPassword) + ':' + tmpUsername;
         return {
-          authorization: token,
-          from: request.query.from,
+          authorization: authorization,
+//        from: request.query.from,
         }
-      } else {			
+      }else{			
         const err = {
           cause: 1,
           display: "Unallocated (unassigned) number",
