@@ -46,15 +46,11 @@ async function main() {
 
   server.route({
     // With this sample, the client page must performs a GET on /api/computeAuthorization in order to get the authorization parameter
-    // input:
+    // input (query string):
     // - to: the requested called URI (/number)
     // - from (optional): an optional requested caller URI (/number)
-    // output:
+    // output (JSON):
     // - authorization: the authorization parameter to pass in MakeCall or Register.
-    // - from (optional): the Caller URI (/number) that should be used. 
-    //   A returned from parameter is needed only when this information is not already known by the client page.
-    //   For example, the user may have started a session with the identifier "johnsmith@localdomain.com", but when 
-    //   making a call, the associated Caller URI (/number) 3005 should be provided to NG Media Server for that user.
     method: 'GET',
     path: '/api/computeAuthorization',
     handler: async (request, reply) => {
@@ -71,10 +67,7 @@ async function main() {
         let tmpUsername = expiry + ':' + ngmsUsername;
 
         const authorization = await hmacSha1(data + tmpUsername, ngmsPassword) + ':' + tmpUsername;
-        return {
-          authorization: authorization,
-//        from: request.query.from,
-        }
+        return { authorization: authorization }
       }else{			
         const err = {
           cause: 1,
