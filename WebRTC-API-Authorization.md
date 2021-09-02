@@ -50,6 +50,7 @@ async function main() {
   // - from (optional): an optional requested caller URI (/number)
   // output (JSON):
   // - authorization: the authorization parameter to pass in MakeCall or Register.
+  // - from (optional): the from parameter that was used (if any) ; this output parameter is useful if the from parameter is set by the server based on the user session (see below)
   server.route({
     method: 'GET',
     path: '/api/computeAuthorization',
@@ -60,14 +61,16 @@ async function main() {
       // *** An authorization parameter MUST be delivered only if all input parameters are allowed. ***
       // The authorization parameter signs the input parameters
 
-      if (request.query.to !== undefined) {
-        let data = '\n\n' + request.query.to + '\n\n' + request.query.from + '\n\n\n\n';
+      let paramTo   = request.query.to  ;
+      let paramFrom = request.query.from; // Here, the from parameter should rather be set based on the user session
+      if (paramTo !== undefined) {
+        let data = '\n\n' + paramTo + '\n\n' + ((paramFrom === undefined) ? "" : paramFrom) + '\n\n\n\n';
         const validityPeriod = 10;  // In seconds
         let expiry = (Math.floor(new Date() / 1000) + validityPeriod); // Number of seconds since January 1, 1970
         let tmpUsername = expiry + ':' + ngmsUsername;
 
         const authorization = await hmacSha1(data + tmpUsername, ngmsPassword) + ':' + tmpUsername;
-        return { authorization: authorization }
+        return { authorization: authorization, from: paramFrom, }
       }else{			
         const err = {
           cause: 1,
