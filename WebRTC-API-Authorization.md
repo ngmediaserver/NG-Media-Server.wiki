@@ -44,13 +44,13 @@ async function main() {
     });
   }
 
+  // With this sample, the client page must performs a GET on /api/computeAuthorization in order to get the authorization parameter
+  // input (query string):
+  // - to: the requested called URI (/number)
+  // - from (optional): an optional requested caller URI (/number)
+  // output (JSON):
+  // - authorization: the authorization parameter to pass in MakeCall or Register.
   server.route({
-    // With this sample, the client page must performs a GET on /api/computeAuthorization in order to get the authorization parameter
-    // input (query string):
-    // - to: the requested called URI (/number)
-    // - from (optional): an optional requested caller URI (/number)
-    // output (JSON):
-    // - authorization: the authorization parameter to pass in MakeCall or Register.
     method: 'GET',
     path: '/api/computeAuthorization',
     handler: async (request, reply) => {
@@ -58,7 +58,7 @@ async function main() {
       // *** Here your code MUST verify that the client page requesting the authorization token is allowed. ***
       // *** Typically you MAY check that the requests is associated with an active user session. ***
       // *** An authorization parameter MUST be delivered only if all input parameters are allowed. ***
-      // The authorization parameter signs the input parameters (and the optional output parameter 'from')
+      // The authorization parameter signs the input parameters
 
       if (request.query.to !== undefined) {
         let data = '\n\n' + request.query.to + '\n\n' + request.query.from + '\n\n\n\n';
