@@ -47,10 +47,9 @@ async function main() {
   // With this sample, the client page must performs a GET on /api/computeAuthorization in order to get the authorization parameter
   // input (query string):
   // - to: the requested called URI (/number)
-  // - from (optional): an optional requested caller URI (/number)
   // output (JSON):
   // - authorization: the authorization parameter to pass in MakeCall or Register.
-  // - from (optional): the from parameter that was used (if any) ; this output parameter is useful if the from parameter is set by the server based on the user session (see below)
+  // - from (optional): the from parameter that was used (if any) ; see below
   server.route({
     method: 'GET',
     path: '/api/computeAuthorization',
@@ -61,10 +60,12 @@ async function main() {
       // *** An authorization parameter MUST be delivered only if all input parameters are allowed. ***
       // The authorization parameter signs the input parameters
 
-      let paramTo   = request.query.to  ;
-      let paramFrom = request.query.from; // Here, the from parameter should rather be set based on the user session
+      let paramTo       = request.query.to      ;
+//    let paramFrom     = request.query.from    ;
+      let paramFrom     = ""; // Here, the from parameter is typically empty or set according to the user logged in this session
+      let paramFromName = request.query.fromName;
       if (paramTo !== undefined) {
-        let data = '\n\n' + paramTo + '\n\n' + ((paramFrom === undefined) ? "" : paramFrom) + '\n\n\n\n';
+        let data = '\n\n' + paramTo + '\n\n' + paramFrom + '\n\n\n\n'; // Warning: in JS an undefined parameter is replaced by "undefined", not "" ; any undefined parameter should be replaced by ""
         const validityPeriod = 10;  // In seconds
         let expiry = (Math.floor(new Date() / 1000) + validityPeriod); // Number of seconds since January 1, 1970
         let tmpUsername = expiry + ':' + ngmsUsername;
