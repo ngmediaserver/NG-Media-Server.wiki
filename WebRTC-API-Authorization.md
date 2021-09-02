@@ -9,7 +9,7 @@ Here is a sample Node.js code computing the authorization parameter:
 ```javascript
 // Sample Code
 const crypto = require('crypto');
-const hapi = require('hapi');
+const hapi   = require('hapi'  );
 
 // The following settings must match those of your NG Media Server
 const ngmsUsername = 'your-ngms-administrator-username';
