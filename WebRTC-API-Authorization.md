@@ -68,7 +68,7 @@ async function main() {
       var time = new Date().getTime();
       if (request.query.to !== undefined) {
         let data = '\n\n' + request.query.to + '\n\n' + request.query.from + '\n\n\n\n';
-        let expiry = Math.floor(new Date() / 1000) + 10;
+        let expiry = (Math.floor(new Date() / 1000) + 10);
         let tmpUsername = expiry + ':' + ngmsUsername;
 
         const token = await hmacSha1(ngmsPassword, data + tmpUsername) + ':' + tmpUsername;
