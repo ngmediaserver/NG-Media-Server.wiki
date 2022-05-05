@@ -17,7 +17,7 @@ The UCS API enables client applications to manage calls:
 The UCS API is a specific part of the general NG Media Server REST API: it is the "calls" collection of the REST API. 
 
 ## Reference documentation
-The UCS API definition file is based on the [Open API](https://www.openapis.org/) specification.
+The UCS API definition file is based on the [OpenAPI](https://www.openapis.org/) specification.
 
 The latest UCS API documentation can be viewed at https://ngmediaserver.com/ngmsapi. To view the documentation of the Notifications, go in POST /subscriptions and then click on Callbacks.
 
