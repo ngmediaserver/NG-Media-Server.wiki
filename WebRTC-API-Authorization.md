@@ -24,7 +24,7 @@ Input parameters:
   | toName   | string | parameter of makeCall (optional)
   | from     | string | parameter of makeCall
   | fromName | string | parameter of makeCall (optional)
-  | domain   | string | parameter of makeCall (optional)
+  | domain   | string | parameter of makeCall or registerCall (optional)
   | subject  | string | parameter of makeCall (optional)
   | uui      | string | parameter of makeCall (optional)
   | credentialUsername  | string | User computing the authorization - Username
