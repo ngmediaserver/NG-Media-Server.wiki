@@ -23,7 +23,8 @@ Input parameters:
 * fromName (string): parameter of makeCall (optional)
 * domain (string): parameter of makeCall (optional)
 * subject (string): parameter of makeCall (optional)
-* uui (string, optional): parameter of makeCall (optional)
+* uui (string): parameter of makeCall (optional)
+
 * credentialUsername (string): Username of the User computing the authorization
 * credentialPassword (string): Password of the User computing the authorization 
 * credentialTimestamp (number): 
