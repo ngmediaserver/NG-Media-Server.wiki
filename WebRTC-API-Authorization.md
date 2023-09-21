@@ -14,7 +14,7 @@ This feature is designed to help developers validate that their implementation o
 
 In production, the "developer mode" must be disabled; the authorization token must be computed by the software using the RTC API.
 
-POST /rtc_authorization
+`POST /rtc_authorization`
 
 Input parameters:
 
@@ -39,10 +39,8 @@ Output parameters:
 
 Authorization token validity period:
 - At least a credentialTimestamp or a credentialDelay is required.
-- Both parameters are used to compute the authorization token expiry: Expiry = credentialTimestamp + credentialDelay
+- Both parameters are used to compute the authorization token expiry: `Expiry = credentialTimestamp + credentialDelay`
 - The credentialDelay should typically be 15 seconds max.
-
-Both parameters are used to compute
 
 ## Sample Code
 
