@@ -29,7 +29,7 @@ The Username (credentialUsername) and Password (credentialPassword) used must ma
 
 ## Sample Code
 
-Sample source code is available in project [WebRTC-API-Authorization](../../WebRTC-API-Authorization).
+Sample source code is available in project [WebRTC-API-Authorization](https://github.com/ngmediaserver/WebRTC-API-Authorization).
 
 ## Test
 
