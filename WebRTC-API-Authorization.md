@@ -35,7 +35,7 @@ Sample source code is available in project [WebRTC-API-Authorization](https://gi
 
 An authorization token can be generated online: access the Administration UI of the NG Media Server, then go in the API menu (under Advanced), search the rtc_authorization resource and try it out !
 
-## Reference
+## REST API
 
 The REST API provides the rtc_authorization resource enabling to generate reference authorization token for test purposes.
 
