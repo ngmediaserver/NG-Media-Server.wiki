@@ -17,17 +17,17 @@ In production, the "developer mode" must be disabled; the authorization token mu
 POST /rtc_authorization
 
 Input parameters:
-* to (string):
-* toName (string, optional):
-* from (string): 
-* fromName (string, optional):
-* domain (string, optional): 
-* subject (string, optional): 
-* uui (string, optional): 
-* credentialUsername (string): 
-* credentialPassword (string): 
-* credentialTimestamp (string): 
-* credentialDelay (string): 
+* to (string): parameter of makeCall or registerCall
+* toName (string): parameter of makeCall (optional)
+* from (string): parameter of makeCall
+* fromName (string): parameter of makeCall (optional)
+* domain (string): parameter of makeCall (optional)
+* subject (string): parameter of makeCall (optional)
+* uui (string, optional): parameter of makeCall (optional)
+* credentialUsername (string): Username of the User computing the authorization
+* credentialPassword (string): Password of the User computing the authorization 
+* credentialTimestamp (number): 
+* credentialDelay (number): 
 
 
 
