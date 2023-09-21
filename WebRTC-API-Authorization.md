@@ -6,6 +6,10 @@ The authorization parameter is a signature of the parameters used in the outgoin
 
 Softwares based on the RTC API must compute the authorization token. With Version 7, the computation can be performed either on the client side (Web Browser) or the server side (Application Server). With Version 6, it had to be performed on the server side.
 
+## Sample Code
+
+Sample code is available in project [WebRTC-API-Authorization](../WebRTC-API-Authorization).
+
 ## Test
 
 NG Media Server can compute a test authorization token.
