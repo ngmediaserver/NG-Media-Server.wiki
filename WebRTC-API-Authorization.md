@@ -19,7 +19,7 @@ POST /rtc_authorization
 Input parameters:
 
   | Parameter | Type | Description
-  | ----------------------------- | -------------------
+  | --------- | ----- | --------------
   | to       | string | parameter of makeCall or registerCall
   | toName   | string | parameter of makeCall (optional)
   | from     | string | parameter of makeCall
