@@ -31,7 +31,7 @@ The Username (credentialUsername) and Password (credentialPassword) used must ma
 
 Sample source code is available in project [WebRTC-API-Authorization](https://github.com/ngmediaserver/WebRTC-API-Authorization).
 
-## Test
+## REST API (for tests only!)
 
 The REST API enables to compute a test authorization token.
 
