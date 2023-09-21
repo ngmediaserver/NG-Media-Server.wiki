@@ -16,6 +16,22 @@ In production, the "developer mode" must be disabled; the authorization token mu
 
 POST /rtc_authorization
 
+Input parameters:
+* to (string):
+* toName (string, optional):
+* from (string): 
+* fromName (string, optional):
+* domain (string, optional): 
+* subject (string, optional): 
+* uui (string, optional): 
+* credentialUsername (string): 
+* credentialPassword (string): 
+* credentialTimestamp (string): 
+* credentialDelay (string): 
+
+
+
+
 
 ## Sample Code
 
