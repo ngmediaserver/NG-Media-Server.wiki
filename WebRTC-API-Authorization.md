@@ -66,4 +66,4 @@ Authorization token validity period:
 - Both parameters are used to compute the expiry of the authorization: `expiry = credentialTimestamp + credentialDelay`
 - The credentialDelay should typically not be more than 15 seconds.
 
-See the [Online test](#test-section) section for a quick test.
+See the [Online test](#online-test) section for a quick test.
