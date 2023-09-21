@@ -48,10 +48,9 @@ Input parameters:
   | Parameters | Type | Description
   | --------- | ---- | --------------
   | to, toName, from, fromName, domain, subject, uui | string            | parameters of the makeCall or registerCall request
-  | credentialUsername  | string | Username of the User computing the authorization
-  | credentialPassword  | string | Password of the User computing the authorization
-  | credentialTimestamp | number (optional) | Time when requiring the generation of the Authorization token, expressed as the number of seconds elapsed since 00:00:00 UTC, January 1, 1970 (Unix timestamp). When not provisioned by the client, the current server time is used.
-  | credentialDelay     | number            | Delay before the expiry of the Authorization token (optional), expressed in seconds. When not provisioned by the client, zero is used.
+  | credentialUsername, credentialPassword | string | Username and Password of the User computing the authorization
+  | credentialTimestamp | number | Time when the generation of the Authorization token was required, expressed as the number of seconds elapsed since 00:00:00 UTC, January 1, 1970 (Unix timestamp). When not provisioned by the client, the current server time is used.
+  | credentialDelay     | number | Delay before the expiry of the Authorization token (optional), expressed in seconds. When not provisioned by the client, zero is used.
 
 Output parameters:
   | Parameter | Type | Description
@@ -60,5 +59,5 @@ Output parameters:
 
 Authorization token validity period:
 - At least a credentialTimestamp or a credentialDelay is required.
-- Both parameters are used to compute the authorization token expiry: `Expiry = credentialTimestamp + credentialDelay`
+- Both parameters are used to compute the expiry of the authorization: `expiry = credentialTimestamp + credentialDelay`
 - The credentialDelay should typically not be more than 15 seconds.
