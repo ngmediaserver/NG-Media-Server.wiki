@@ -19,7 +19,7 @@ POST /rtc_authorization
 Input parameters:
 
   | Parameter | Type | Description
-  | --------- | ----- | --------------
+  | --------- | ---- | --------------
   | to       | string | parameter of makeCall or registerCall
   | toName   | string | parameter of makeCall (optional)
   | from     | string | parameter of makeCall
@@ -29,13 +29,20 @@ Input parameters:
   | uui      | string | parameter of makeCall (optional)
   | credentialUsername  | string | User computing the authorization - Username
   | credentialPassword  | string | User computing the authorization - Password
-  | credentialTimestamp | number | 
-  | credentialDelay     | number |  
+  | credentialTimestamp | number | Time when requiring the generation of the Authorization token (optional), expressed as the number of seconds elapsed since 00:00:00 UTC, January 1, 1970 (Unix timestamp). When not provisioned by the client, the current server time is used.
+  | credentialDelay     | number | Validity delay of the Authorization token (optional), expressed in seconds. When not provisioned by the client, zero is used.
 
 Output parameters:
   | Parameter | Type | Description
-  | ----------------------------- | -------------------
+  | --------- | ---- | -----------
   | authorization | string | the computed authorization token
+
+Authorization token validity period:
+- At least a credentialTimestamp or a credentialDelay is required.
+- Both parameters are used to compute the authorization token expiry: Expiry = credentialTimestamp + credentialDelay
+- The credentialDelay should typically be 15 seconds max.
+
+Both parameters are used to compute
 
 ## Sample Code
 
