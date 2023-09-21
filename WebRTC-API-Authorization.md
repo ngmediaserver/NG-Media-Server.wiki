@@ -30,7 +30,7 @@ Input parameters:
 * credentialDelay (number): 
 
 Output parameters:
-* authorization (string): the computed authorization toekn
+* authorization (string): the computed authorization token
 
 ## Sample Code
 
