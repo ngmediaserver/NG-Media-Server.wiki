@@ -10,11 +10,11 @@ Softwares based on the RTC API must compute the authorization token. With Versio
 
 NG Media Server can compute an authorization token.
 
-This feature is designed to help developers validate that their implementation of the authorization token computation is valid.
+This feature is designed to help developers validate that their implementation of the authorization token computation is valid. It is available only in "developer mode". To enable the "developer mode", in product.json, add the field "DeveloperMode": true and restart NG Media Server.
 
-But in production, the authorization token must be computed by the software using the RTC API.
+In production, the "developer mode" must be disabled; the authorization token must be computed by the software using the RTC API.
 
-
+POST /rtc_authorization
 
 
 ## Sample Code
