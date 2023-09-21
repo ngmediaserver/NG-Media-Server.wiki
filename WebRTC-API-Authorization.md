@@ -17,20 +17,24 @@ In production, the "developer mode" must be disabled; the authorization token mu
 POST /rtc_authorization
 
 Input parameters:
-* to (string): parameter of makeCall or registerCall
-* toName (string): parameter of makeCall (optional)
-* from (string): parameter of makeCall
-* fromName (string): parameter of makeCall (optional)
-* domain (string): parameter of makeCall (optional)
-* subject (string): parameter of makeCall (optional)
-* uui (string): parameter of makeCall (optional)
-* credentialUsername (string): Username of the User computing the authorization
-* credentialPassword (string): Password of the User computing the authorization 
-* credentialTimestamp (number): 
-* credentialDelay (number): 
+  | Parameter | Type | Description
+  | ----------------------------- | -------------------
+  | to       | string | parameter of makeCall or registerCall
+  | toName   | string | parameter of makeCall (optional)
+  | from     | string | parameter of makeCall
+  | fromName | string | parameter of makeCall (optional)
+  | domain   | string | parameter of makeCall (optional)
+  | subject  | string | parameter of makeCall (optional)
+  | uui      | string | parameter of makeCall (optional)
+  | credentialUsername  | string | User computing the authorization - Username
+  | credentialPassword  | string | User computing the authorization - Password
+  | credentialTimestamp | number | 
+  | credentialDelay     | number |  
 
 Output parameters:
-* authorization (string): the computed authorization token
+  | Parameter | Type | Description
+  | ----------------------------- | -------------------
+  | authorization | string | the computed authorization token
 
 ## Sample Code
 
