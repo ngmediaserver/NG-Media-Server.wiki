@@ -40,7 +40,7 @@ Output parameters:
 Authorization token validity period:
 - At least a credentialTimestamp or a credentialDelay is required.
 - Both parameters are used to compute the authorization token expiry: `Expiry = credentialTimestamp + credentialDelay`
-- The credentialDelay should typically be 15 seconds max.
+- The credentialDelay should typically not be more than 15 seconds.
 
 ## Sample Code
 
