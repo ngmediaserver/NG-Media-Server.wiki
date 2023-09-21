@@ -24,15 +24,13 @@ Input parameters:
 * domain (string): parameter of makeCall (optional)
 * subject (string): parameter of makeCall (optional)
 * uui (string): parameter of makeCall (optional)
-
 * credentialUsername (string): Username of the User computing the authorization
 * credentialPassword (string): Password of the User computing the authorization 
 * credentialTimestamp (number): 
 * credentialDelay (number): 
 
-
-
-
+Output parameters:
+* authorization (string): the computed authorization toekn
 
 ## Sample Code
 
