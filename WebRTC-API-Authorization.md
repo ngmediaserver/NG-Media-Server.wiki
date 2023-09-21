@@ -31,17 +31,19 @@ The Username (credentialUsername) and Password (credentialPassword) used must ma
 
 Sample source code is available in project [WebRTC-API-Authorization](https://github.com/ngmediaserver/WebRTC-API-Authorization).
 
-## Reference (online encoder)
+## Online encoder
 
-The REST API enables to compute a test authorization token.
+An authorization token can be generated online: access the Administration UI of the NG Media Server, then go in the API menu (under Advanced), search the rtc_authorization resource and try it out !
+
+## Reference
+
+The REST API provides the rtc_authorization resource enabling to generate reference authorization token for test purposes.
 
 This feature is designed to help developers validate that their implementation of the authorization token computation is valid. It is available only in developer mode. To enable the developer mode, in product.json, add the field `"DeveloperMode": true` and restart the NG Media Server service.
 
 In production, the developer mode must be disabled and the authorization token must be computed by the software using the RTC API.
 
-An authorization token can be generated online: access the Administration UI of the server, then go in the API menu (Advanced), search the rtc_authorization resource and try it out !
-
-**Reference:**
+Documentation:
 
 `POST /rtc_authorization`
 
