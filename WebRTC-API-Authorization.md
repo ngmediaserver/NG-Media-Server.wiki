@@ -1,8 +1,13 @@
-This document provides sample code to compute an authorization token with the RTC API.
+This document provides information on how to compute and verify an authorization token with the RTC API.
 
 NG Media Server requests an authorization parameter in order to allow outgoing calls and registrations for incoming calls.
 
+Starting with the v7 (SBC
 Typically, the authorization parameter MUST be computed on the server-side: this is the case where a single NGMS Username and Password is used to compute authorization token for all users. This case enables to rely on your own user management solution.
+
+## Sample Code
+
+This document provides sample code to compute an authorization token with the RTC API.
 
 In the very specific case of simple standalone SoftPhones pages, the authorization parameter CAN be computed on the client-side: in this case a specific Username and Password should be assigned to each Number.
 
