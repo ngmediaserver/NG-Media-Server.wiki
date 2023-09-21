@@ -33,7 +33,7 @@ Sample source code is available in project [WebRTC-API-Authorization](https://gi
 
 ## Online test
 
-An authorization token can be generated online: access the Administration UI of the NG Media Server, then go in the API menu (under Advanced), search the rtc_authorization resource and try it out ! See the related API section for more details.
+An authorization token can be generated online: access the Administration UI of the NG Media Server, then go in the API menu (under Advanced), search the rtc_authorization resource and try it out ! See the [API](#api) section for more details.
 
 ## API
 
@@ -66,4 +66,4 @@ Authorization token validity period:
 - Both parameters are used to compute the expiry of the authorization: `expiry = credentialTimestamp + credentialDelay`
 - The credentialDelay should typically not be more than 15 seconds.
 
-See the Online test section for a quick test.
+See the [Online test](#test-section) section for a quick test.
