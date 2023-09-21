@@ -17,6 +17,7 @@ In production, the "developer mode" must be disabled; the authorization token mu
 POST /rtc_authorization
 
 Input parameters:
+
   | Parameter | Type | Description
   | ----------------------------- | -------------------
   | to       | string | parameter of makeCall or registerCall
