@@ -1,6 +1,6 @@
 # UCS API Upgrade Guide
 
-This document provides information for migrating from the Web Services API to the [[UCS API]].
+This document provides information for migrating from the Web Services API (UCS/TEXT) to the [[UCS API]].
 
 ## REST Resources
 
