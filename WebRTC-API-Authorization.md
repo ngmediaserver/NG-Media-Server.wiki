@@ -2,9 +2,30 @@ This document provides information on how to compute an authorization token for 
 
 With WebRTC calls, NG Media Server requests a valid authorization parameter in order to allow outgoing calls and registrations for incoming calls.
 
-The authorization parameter is a signature of the parameters used in the outgoing call or registration request. The signature is based on the user credentials and it has a time limited validity.
-
 Softwares based on the RTC API must compute the authorization token. With Version 7, the computation can be performed either on the client side (Web Browser) or the server side (Application Server). With Version 6, it had to be performed on the server side.
+
+## Algorithm
+
+The authorization parameter is computed as follows:
+```
+The authorization parameter uses a short term credentials algorithm based on the Username (credentialUsername), 
+    the Password (credentialPassword), the data passed to NG Media SBC (data) and an expiry time (expiry):
+
+data = token + LF + domain + LF + to + LF + toName + LF + from + LF + fromName + LF + subject + LF + uui + LF
+
+expiry = time when the authorization must expire, expressed as the number of seconds elapsed since 00:00:00 UTC, January 1, 1970 (Unix timestamp)
+
+temporaryUsername = expiry + ":" + credentialUsername
+
+temporaryPassword = Base-64 encoding of HMAC-SHA1(data + temporaryUsername, credentialPassword)
+
+authorization = temporaryPassword + ":" + temporaryUsername LF = the Line Feed character, 
+    which is ASCII code #10 in decimal and #0A in hexadecimal, 
+    which is represented as \n in many programming languages, including JavaScript, Python, C, Java, PHP, Perl, Go.
+
+The Username (credentialUsername) and Password (credentialPassword) used must match those configured on the Back-End server
+    under BackEndUsername and BackEndPassword respectively (in the general dataset).
+```
 
 ## Sample Code
 
@@ -24,19 +45,13 @@ In production, the developer mode must be disabled; the authorization token must
 
 Input parameters:
 
-  | Parameter | Type | Description
+  | Parameters | Type | Description
   | --------- | ---- | --------------
-  | to       | string            | parameter of makeCall or registerCall
-  | toName   | string (optional) | parameter of makeCall
-  | from     | string            | parameter of makeCall
-  | fromName | string (optional) | parameter of makeCall
-  | domain   | string (optional) | parameter of makeCall or registerCall
-  | subject  | string (optional) | parameter of makeCall
-  | uui      | string (optional) | parameter of makeCall
-  | credentialUsername  | string | User computing the authorization - Username
-  | credentialPassword  | string | User computing the authorization - Password
+  | to, toName, from, fromName, domain, subject, uui | string            | parameters of the makeCall or registerCall request
+  | credentialUsername  | string | Username of the User computing the authorization
+  | credentialPassword  | string | Password of the User computing the authorization
   | credentialTimestamp | number (optional) | Time when requiring the generation of the Authorization token, expressed as the number of seconds elapsed since 00:00:00 UTC, January 1, 1970 (Unix timestamp). When not provisioned by the client, the current server time is used.
-  | credentialDelay     | number            | Validity delay of the Authorization token (optional), expressed in seconds. When not provisioned by the client, zero is used.
+  | credentialDelay     | number            | Delay before the expiry of the Authorization token (optional), expressed in seconds. When not provisioned by the client, zero is used.
 
 Output parameters:
   | Parameter | Type | Description
