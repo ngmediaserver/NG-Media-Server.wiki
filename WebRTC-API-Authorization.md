@@ -31,9 +31,9 @@ The Username (credentialUsername) and Password (credentialPassword) used must ma
 
 Sample source code is available in project [WebRTC-API-Authorization](https://github.com/ngmediaserver/WebRTC-API-Authorization).
 
-## Online encoder
+## Online test
 
-An authorization token can be generated online: access the Administration UI of the NG Media Server, then go in the API menu (under Advanced), search the rtc_authorization resource and try it out !
+An authorization token can be generated online: access the Administration UI of the NG Media Server, then go in the API menu (under Advanced), search the rtc_authorization resource and try it out ! See the [API] below for more details.
 
 ## REST API
 
