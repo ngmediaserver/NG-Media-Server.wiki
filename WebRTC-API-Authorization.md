@@ -1,9 +1,10 @@
-This document provides information on how to compute and verify an authorization token with the RTC API.
+This document provides information on how to compute an authorization token for the RTC API.
 
-NG Media Server requests an authorization parameter in order to allow outgoing calls and registrations for incoming calls.
+With WebRTC calls, NG Media Server requests a valid authorization parameter in order to allow outgoing calls and registrations for incoming calls.
 
-Starting with the v7 (SBC
-Typically, the authorization parameter MUST be computed on the server-side: this is the case where a single NGMS Username and Password is used to compute authorization token for all users. This case enables to rely on your own user management solution.
+Communication softwares based on the RTC API must compute the authorization token.
+
+The authorization token is a time limited signature of the outgoing call or registration parameters based on the user credentials.
 
 ## Sample Code
 
