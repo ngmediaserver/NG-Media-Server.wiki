@@ -2,15 +2,18 @@ This document provides information on how to compute an authorization token for 
 
 With WebRTC calls, NG Media Server requests a valid authorization parameter in order to allow outgoing calls and registrations for incoming calls.
 
-Communication softwares based on the RTC API must compute the authorization token.
+The authorization parameter is a signature of the parameters used in the outgoing call or registration request. The signature is based on the user credentials and it has a time limited validity.
 
-The authorization token is a time limited signature of the outgoing call or registration parameters based on the user credentials.
+Softwares based on the RTC API must compute the authorization token. With Version 7, the computation can be performed either on the client side (Web Browser) or the server side (Application Server). With Version 6, it had to be performed on the server side.
+
+## Test
+
+NG Media Server can compute an authorization token.
+
+This feature is available to developers but must not be used in production: instead in production, the authorization token must be computed by the software using the RTC API.
+
 
 ## Sample Code
-
-This document provides sample code to compute an authorization token with the RTC API.
-
-In the very specific case of simple standalone SoftPhones pages, the authorization parameter CAN be computed on the client-side: in this case a specific Username and Password should be assigned to each Number.
 
 Here is a sample Node.js code computing the authorization parameter:
 
