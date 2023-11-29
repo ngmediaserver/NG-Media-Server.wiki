@@ -1,4 +1,4 @@
-[[https://n-g-media.com/wp-content/uploads/logoS.png]]
+[[https://n-g-media.com/_nuxt/img/logoNGMS.38f9d29.png]]
 
 Welcome to the NG Media Server documentation.
 
