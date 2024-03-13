@@ -14,5 +14,5 @@ Welcome to the NG Media Server documentation.
 
 [[REST over WebSocket]]
 
-[[Multiple Channels Recording]]
+[[Multi-Channel Recording]]
 
