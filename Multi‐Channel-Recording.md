@@ -1,4 +1,4 @@
-# Multi-Channel Call Recording
+# Multi-Channel Call Recording X
 NGMS (7.3+) supports multi-channel call recording, enabling fine and powerful Speech and A.I. processing post calls.
 
 ## Number of channels
