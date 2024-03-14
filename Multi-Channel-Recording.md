@@ -33,16 +33,18 @@ With multiple channels recording, the Channel selection is effective.
 
 * Channel selection - by API:
 
-  When starting a new outgoing call, when accepting or answering an incoming call, an application can indicate the recording channel assigned to the call using the RecordChannel parameter.
+  When making a new outgoing call, when accepting or answering an incoming call, an application can indicate the recording channel assigned to the call using the RecordChannel parameter.
 
-  &gt;&gt; Sample request to create a new outgoing call using the recording channel #1:
+  &gt;&gt; Sample requests indicating to use the recording channel #1 on make call, accept call and answer call:
   ```
   { "method":"POST", "path":"/calls", "body": { "ToUri":"callto:2001", "RecordChannel":1 } }
+  { "method":"POST", "path":"/calls/{callId}/accept", "body": { "RecordChannel":1 } }
+  { "method":"POST", "path":"/calls/{callId}/answer", "body": { "RecordChannel":1 } }
   ```
 
   The recording channel can also be changed at any time, with a recordMediaSetChannel request, indicate the recording channel using the RecordChannel parameter.
 
-  &gt;&gt; Sample request to use the recording channel #2:
+  &gt;&gt; Sample request indicating to use the recording channel #2:
   ```
   { "method":"POST", "path":"/calls/{callId}/recordMediaSetChannel", "body": { "RecordChannel":2 } }
   ```
