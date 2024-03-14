@@ -4,11 +4,11 @@ multi-channel call recording enables to isolate the voice of each participant on
 ## Number of Channels
 Currently, up to 16 channels can be created, however it is recommended to keep the numbers of channels as low as possible to avoid unnecessary CPU overhead. Typically, for phone calls, 2 channels are required, to track individually each participant. This number can be increased to 3 if we consider including a separate channel to track call whispering or possible audio prompts. And to 4 if we include both.
 
-* Number of channels selection - by configuration: 
+* Number of channels - by configuration: 
 
   In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 for Mono (default value) or 2 for Stereo. 
 
-* Number of channels selection - by API: 
+* Number of channels - by API: 
 
   the client application can specify the number of channels to allocate when it starts a new record, with the optional Channels parameter.
 
