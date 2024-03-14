@@ -8,11 +8,11 @@ This document provides information about the NG Media Server UCS (Unified Commun
 The UCS API enables client applications to manage calls:
 * signaling: create call, answer, redirect, hold, transfer, ... 
 * conference
-* playlist
+* speech: recognition, synthesis, speaker verification, ...
 * recording
+* playlist
 * tone
 * digits (DTMF)
-* speech recognition and synthesis.
 
 The UCS API is a specific part of the general NG Media Server REST API: it is the "calls" collection of the REST API. 
 
