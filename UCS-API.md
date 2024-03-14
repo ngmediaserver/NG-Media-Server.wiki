@@ -40,3 +40,6 @@ The [[UCS API Upgrade Guide]] explains how to upgrade from the Web Services API 
 The [UCS API Tester](https://ngmediaserver.com/ngmshub/#/ucsapitester) web page enables to test calls directly from the UCS API.
 
 Based on the [[REST over WebSocket]] protocol, it can also be used as a sample client implementation reference.
+
+## History
+
