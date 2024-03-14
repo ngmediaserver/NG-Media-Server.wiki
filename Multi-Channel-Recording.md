@@ -57,3 +57,7 @@ The RecordChannelPlay parameter enables to set the recording channel assigned to
 
 ## Mono Tracks tagging
 When recording using multiple channels, the WAVE segments generated include the WAVEFORMATEXTENSIBLE extension with dwChannelMask set to 0 to tag the channels as representing multiple mono tracks rather than the speaker positions of a spatialized sound. This tagging is helpful when playing back audio files, because if the file needs to be converted to mono, the volume adjustment of each channel is performed differently whether channels represent multiple mono tracks or the speaker positions (Stereo, Dolby Surround, ...).
+
+## Third party tools to replay Multi-Channel Call Recording
+1. dsfsd
+2. fdf
