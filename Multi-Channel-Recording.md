@@ -12,7 +12,9 @@ Number of channels selection, by program: when starting a new record, indicate t
 ```
 
 ## Channel selection
-When using multiple channels, it is possible to assign the channel used by each participant of a conference call. The channel is a 1-based index.
+When using multiple channels, it is possible to assign the channel used by each participant of a conference call.
+
+The channel is a 1-based index.
 
 Channel selection, by program: when starting a new outgoing call, when accepting or answering an incoming call, indicate the selecte channel number using the RecordChannel parameter.
 
