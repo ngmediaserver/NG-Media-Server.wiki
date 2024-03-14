@@ -43,3 +43,12 @@ Based on the [[REST over WebSocket]] protocol, it can also be used as a sample c
 
 ## History
 
+On October 12, 2020, NG Media introduced the UCS API, superseding the UCS/TEXT API (then called the Web Services API).
+
+The UCS API introduced
+
+  | Version | Date             | News
+  | ------- | -----------------------
+  | 6.1	    | October 12, 2020 | First release of the UCS API
+  | 7	    | July 20, 2023    | Added SIP cause location support, Added HLS as the new call recording format with optional encryption support
+  | 7.3	    | March 8, 2024    | Added Multi-Channel Call Recording support, Added sendMessages support
