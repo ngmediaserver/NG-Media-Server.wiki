@@ -45,7 +45,7 @@ Based on the [[REST over WebSocket]] protocol, it can also be used as a sample c
 
 On October 12, 2020, NG Media introduced the UCS API, superseding the UCS/TEXT API then called the WS (Web Services) API.
 
-The UCS API is based on the [[REST over WebSocket]] protocol, a protocol relying on WebSocket to exchange full-duplex REST-compliant requests and responses.
+The UCS API is based on the [[REST over WebSocket]] protocol, a protocol designed to transport CRUD-compliant requests and responses over WebSockets.
 
   | Version | Date             | News
   | ------- | ---------------- | ----
