@@ -6,7 +6,7 @@ Currently, up to 16 channels can be created, however it is recommended to keep t
 
 * Number of channels - by configuration: 
 
-  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 for Mono (default value), 2 for Stereo. 
+  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 for Mono (default value), 2. 
 
 * Number of channels - by API: 
 
@@ -56,9 +56,13 @@ The RecordChannel parameter enables to set the recording channel assigned to the
 The RecordChannelPlay parameter enables to set the recording channel assigned to the Audio played on the call (= audio file played on the call = « Media TX » stream). If RecordChannelPlay is not defined, the value of RecordChannel is then used. RecordChannelPlay gives the opportunity to use distinct channels for the « Media TX » and « Network RX » stream.
 
 ## Mono Tracks tagging
-When recording using multiple channels, the WAVE segments generated include the WAVEFORMATEXTENSIBLE extension with dwChannelMask set to 0 to tag the channels as representing multiple mono tracks rather than the speaker positions of a spatialized sound. This tagging is helpful when playing back audio files, because if the file needs to be converted to mono, the volume adjustment of each channel is performed differently whether channels represent multiple mono tracks or the speaker positions (Stereo, Dolby Surround, ...).
+
+When recording using multiple channels, the WAVE segments generated include the WAVEFORMATEXTENSIBLE extension with dwChannelMask set to 0 to tag the channels as representing multiple mono tracks rather than the speaker positions of a spatial sound.
+
+This tagging is helpful when playing back audio files, because if the file needs to be converted to mono, the volume adjustment of each channel is performed differently whether channels represent multiple mono tracks or a spatial sound (Stereo, Dolby Surround, ...).
 
 ## Third party tools to replay Multi-Channel Call Recording
+
 1. The NG Media utility ngmsconv can be used to convert recorded multi channel audio files from HLS to WAVE
 1. To play the recorded WAVE files on a PC, we recommend to use Audacity which supports multiple channels correctly and enables to see and manage each channel individually.
 1. Warning: some multimedia players indicate that they do not support the format of the WAVE file, when there are 3 or more channels, like Windows "Multimedia Player" or "Windows Media Player".
