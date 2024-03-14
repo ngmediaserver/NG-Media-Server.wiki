@@ -6,11 +6,11 @@ Currently, up to 16 channels can be used, however it is recommended to keep the 
 
 * Number of channels selection - by configuration: 
 
-  In the Administration UI (Media Store > ) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Audio Channels can be set to 1 (Mono, default value) or 2 (Stereo). 
+  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 (Mono, default value) or 2 (Stereo). 
 
-* Number of channels selection - by program: 
+* Number of channels selection - by API: 
 
-  When starting a new record, indicate the number of channels using the Channels parameter.
+  When an application starts a new record, it can indicate the number of channels to allocate using in the Channels parameter.
 
   &gt;&gt; Sample request to record using 2 channels:
   ```
@@ -22,9 +22,13 @@ When using multiple channels, it is possible to assign the channel used by each 
 
 The channel is a 1-based index.
 
-* Channel selection - by program:
+* Channel selection - by configuration: 
 
-  When starting a new outgoing call, when accepting or answering an incoming call, indicate the recording channel using the RecordChannel parameter.
+  When recording using multiple channels, if the channels are not set by API, by default the channel 1 is assigned to the call on which the call recording was requested and channel 2 is assigned to the conference participant calls.
+
+* Channel selection - by API:
+
+  When starting a new outgoing call, when accepting or answering an incoming call, an application can indicate the recording channel assigned to the call using the RecordChannel parameter.
 
   &gt;&gt; Sample request to create a new outgoing call using the recording channel #1:
   ```
