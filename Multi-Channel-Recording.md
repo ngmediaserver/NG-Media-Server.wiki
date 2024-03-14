@@ -6,7 +6,7 @@ Currently, up to 16 channels can be used, however it is recommended to use only 
 
 * Number of channels selection - by program: 
 
-  when starting a new record, indicate the number of channels using the Channels parameter.
+  When starting a new record, indicate the number of channels using the Channels parameter.
 
   &gt;&gt; Sample request to record using 2 channels:
   ```
@@ -18,12 +18,21 @@ When using multiple channels, it is possible to assign the channel used by each 
 
 The channel is a 1-based index.
 
-* Channel selection - by program: when starting a new outgoing call, when accepting or answering an incoming call, indicate the selecte channel number using the RecordChannel parameter.
+* Channel selection - by program:
 
-&gt;&gt; Sample request to create a new outgoing call being assigned the recording channel #1:
-```
-{ "method":"POST", "path":"/calls", "body": { "ToUri":"callto:2001", "RecordChannel":1 } }
-```
+  When starting a new outgoing call, when accepting or answering an incoming call, indicate the recording channel using the RecordChannel parameter.
+
+  &gt;&gt; Sample request to create a new outgoing call using the recording channel #1:
+  ```
+  { "method":"POST", "path":"/calls", "body": { "ToUri":"callto:2001", "RecordChannel":1 } }
+  ```
+
+  The recording channel can also be changed at any time, with a recordMediaSetChannel request, indicate the recording channel using the RecordChannel parameter.
+
+  &gt;&gt; Sample request to use the recording channel #2:
+  ```
+  { "method":"POST", "path":"/calls/{callId}/recordMediaSetChannel", "body": { "RecordChannel":2 } }
+  ```
 
 ## Mono Tracks tagging
 When recording using multiple channels, the WAVE segments generated include the WAVEFORMATEXTENSIBLE extension with dwChannelMask set to 0 to tag the channels as representing multiple mono tracks rather than the speaker positions of a spatialized sound. This tagging is helpful when playing back audio files, because if the file needs to be converted to mono, the volume adjustment of each channel is performed differently whether channels represent multiple mono tracks or the speaker positions (Stereo, Dolby Surround, ...).
