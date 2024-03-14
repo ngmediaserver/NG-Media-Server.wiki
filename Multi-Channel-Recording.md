@@ -8,7 +8,7 @@ The number of channels can be indicated by program: when starting a new record r
 
 &gt;&gt; Sample request to record using 2 channels:
 ```
-{ "method":"POST", "path":"/calls/1/recordMedias", "body":{"URI":"test.m3u8", "AudioChannels":2} }
+{ "method":"POST", "path":"/calls/{callId}/recordMedias", "body": { "Uri":"test.m3u8", "AudioChannels":2 } }
 ```
 
 ## Channel selection
