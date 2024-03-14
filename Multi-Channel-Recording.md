@@ -4,7 +4,7 @@ NGMS (7.3+) supports multi-channel call recording, enabling fine and powerful Sp
 ## Number of channels
 Currently, up to 16 channels can be used, however it is recommended to use only 2 (or a maximum of 4) channels to avoid unnecessary CPU overhead.
 
-Number of channels selection, by program: when starting a new record, indicate the number of channels using the Channels parameter.
+* Number of channels selection - by program: when starting a new record, indicate the number of channels using the Channels parameter.
 
 &gt;&gt; Sample request to record using 2 channels:
 ```
@@ -16,7 +16,7 @@ When using multiple channels, it is possible to assign the channel used by each 
 
 The channel is a 1-based index.
 
-Channel selection, by program: when starting a new outgoing call, when accepting or answering an incoming call, indicate the selecte channel number using the RecordChannel parameter.
+* Channel selection - by program: when starting a new outgoing call, when accepting or answering an incoming call, indicate the selecte channel number using the RecordChannel parameter.
 
 &gt;&gt; Sample request to create a new outgoing call being assigned the recording channel #1:
 ```
