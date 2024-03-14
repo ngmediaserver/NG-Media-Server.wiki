@@ -6,7 +6,7 @@ Currently, up to 16 channels can be created, however it is recommended to keep t
 
 * Number of channels - by configuration: 
 
-  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 for Mono (default value) or 2 for Stereo. 
+  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 for Mono (default value), 2 for Stereo. 
 
 * Number of channels - by API: 
 
