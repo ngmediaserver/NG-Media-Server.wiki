@@ -17,6 +17,12 @@ Currently, up to 16 channels can be used, however it is recommended to keep the 
   { "method":"POST", "path":"/calls/{callId}/recordMedias", "body": { "Uri":"test.m3u8", "Channels":2 } }
   ```
 
+## RecordChannelPlay
+
+The RecordChannel parameter enables to set the recording channel assigned to the Audio received on the call (= audio from the remote participant = « Network RX » stream).
+
+The RecordChannelPlay parameter enables to set the recording channel assigned to the Audio played on the call (= audio file played on the call = « Media TX » stream). If RecordChannelPlay is not defined, the value of RecordChannel is then used. This gives the opportunity to use distinct channels for the « Media TX » and « Network RX » stream.
+
 ## Channel selection
 When using multiple channels, it is possible to assign the channel used by each participant of a conference call.
 
