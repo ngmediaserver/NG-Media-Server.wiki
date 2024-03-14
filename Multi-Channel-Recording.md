@@ -10,7 +10,7 @@ Currently, up to 16 channels can be created, however it is recommended to keep t
 
 * Number of channels selection - by API: 
 
-  the client application can specify the number of channels to allocate when it starts a new record, wit the optional Channels parameter.
+  the client application can specify the number of channels to allocate when it starts a new record, with the optional Channels parameter.
 
   &gt;&gt; Sample request to record using 2 channels:
   ```
