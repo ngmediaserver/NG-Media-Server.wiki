@@ -60,6 +60,6 @@ When recording using multiple channels, the WAVE segments generated include the 
 
 ## Third party tools to replay Multi-Channel Call Recording
 1. The NG Media utility ngmsconv can be used to convert recorded multi channel audio files from HLS to WAVE
-1. To play the recorded WAVE files on a PC, we recommend to use Audacity which supports multiple channels correctly and enables to see and manage each channel independently.
-1. Some multimedia players indicate that they do not support the format of the WAVE file, when there are 3 or more channels, like Windows "Multimedia Player" or "Windows Media Player".
-1. Some multimedia players accept files with 3 or more channels, but only play a limited number of channels of the WAVE file (like VLC seems to play only the first 3 channels)
+1. To play the recorded WAVE files on a PC, we recommend to use Audacity which supports multiple channels correctly and enables to see and manage each channel individually.
+1. Warning: some multimedia players indicate that they do not support the format of the WAVE file, when there are 3 or more channels, like Windows "Multimedia Player" or "Windows Media Player".
+1. Warning: some multimedia players accept WAVE files with 3 or more channels, but only play a limited number of channels (like VLC seems to play only the first 3 channels)
