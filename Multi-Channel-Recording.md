@@ -1,16 +1,16 @@
 # Multi-Channel Call Recording
-NGMS (7.3+) supports multi-channel call recording, enabling fine and powerful Speech and A.I. processing post calls.
+multi-channel call recording enables to isolate the voice of each participant on separate channels, empowering finer and more powerful Speech and A.I. processing post calls. This feature requires NGMS 7.3 or higher. 
 
 ## Number of channels
-Currently, up to 16 channels can be used, however it is recommended to keep the numbers of channels as low as possible to avoid unnecessary CPU overhead. Typically, 2 channels are necessary for phone calls, to track the voice of each participant. This number can be increased to 3 if we consider including a separate channel for call whispering or for possible audio prompts. And to 4 if we include both.
+Currently, up to 16 channels can be used, however it is recommended to keep the numbers of channels as low as possible to avoid unnecessary CPU overhead. Typically, for phone calls, 2 channels are required, to track individually each participant. This number can be increased to 3 if we consider including a separate channel to track call whispering or possible audio prompts. And to 4 if we include both.
 
 * Number of channels selection - by configuration: 
 
-  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 (Mono, default value) or 2 (Stereo). 
+  In the Administration UI (Media Store > Channels) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Channels used for call recording can be set. Possible values are 1 for Mono (default value) or 2 for Stereo. 
 
 * Number of channels selection - by API: 
 
-  When an application starts a new record, it can indicate the number of channels to allocate using in the Channels parameter.
+  the client application can specify the number of channels to allocate when it starts a new record, wit the optional Channels parameter.
 
   &gt;&gt; Sample request to record using 2 channels:
   ```
@@ -18,9 +18,14 @@ Currently, up to 16 channels can be used, however it is recommended to keep the 
   ```
 
 ## Channel selection
+
 When using multiple channels, it is possible to assign the channel used by each participant of a conference call.
 
 The channel is a 1-based index.
+
+**Warning:** with mono recording, all participants are recorded in the one and only one channel. The Channel selection (RecordChannel parameter) is ignored with mono recording.
+
+With multiple channels recording, the Channel selection is effective.
 
 * Channel selection - by configuration: 
 
