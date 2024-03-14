@@ -1,7 +1,7 @@
 # Multi-Channel Call Recording
 multi-channel call recording enables to isolate the voice of each participant on separate channels, empowering finer and more powerful Speech and A.I. processing post calls. This feature requires NGMS 7.3 or higher. 
 
-## Number of Channel
+## Number of Channels
 Currently, up to 16 channels can be created, however it is recommended to keep the numbers of channels as low as possible to avoid unnecessary CPU overhead. Typically, for phone calls, 2 channels are required, to track individually each participant. This number can be increased to 3 if we consider including a separate channel to track call whispering or possible audio prompts. And to 4 if we include both.
 
 * Number of channels selection - by configuration: 
