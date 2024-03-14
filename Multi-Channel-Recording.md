@@ -2,7 +2,11 @@
 NGMS (7.3+) supports multi-channel call recording, enabling fine and powerful Speech and A.I. processing post calls.
 
 ## Number of channels
-Currently, up to 16 channels can be used, however it is recommended to use only 2 (or a maximum of 4) channels to avoid unnecessary CPU overhead.
+Currently, up to 16 channels can be used, however it is recommended to keep the numbers of channels as low as possible to avoid unnecessary CPU overhead. Typically, 2 channels are necessary for phone calls, to track the voice of each participant. This number can be increased to 3 if we consider including a separate channel for call whispering or for possible audio prompts. And to 4 if we include both.
+
+* Number of channels selection - by configuration: 
+
+  In the Administration UI (Media Store > ) or in the configuration database (media_store.json, FormatAudioChannels), the default number of Audio Channels can be set to 1 (Mono, default value) or 2 (Stereo). 
 
 * Number of channels selection - by program: 
 
