@@ -61,6 +61,17 @@ When recording using multiple channels, the WAVE segments generated include the 
 
 This tagging is helpful when playing back audio files, because if the file needs to be converted to mono, the volume adjustment of each channel is performed differently whether channels represent multiple mono tracks or a spatial sound (Stereo, Dolby Surround, ...).
 
+## Playback
+
+NGMS 7.3+ enables to playback multi-channel records.
+
+Based on the Mono Tracks tagging, it can distinguish multiple mono tracks from spatial sound. 
+
+For spatial sounds, only standard Stereo is supported (Left and Right speaker positions). 
+
+Currently only mono RTP streams are supported on calls, so multi-channel files are always internally converted to mono before being played.
+
+
 ## Third party tools to replay Multi-Channel Call Recording
 
 1. The NG Media utility ngmsconv can be used to convert recorded multi channel audio files from HLS to WAVE
