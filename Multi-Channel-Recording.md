@@ -63,13 +63,13 @@ This tagging is helpful when playing back audio files, because if the file needs
 
 ## Playback
 
-NGMS 7.3+ enables to playback multi-channel records.
+NGMS 7.3+ enables to playback multi-channel records over calls.
 
-Based on the Mono Tracks tagging, it can distinguish multiple mono tracks from spatial sound. 
+Based on the Mono Tracks tagging, NGMS can distinguish multiple mono tracks from spatial sounds. 
 
 For spatial sounds, only standard Stereo is supported (Left and Right speaker positions). 
 
-Currently only mono RTP streams are supported on calls, so multi-channel files are always internally converted to mono before being played.
+Currently, NGMS handles calls with RTP streams in mono format, so multi-channel files are always internally converted to mono before being played.
 
 
 ## Third party tools to replay Multi-Channel Call Recording
