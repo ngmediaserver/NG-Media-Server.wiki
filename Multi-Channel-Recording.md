@@ -74,18 +74,16 @@ Currently, NGMS handles calls with RTP streams in mono format, so multi-channel 
 
 ## Third party tools to replay Multi-Channel Call Recording
 
-1. The NG Media utility ngmsconv can be used to convert recorded multi channel audio files from HLS to WAVE
-1. To play the recorded WAVE files on a PC, we recommend to use Audacity which supports multiple channels correctly and enables to see and manage each channel individually.
-1. Warning: some multimedia players indicate that they do not support the format of the WAVE file, when there are 3 or more channels, like Windows "Multimedia Player" or "Windows Media Player".
-1. Warning: some multimedia players accept WAVE files with 3 or more channels, but only play a limited number of channels (like VLC seems to play only the first 3 channels)
+* The NG Media utility ngmsconv can be used to convert recorded multi channel audio files from HLS to WAVE
+* To play the recorded WAVE files on a PC, we recommend to use Audacity which supports multiple channels correctly and enables to see and manage each channel individually.
+* Warning: some multimedia players indicate that they do not support the format of the WAVE file, when there are 3 or more channels, like Windows "Multimedia Player" or "Windows Media Player".
+* Warning: some multimedia players accept WAVE files with 3 or more channels, but only play a limited number of channels (like VLC seems to play only the first 3 channels)
 
 
 ## Licensing
 
 Multi-Channel Call Recording accounts for 1 extra license for one audio channel (NGMS-BAUDIO):
-
 * 1x Call (SIP or WebRTC protocol) without Call Recording is accounted as using 1x license for one audio channel (NGMS-BAUDIO).
-
 * 1x Call (SIP or WebRTC protocol) using Call Recording is accounted as using 2x license for one audio channel (NGMS-BAUDIO).
 
 
