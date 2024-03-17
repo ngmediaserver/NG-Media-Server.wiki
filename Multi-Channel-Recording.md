@@ -82,10 +82,10 @@ Currently, NGMS handles calls with RTP streams in mono format, so multi-channel 
 
 ## Licensing
 
-Multi-Channel Call Recording accounts for 1 extra license for one audio channel (NGMS-BAUDIO).
+Multi-Channel Call Recording accounts for 1 extra license for one audio channel (NGMS-BAUDIO):
 
-1x Call (SIP or WebRTC protocol) without Call Recording is accounted as using 1x license for one audio channel (NGMS-BAUDIO).
+* 1x Call (SIP or WebRTC protocol) without Call Recording is accounted as using 1x license for one audio channel (NGMS-BAUDIO).
 
-1x Call (SIP or WebRTC protocol) using Call Recording is accounted as using 2x license for one audio channel (NGMS-BAUDIO).
+* 1x Call (SIP or WebRTC protocol) using Call Recording is accounted as using 2x license for one audio channel (NGMS-BAUDIO).
 
 
