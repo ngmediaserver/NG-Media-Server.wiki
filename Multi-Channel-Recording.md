@@ -76,6 +76,14 @@ When playing back a file, an application can select which channels are played us
   { "method":"POST", "path":"/calls/{callId}/playMedias", "body":{ "Uri":"test.m3u8", "ChannelMask":"10" } }
   ```
 
+When a file playback completes (whether normally or because a stop command was issued), the position of the completion is reported using the Position parameter.
+  &lt;&lt; Sample notification indicating that the playback stopped at position 20.78
+  ```
+<< {"method":"DELETE","path":"/calls/-1/playMedias/-15","body":{"State":"completed","Success":false,"Comment":"007 cancelled","Position":20.78}}
+  ```
+
+
+
 ## Third party tools to replay Multi-Channel Call Recording
 
 * The NG Media utility ngmsconv can be used to convert recorded multi channel audio files from HLS to WAVE
