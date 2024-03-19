@@ -78,7 +78,7 @@ When playing back a file, an application can select which channels are played us
 
 When a file playback completes (whether normally or because a stop command was requested), the duration of the file playback up to the completion is reported using the Duration parameter.
 
-  &lt;&lt; Sample notification indicating that the playback stopped after a playback duration of 20.78
+  &lt;&lt; Sample notification indicating that the playback stopped after a playback duration of 20.78 seconds
   ```
 << {"method":"DELETE","path":"/calls/-1/playMedias/-15","body":{"State":"completed","Success":false,"Comment":"007 cancelled","Duration":20.78}}
   ```
