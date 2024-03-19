@@ -65,12 +65,16 @@ This tagging is helpful when playing back audio files, because if the file needs
 
 NGMS 7.3+ enables to playback multi-channel records over calls.
 
-Based on the Mono Tracks tagging, NGMS can distinguish multiple mono tracks from spatial sounds. 
-
-For spatial sounds, only standard Stereo is supported (Left and Right speaker positions). 
+Based on the Mono Tracks tagging, NGMS can distinguish multiple mono tracks from spatial sounds. With spatial sounds, only standard Stereo files are supported (Left and Right speaker positions). 
 
 Currently, NGMS handles calls with RTP streams in mono format, so multi-channel files are always internally converted to mono before being played.
 
+When playing back a file, an application can select which channels are played using the optional ChannelMask parameter. When not specified, all channels are played. When specified the ChannelMask is a string representing a bit mask of the channels to include and exclude, with character 1 representing a channel to include and character 0 representing a channel to exclude. For example "1101" indicates that only channels #1, #3 and #4 are to be included.
+
+  &gt;&gt; Sample requests indicating to playback only channel #2:
+  ```
+  { "method":"POST", "path":"/calls/{callId}/playMedias", "body":{ "Uri":"test.m3u8", "ChannelMask":"10" } }
+  ```
 
 ## Third party tools to replay Multi-Channel Call Recording
 
