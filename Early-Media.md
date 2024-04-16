@@ -52,8 +52,8 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
 ## EarlyMedia parameter
 NGMS 7.4+ enables to request and report the presence of early media in the progress and accept messages.
 * With message sending:
-** Progress messages are typically used nowadays to report early media, so the parameter EarlyMedia set to true must be provided when sending a progress messages.
-** Alert messages may or may not be used to deliver EarlyMedia. EarlyMedia 
+  ** Progress messages are typically used nowadays to report early media, so the parameter EarlyMedia set to true must be provided when sending a progress messages.
+  ** Alert messages may or may not be used to deliver EarlyMedia. EarlyMedia 
 * With message reception
 
 
