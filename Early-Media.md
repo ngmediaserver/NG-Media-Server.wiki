@@ -27,6 +27,26 @@ Note that progress messages currently do not report a specific state.
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "Op": "progress", "EarlyMedia": true } }
   ```
 
+At the SIP level:
+  ```
+   Caller           Called
+     |                |
+     |  INVITE (SDP)  |
+     |--------------->|
+     |    100         |
+     |<---------------|
+     |    183 (SDP)   |
+     |<---------------|
+     |   RTP Media    |
+     |<==============>|
+     |    200 (SDP)   |
+     |<---------------|
+     |    ACK         |
+     |--------------->|
+     |   RTP Media    |
+     |<==============>|
+  ```
+
 ## accept message
 Accept messages notify that the called user has been reached and that his phone is now alerting (SIP 180 Ringing).
 
@@ -46,6 +66,26 @@ NGMS 7.4+ enables to request and report the presence of early media in accept me
 
   ```javascript
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "Op": "accept", "State": "delivered", "EarlyMedia": true } }
+  ```
+
+At the SIP level:
+  ```
+   Caller           Called
+     |                |
+     |  INVITE (SDP)  |
+     |--------------->|
+     |    100         |
+     |<---------------|
+     |    180 (SDP)   |
+     |<---------------|
+     |   RTP Media    |
+     |<==============>|
+     |    200 (SDP)   |
+     |<---------------|
+     |    ACK         |
+     |--------------->|
+     |   RTP Media    |
+     |<==============>|
   ```
 
 ## EarlyMedia parameter
