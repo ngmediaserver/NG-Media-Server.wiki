@@ -13,7 +13,7 @@ Note that progress is not reported as representing a specific State.
 At the SIP level, progress messages are reported using the "183 Session Progress" message.
 Currently, NGMS will report a progress on the reception of the first 183 Session Progress message containing a SDP and if the call is not alerting yet.
 
-* UCS API level - sending: when sending a progress message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value true is used. Currently, the value false may not be authorized on production platform (as it is not standard).
+* UCS API level - sending: when sending a progress message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. Currently, the value false may not be authorized on production platform (as it is not standard with SIP).
 
   &gt;&gt; Sample request to send progress with EarlyMedia :
   ```javascript
@@ -30,7 +30,7 @@ Currently, NGMS will report a progress on the reception of the first 183 Session
 
 ## accept message
 Accept messages notify that the called user has been reached and that his phone is now alerting (ringing).
-Accept messages may or may not report the presence of Early Media.
+NGMS 7.4+ enables to request and report the presence of Early Media in accept messages.
 At the SIP level, accept messages are reported using the "180 Ringing" message.
 
 * UCS API level - sending: when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the early media will continue.
@@ -50,7 +50,9 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
   ```
 
 ## EarlyMedia parameter
-ToDo.
+NGMS 7.4+ enables to request and report the presence of early media in the progress and accept messages.
+* Because progress messages are typically used nowadays to report early media, the parameter EarlyMedia set to true must be provided with progress messages.
+* Because alert messages 
 
 ## CPA
 ToDo.
