@@ -80,7 +80,7 @@ When a file playback completes (whether normally or because a stop command was r
 
   &lt;&lt; Sample notification indicating that the playback stopped after a playback duration of 20.78 seconds:
   ```javascript
-<< {"method":"DELETE","path":"/calls/-1/playMedias/-15","body":{"State":"completed","Success":false,"Comment":"007 cancelled","Duration":20.78}}
+  {"method":"DELETE","path":"/calls/-1/playMedias/-15","body":{"State":"completed","Success":false,"Comment":"007 cancelled","Duration":20.78}}
   ```
 
 
