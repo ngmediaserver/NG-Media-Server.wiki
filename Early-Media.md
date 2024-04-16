@@ -16,7 +16,7 @@ Currently, NGMS will report a progress on the reception of the first 183 Session
 * UCS API level - sending: when sending a progress message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value true is used. Currently, the value false may not be authorized on production platform (as it is not standard).
 
   &gt;&gt; Sample request to send progress with EarlyMedia :
-  ```yaml
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/progress", "body": {} }
   ```
 
@@ -24,7 +24,7 @@ Currently, NGMS will report a progress on the reception of the first 183 Session
 
   << Sample notification of progress reception with EarlyMedia :
 
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "Op": "progress", "EarlyMedia": true } }
   ```
 
@@ -37,7 +37,7 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
 
   &gt;&gt; Sample request to send progress with EarlyMedia :
 
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "EarlyMedia": true } }
   ```
 
@@ -45,7 +45,7 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
 
   << Sample notification of accept reception with EarlyMedia :
 
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "Op": "accept", "State": "delivered", "EarlyMedia": true } }
   ```
 
