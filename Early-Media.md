@@ -26,24 +26,6 @@ Note that progress messages currently do not report a specific state.
   ```
 
 At the SIP level:
-  ```
-   Caller           Called
-     |                |
-     |  INVITE (SDP)  |
-     |--------------->|
-     |    100         |
-     |<---------------|
-     |    183 (SDP)   | progress with "EarlyMedia": true
-     |<---------------|
-     |   RTP Media    |
-     |<==============>|
-     |    200 (SDP)   |
-     |<---------------|
-     |    ACK         |
-     |--------------->|
-     |   RTP Media    |
-     |<==============>|
-  ```
 
   ```
    Caller                  Called
@@ -80,22 +62,15 @@ NGMS 7.4+ enables to request and report the presence of early media in accept me
 
 At the SIP level:
   ```
-   Caller           Called
-     |                |
-     |  INVITE (SDP)  |
-     |--------------->|
-     |    100         |
-     |<---------------|
-     |    180 (SDP)   | accept with "EarlyMedia": true
-     |<---------------|
-     |   RTP Media    |
-     |<==============>|
-     |    200 (SDP)   |
-     |<---------------|
-     |    ACK         |
-     |--------------->|
-     |   RTP Media    |
-     |<==============>|
+   Caller                  Called
+     |                       |
+     |-- INVITE (SDP) ------>|
+     |<--------- 100 --------|
+     |<--------- 180 (SDP) --| accept with "EarlyMedia": true
+     |<===== RTP Media =====>|
+     |<--------- 200 (SDP) --|
+     |-- ACK --------------->|
+     |<===== RTP Media =====>|
   ```
 
 ## EarlyMedia parameter
