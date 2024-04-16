@@ -94,7 +94,7 @@ NGMS 7.4+ enables to request and report the presence of early media during the c
 * << when notified of the presence of early media, the parameter EarlyMedia with the value true is reported. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
 
 ## CPA
-The call Progress detection (part of CPA) is based on the analysis of early media reception.
+The Call Progress detection (part of CPA) is based on the analysis of early media reception.
 
 ## Conference (LineInterconnect)
 The conference matrix includes early media reception.
