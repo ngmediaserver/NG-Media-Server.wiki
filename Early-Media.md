@@ -38,7 +38,7 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
 
   << Sample notification of accept reception with EarlyMedia :
 
-  { "method":"POST", "path":"/calls/{callId}/accept", "body": { "Op": "accept", "EarlyMedia": true } }
+  { "method":"POST", "path":"/calls/{callId}/accept", "body": { "Op": "accept", "State": "delivered", "EarlyMedia": true } }
 
 ## EarlyMedia parameter
 ToDo.
