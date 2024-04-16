@@ -19,7 +19,7 @@ Currently, NGMS will report a progress on the reception of the first 183 Session
 
 * UCS API level - receiving: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard) : progress messages received without early media at the SIP level may not be reported.
 
-  << Sample notification of the reception of progress with EarlyMedia :
+  << Sample notification of progress reception with EarlyMedia :
 
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia": true } }
 
