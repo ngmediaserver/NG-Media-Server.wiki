@@ -1,4 +1,4 @@
-$\textcolor{red}{documentation\ is\ under\ construction}$
+# $\textcolor{red}{documentation\ is\ under\ construction}$
 
 # Early Media
 early media enables to carry call progress tones and operator announcements before a call is connected. Early media is typically delivered by server-side components, like by the PSTN or a PBX. Client-side equipment, like SIP Phones, will typically not deliver Early media ; in the absence of early media reception, typically the calling phone will generate a local ringing tone to the caller.
