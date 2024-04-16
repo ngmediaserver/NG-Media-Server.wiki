@@ -96,7 +96,7 @@ With Release 6.1:
 \*\* : KEEPALIVE is currently not supported under the UCS API:
 * Workaround #1: instead the UCS API is using the Ping/Pong frames of the WebSocket protocol.
 * Workaround #2: the client application can also use a GET /ngms/ws/product to query the version and build of the NG Media Server
-    ```
+    ```javascript
     { "method":"GET", "path":"/product", "id": "123" }
     ```
 
@@ -194,7 +194,7 @@ Exceptions:
 * The `UUI` parameter was renamed into `Uui`. The UUI was encoded as an hexadecimal buffer. The Uui is now a string. The string must contain only characters between 0 and 255; JSON escaping rules are used to encode non printable characters. For example "\u0004Some Info" is used to indicate user information "Some Info" with protocol discriminator 4 (IA5 characters). This is equivalent to hexadecimal buffer 04536F6D6520496E666F.
 * The `Filename` parameter was renamed into `Uri`. 
 * The `CallId` parameter (in MAKECALL request) was renamed into `id` (after Release 6.1). This call id is optional and SHOULD not be used. When not provided, the server will allocate a unique negative number. If the call id is provided, it must be unique for the calls resources and it must not be a negative number. For compatibility with Release 6.1, the legacy name `CallId` may be used.
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls", "body":{"ToUri":"callto:2005", "CallId":"myAppGeneratedCallId"} }
   ```
 * An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
@@ -224,17 +224,17 @@ Exceptions:
 
   \**: Numbers in the North American Numbering Plan (NANP) all start with the +1 prefix (the NANP includes the United States, Canada and Caribbean nations). To select the right country, +1 should be followed by the three-digit area code. For example +1212 is a prefix in the United States (New York), +1416 in Canada (Ontario), +1787 in Puerto Rico, ...
 * In MAKECALL request, the `CallAnalysis` parameter was removed. Instead the `Events` parameter now enables to subscribe for Call Progress and Call Analysis. Pass value `cp` for Call Progress, `ca` for Call Analysis, `cp ca` for both.
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls", "body":{"ToUri":"callto:2005", "Events":"cp ca"} }
   ```
 * In CALLANALYSIS notification, The `Detected` parameter was renamed into `Cpa`.
 * In CALLANALYSIS notification, the `Recording` parameter for the `AnsweringMachine` detection was removed. Instead the `Cpa` parameter now reports `AnsweringMachine.Message` and `AnsweringMachine.Recording`. The generic '.' mechanism may be used in the future to report second (and more) levels of precision with the `Cpa` results.
 * In ADDTOCONF request, the `CallId` and `DataPath` parameters were modified. The main CallId is now part provided in the Path, as with all other request. The Main DataPath parameter is still available as the optional `DataPath` parameter, but it is now the only DataPath parameter. The Participants CallId and DataPath are now available in a separate `Participants` parameter. The Participants parameter is an array of `id` (call id) and optional `DataPath`. The optional `ListenOnly` parameter is still available.
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/1/conferenceAdd", "body":{"ListenOnly":true, "Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
 * In REMFROMCONF request, it is now possible to partly remove conference interconnections; in this case, the optional `Participants` parameter must be provided. The Participants parameter is an array of `id` (call id) and it explicitly indicates the conference interconnections that must be removed.
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
 * An optional `State` parameter can be reported on notifications with playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs resources. When not provided, the default assumed value is completed. When completed, this indicates that the operation on the resource is now finished. In future versions other State value may be reported to notify of progress on the resource (like a PATCH may be received with a state indicating queued, started). When the State value is not understood, the other parameters may be ignored.
