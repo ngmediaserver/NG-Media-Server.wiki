@@ -21,8 +21,7 @@ Currently, NGMS will report a progress on the reception of the first 183 Session
 
   << Sample notification of progress reception with EarlyMedia :
 
-  { "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia": true } }
-
+  { "method":"POST", "path":"/calls/{callId}/progress", "body": { "Op": "progress", "EarlyMedia": true } }
 
 ## accept message
 Accept messages notify that the called user has been reached and that his phone is now alerting (ringing).
@@ -30,7 +29,16 @@ Accept messages may or may not report the presence of Early Media.
 At the SIP level, accept messages are reported using the "180 Ringing" message.
 
 * UCS API level - sending: when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the early media will continue.
+
+  &gt;&gt; Sample request to send progress with EarlyMedia :
+
+  { "method":"POST", "path":"/calls/{callId}/accept", "body": { "EarlyMedia": true } }
+
 * UCS API level - receiving: when receiving an accept message, the parameter EarlyMedia indicates the start of the reception of early media. Note that this parameter may be undefined if a previous progress message was reported with EarlyMedia set to true.
+
+  << Sample notification of accept reception with EarlyMedia :
+
+  { "method":"POST", "path":"/calls/{callId}/accept", "body": { "Op": "accept", "EarlyMedia": true } }
 
 ## EarlyMedia parameter
 ToDo.
