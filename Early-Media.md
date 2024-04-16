@@ -12,14 +12,14 @@ Progress messages notify the presence of early media when the call is not alerti
 
 Note that progress messages currently do not report a specific state.
 
-* UCS API level - sending: when sending a progress message, the parameter EarlyMedia must be used to indicate to start the sending of early media. When not provided, the default value false is used. Currently, the value false may not be authorized on production platform (as it is not standard with SIP).
+* Tx: when sending a progress message, the parameter EarlyMedia must be set to true to indicate to start the sending of early media. When not provided, the default value false is used. Currently, the value false may not be authorized on production platform (as it is not standard with SIP).
 
-  &gt;&gt; Sample request to send progress with EarlyMedia :
+  &gt;&gt; Sample request to send progress with early media :
   ```javascript
-  { "method":"POST", "path":"/calls/{callId}/progress", "body": {} }
+  { "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia"; true } }
   ```
 
-* UCS API level - receiving: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
+* Rx: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
 
   << Sample notification of progress reception with EarlyMedia :
 
