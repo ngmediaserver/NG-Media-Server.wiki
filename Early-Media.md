@@ -1,17 +1,15 @@
 # $\textcolor{red}{This\ documentation\ is\ under\ construction}$
 
 # Early Media
-early media enables to carry call progress tones and operator announcements before a call is connected. Early media is typically delivered by server-side components, like by the PSTN or a PBX. Client-side equipment, like SIP Phones, will typically not deliver Early media ; in the absence of early media reception, typically the calling phone will generate a local ringing tone to the caller.
+early media enables to carry call progress tones and announcements in the RTP before a call is connected. Early media is typically sent by server-side equipment, like by the PSTN or a PBX. Client-side equipment, like SIP Phones, will typically not send early media. In the absence of early media reception, a phone will typically generate a ringing tone to the caller for convenience.
 
 Client-side early media (reception of early media) is supported since v4. Server-side early media (sending of early media) requires NGMS 7.4 or higher.
 
 ## progress message
-NGMS 7.4+ enables to send and report progress messages.
-Progress messages notify of the presence of early media when the call is not alerting. This is the case for example when you receive an announcement like "the number you have dialed does not exist".
-At the UCS API level, sending of a progress message XXX, reception of a progress message XXX.
-Note that progress is not reported as representing a specific State.
-At the SIP level, progress messages are reported using the "183 Session Progress" message.
-Currently, NGMS will report a progress on the reception of the first 183 Session Progress message containing a SDP and if the call is not alerting yet.
+NGMS 7.4+ enables to send and report progress messages (SIP 183 Session Progress).
+Progress messages notify the presence of early media when the call is not alerting. This is the case for example when you receive an announcement like "the number you have dialed does not exist".
+Note that progress messages currently do not report a specific state.
+Currently, NGMS will report a progress message on the reception of the first 183 Session Progress message containing SDP.
 
 * UCS API level - sending: when sending a progress message, the parameter EarlyMedia must be used to indicate to start the sending of early media. When not provided, the default value false is used. Currently, the value false may not be authorized on production platform (as it is not standard with SIP).
 
@@ -50,12 +48,11 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
   ```
 
 ## EarlyMedia parameter
-NGMS 7.4+ enables to request and report the presence of early media in the progress and accept messages.
-* With message sending:
-  * Progress messages are typically used nowadays to report early media, so the parameter EarlyMedia set to true must be provided when sending a progress messages.
-  * Alert messages may or may not be used to deliver EarlyMedia. EarlyMedia 
-* With message reception:
-  * The parameter EarlyMedia with the value true indicates the start of early media reception on an incoming call. This parameter can typically be reported on progress and accept messages.
+NGMS 7.4+ enables to request and report the presence of early media during the call establishments.
+* On message sending:
+  The parameter EarlyMedia with the value true indicates the start of early media sending. This parameter is typically set on outgoing calls, on the sending of a progress or an accept message. Once started, early message sending continues until
+* On message reception:
+  The parameter EarlyMedia with the value true indicates the start of early media reception. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
 
 
 ## CPA
