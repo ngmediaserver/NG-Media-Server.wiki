@@ -13,7 +13,7 @@ Currently, up to 16 channels can be created, however it is recommended to keep t
   the client application can specify the number of channels to allocate when it starts a new record, with the optional Channels parameter.
 
   &gt;&gt; Sample request to record using 2 channels:
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/recordMedias", "body": { "Uri":"test.m3u8", "Channels":2 } }
   ```
 
@@ -36,7 +36,7 @@ With multiple channels recording, the Channel selection is effective.
   When making a new outgoing call, when accepting or answering an incoming call, an application can indicate the recording channel assigned to the call using the RecordChannel parameter.
 
   &gt;&gt; Sample requests indicating to use the recording channel #1 on make call, accept call and answer call:
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls", "body": { "ToUri":"callto:2001", "RecordChannel":1 } }
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "RecordChannel":1 } }
   { "method":"POST", "path":"/calls/{callId}/answer", "body": { "RecordChannel":1 } }
@@ -45,7 +45,7 @@ With multiple channels recording, the Channel selection is effective.
   The recording channel can also be changed at any time, with a recordMediaSetChannel request, indicate the recording channel using the RecordChannel parameter.
 
   &gt;&gt; Sample request indicating to use the recording channel #2:
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/recordMediaSetChannel", "body": { "RecordChannel":2 } }
   ```
 
@@ -72,14 +72,14 @@ Currently, NGMS handles calls with RTP streams in mono format, so multi-channel 
 When playing back a file, an application can select which channels are played using the optional ChannelMask parameter. When not specified, all channels are played. When specified the ChannelMask is a string representing a bit mask of the channels to include and exclude, with character 1 representing a channel to include and character 0 representing a channel to exclude. For example "1101" indicates that only channels #1, #3 and #4 are to be included.
 
   &gt;&gt; Sample requests indicating to playback only channel #2:
-  ```
+  ```javascript
   { "method":"POST", "path":"/calls/{callId}/playMedias", "body":{ "Uri":"test.m3u8", "ChannelMask":"10" } }
   ```
 
 When a file playback completes (whether normally or because a stop command was requested), the duration of the file playback up to the completion is reported using the Duration parameter.
 
   &lt;&lt; Sample notification indicating that the playback stopped after a playback duration of 20.78 seconds:
-  ```
+  ```javascript
 << {"method":"DELETE","path":"/calls/-1/playMedias/-15","body":{"State":"completed","Success":false,"Comment":"007 cancelled","Duration":20.78}}
   ```
 
