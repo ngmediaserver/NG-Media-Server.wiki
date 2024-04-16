@@ -51,7 +51,7 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
   {
      "method":"PATCH",
      "path":"/calls/xyz",
-     "body":{"state":"connected"},
+     "body":{"state":"connected"}
   }
 ]
 ```
