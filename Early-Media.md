@@ -30,7 +30,7 @@ Note that progress messages currently do not report a specific state.
 ## accept message
 Accept messages notify that the called user has been reached and that his phone is now alerting (SIP 180 Ringing).
 
-NGMS 7.4+ enables to request and report the presence of Early Media in accept messages.
+NGMS 7.4+ enables to request and report the presence of early media in accept messages.
 
 * &gt;&gt; when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the sending of early media will continue.
 
@@ -54,7 +54,11 @@ NGMS 7.4+ enables to request and report the presence of early media during the c
 * << when notified of the presence of early media, the parameter EarlyMedia with the value true is reported. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
 
 ## CPA
-ToDo.
+The call Progress detection (part of CPA) is based on the analysis of early media reception.
 
 ## Conference (LineInterconnect)
-ToDo.
+The conference matrix includes early media reception.
+NGMS 7.4+ now enables to send early media based on the result of a conference matrix.
+
+## Play
+NGMS 7.4+ now enables to play early media from a pre recorded file. In earlier version, the play message was authorized only once the call was connected.
