@@ -22,7 +22,7 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
 ## Example
 
 &gt;&gt; Sample request sent by the client:
-```
+```javascript
 [
   {
      "method":"POST",
@@ -34,7 +34,7 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
 ```
 
 &lt;&lt; Sample response sent by the server, matching the previous client request:
-```
+```javascript
 [
   {
      "code":201,
@@ -46,7 +46,7 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
 ```
 
 &lt;&lt; Sample notification sent by the server:
-```
+```javascript
 [
   {
      "method":"PATCH",
