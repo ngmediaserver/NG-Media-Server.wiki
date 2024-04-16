@@ -25,10 +25,10 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
 ```javascript
 [
   {
-     "method":"POST",
-     "path":"/calls",
-     "body":{"fromUri":"callto:me", "toUri":"callto:you"},
-     "id":"1234"
+    "method":"POST",
+    "path":"/calls",
+    "body":{"fromUri":"callto:me", "toUri":"callto:you"},
+    "id":"1234"
   }
 ]
 ```
@@ -37,10 +37,10 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
 ```javascript
 [
   {
-     "code":201,
-     "phrase":"Created",
-     "body":{"id":"xyz"},
-     "id":"1234"
+    "code":201,
+    "phrase":"Created",
+    "body":{"id":"xyz"},
+    "id":"1234"
   }
 ]
 ```
@@ -49,9 +49,9 @@ The REST over WebSocket protocol specifies how to transport CRUD requests and re
 ```javascript
 [
   {
-     "method":"PATCH",
-     "path":"/calls/xyz",
-     "body":{"state":"connected"}
+    "method":"PATCH",
+    "path":"/calls/xyz",
+    "body":{"state":"connected"}
   }
 ]
 ```
