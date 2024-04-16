@@ -45,6 +45,18 @@ At the SIP level:
      |<==============>|
   ```
 
+  ```
+   Caller                  Called
+     |                       |
+     |---- INVITE (SDP) ---->|
+     |<------ 100 -----------|
+     |<------ 183 (SDP) -----| progress with "EarlyMedia": true
+     |<====== RTP Media ====>|
+     |<------ 200 (SDP) -----|
+     |------- ACK ---------->|
+     |<====== RTP Media ====>|
+  ```
+
 ## accept message
 Accept messages notify that the called user has been reached and that his phone is now alerting (SIP 180 Ringing).
 
