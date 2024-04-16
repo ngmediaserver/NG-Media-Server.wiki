@@ -35,7 +35,7 @@ At the SIP level:
      |--------------->|
      |    100         |
      |<---------------|
-     |    183 (SDP)   |
+     |    183 (SDP)   | progress with "EarlyMedia": true
      |<---------------|
      |   RTP Media    |
      |<==============>|
@@ -76,7 +76,7 @@ At the SIP level:
      |--------------->|
      |    100         |
      |<---------------|
-     |    180 (SDP)   |
+     |    180 (SDP)   | accept with "EarlyMedia": true
      |<---------------|
      |   RTP Media    |
      |<==============>|
