@@ -19,9 +19,9 @@ Note that progress messages currently do not report a specific state.
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia"; true } }
   ```
 
-* Rx: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
+* Rx: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard with SIP) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
 
-  << Sample notification of progress reception with EarlyMedia :
+  << Sample notification of progress reception with early media :
 
   ```javascript
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "Op": "progress", "EarlyMedia": true } }
