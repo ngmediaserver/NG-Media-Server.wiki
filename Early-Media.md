@@ -19,7 +19,7 @@ Note that progress messages currently do not report a specific state.
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia"; true } }
   ```
 
-* Rx: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard with SIP) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
+* Rx: when receiving a progress message, the parameter EarlyMedia indicates the start of early media reception. The value false may not be reported on production platform (as it is not standard with SIP) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
 
   << Sample notification of progress reception with early media :
 
@@ -28,21 +28,21 @@ Note that progress messages currently do not report a specific state.
   ```
 
 ## accept message
-Accept messages notify that the called user has been reached and that his phone is now alerting (ringing).
+Accept messages notify that the called user has been reached and that his phone is now alerting (SIP 180 Ringing).
+
 NGMS 7.4+ enables to request and report the presence of Early Media in accept messages.
-At the SIP level, accept messages are reported using the "180 Ringing" message.
 
-* UCS API level - sending: when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the early media will continue.
+* Tx: when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the sending of early media will continue.
 
-  &gt;&gt; Sample request to send progress with EarlyMedia :
+  &gt;&gt; Sample request to send progress with early media :
 
   ```javascript
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "EarlyMedia": true } }
   ```
 
-* UCS API level - receiving: when receiving an accept message, the parameter EarlyMedia indicates the start of the reception of early media. Note that this parameter may be undefined if a previous progress message was reported with EarlyMedia set to true.
+* Rx: when receiving an accept message, the parameter EarlyMedia indicates the start early media reception. Note that this parameter may be undefined if a previous progress message was reported with EarlyMedia set to true.
 
-  << Sample notification of accept reception with EarlyMedia :
+  << Sample notification of accept reception with early media :
 
   ```javascript
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "Op": "accept", "State": "delivered", "EarlyMedia": true } }
@@ -50,11 +50,8 @@ At the SIP level, accept messages are reported using the "180 Ringing" message.
 
 ## EarlyMedia parameter
 NGMS 7.4+ enables to request and report the presence of early media during the call establishments.
-* On message sending:
-  The parameter EarlyMedia with the value true indicates the start of early media sending. This parameter is typically set on outgoing calls, on the sending of a progress or an accept message. Once started, early message sending continues until
-* On message reception:
-  The parameter EarlyMedia with the value true indicates the start of early media reception. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
-
+* Tx: when requesting the sending of early media, the parameter EarlyMedia with the value true is used. This parameter is typically set on outgoing calls, on the sending of progress or accept messages. Once started, the sending of early media continues until the call is answered or rejected.
+* Rx: when notified of the presence of early media, the parameter EarlyMedia with the value true is reported. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
 
 ## CPA
 ToDo.
