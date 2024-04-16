@@ -54,7 +54,8 @@ NGMS 7.4+ enables to request and report the presence of early media in the progr
 * With message sending:
   * Progress messages are typically used nowadays to report early media, so the parameter EarlyMedia set to true must be provided when sending a progress messages.
   * Alert messages may or may not be used to deliver EarlyMedia. EarlyMedia 
-* With message reception
+* With message reception:
+  * The parameter EarlyMedia with the value true indicates the start of early media reception on an incoming call. This parameter can typically be reported on progress and accept messages.
 
 
 ## CPA
