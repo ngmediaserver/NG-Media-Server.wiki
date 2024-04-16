@@ -1,5 +1,3 @@
-# $\textcolor{red}{This\ documentation\ is\ under\ construction}$
-
 # Early Media
 early media enables to carry call progress tones and announcements in the RTP before a call is connected. Early media is typically sent by server-side equipment, like by the PSTN or a PBX. Client-side equipment, like SIP Phones, will typically not send early media. In the absence of early media reception, a phone will typically generate a ringing tone to the caller for convenience.
 
