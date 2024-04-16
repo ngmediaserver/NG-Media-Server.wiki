@@ -12,14 +12,14 @@ Progress messages notify the presence of early media when the call is not alerti
 
 Note that progress messages currently do not report a specific state.
 
-* Tx: when sending a progress message, the parameter EarlyMedia must be set to true to indicate to start the sending of early media. When not provided, the default value false is used. Currently, the value false may not be authorized on production platform (as it is not standard with SIP).
+* &gt;&gt; when sending a progress message, the parameter EarlyMedia must be set to true to indicate to start the sending of early media. When not provided, the default value false is used. Currently, the value false may not be authorized on production platform (as it is not standard with SIP).
 
   &gt;&gt; Sample request to send progress with early media :
   ```javascript
   { "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia"; true } }
   ```
 
-* Rx: when receiving a progress message, the parameter EarlyMedia indicates the start of early media reception. The value false may not be reported on production platform (as it is not standard with SIP) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
+* << when receiving a progress message, the parameter EarlyMedia indicates the start of early media reception. The value false may not be reported on production platform (as it is not standard with SIP) : progress messages received without early media at the SIP level may not be reported at the UCS API level.
 
   << Sample notification of progress reception with early media :
 
@@ -32,7 +32,7 @@ Accept messages notify that the called user has been reached and that his phone 
 
 NGMS 7.4+ enables to request and report the presence of Early Media in accept messages.
 
-* Tx: when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the sending of early media will continue.
+* &gt;&gt; when sending an accept message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value false is used. If a progress message was previously sent, the sending of early media will continue.
 
   &gt;&gt; Sample request to send progress with early media :
 
@@ -40,7 +40,7 @@ NGMS 7.4+ enables to request and report the presence of Early Media in accept me
   { "method":"POST", "path":"/calls/{callId}/accept", "body": { "EarlyMedia": true } }
   ```
 
-* Rx: when receiving an accept message, the parameter EarlyMedia indicates the start early media reception. Note that this parameter may be undefined if a previous progress message was reported with EarlyMedia set to true.
+* << when receiving an accept message, the parameter EarlyMedia indicates the start early media reception. Note that this parameter may be undefined if a previous progress message was reported with EarlyMedia set to true.
 
   << Sample notification of accept reception with early media :
 
@@ -50,8 +50,8 @@ NGMS 7.4+ enables to request and report the presence of Early Media in accept me
 
 ## EarlyMedia parameter
 NGMS 7.4+ enables to request and report the presence of early media during the call establishments.
-* Tx: when requesting the sending of early media, the parameter EarlyMedia with the value true is used. This parameter is typically set on outgoing calls, on the sending of progress or accept messages. Once started, the sending of early media continues until the call is answered or rejected.
-* Rx: when notified of the presence of early media, the parameter EarlyMedia with the value true is reported. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
+* &gt;&gt; when requesting the sending of early media, the parameter EarlyMedia with the value true is used. This parameter is typically set on outgoing calls, on the sending of progress or accept messages. Once started, the sending of early media continues until the call is answered or rejected.
+* << when notified of the presence of early media, the parameter EarlyMedia with the value true is reported. This parameter is typically reported on incoming calls, on the reception of a progress or an accept message.
 
 ## CPA
 ToDo.
