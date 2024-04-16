@@ -12,7 +12,17 @@ At the SIP level, progress messages are reported using the "183 Session Progress
 Currently, NGMS will report a progress on the reception of the first 183 Session Progress message containing a SDP and if the call is not alerting yet.
 
 * UCS API level - sending: when sending a progress message, the parameter EarlyMedia can be used to indicate to start the sending of early media. When not provided, the default value true is used. Currently, the value false may not be authorized on production platform (as it is not standard).
+
+>> Sample request to send progress with EarlyMedia :
+
+{ "method":"POST", "path":"/calls/{callId}/progress", "body": {} }
+
 * UCS API level - receiving: when receiving a progress message, the parameter EarlyMedia indicates the start of the reception of early media. The value false may not be reported on production platform (as it is not standard) : progress messages received without early media at the SIP level may not be reported.
+
+<< Sample notification of the reception of progress with EarlyMedia :
+
+{ "method":"POST", "path":"/calls/{callId}/progress", "body": { "EarlyMedia": true } }
+
 
 ## accept message
 Accept messages notify that the called user has been reached and that his phone is now alerting (ringing).
