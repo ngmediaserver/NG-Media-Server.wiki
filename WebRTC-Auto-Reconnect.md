@@ -5,7 +5,7 @@ the WebRTC API (ngmedia_rtc.js) enables to make and receive calls with NG Media 
 Starting with ngmedia_rtc.js version 7.4 (BETA), the WebRTC API implements a comprehensive set of failover mechanisms to restore the link as fast as possible. This version of ngmedia_rtc.js is backward compatible with NG Media SBC 7.1.
 
 ## Automatic Media reconnection (NEW)
-the WebRTC API now attempts to automatically restart the ice procedures to reconnect the media streams.
+the WebRTC API now attempts to automatically reconnect the media streams (ice restart).
 
 ## Automatic WebSocket reconnection (NEW)
 the WebRTC API now attempts to automatically reconnect to NG Media SBC when the signaling WebSocket gets disconnected. 
