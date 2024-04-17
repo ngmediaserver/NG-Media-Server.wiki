@@ -25,13 +25,28 @@ New callback functions must be set to enable the API to request for an updated a
 ## Automatic RTC Reconnect (NEW)
 the WebRTC API now attempts to automatically reconnect a call if the underlying WebSocket connection was lost. This requires to enable the RTC Reconnect feature. The WebRTC API will cache the ReconnectId sent by the server upon call connection. If the WebSocket link later disconnects, the WebRTC API still reports the call as connected, but behind the scene it will transparently attempt to reconnect the WebSocket and to initiate a RTC Reconnect. All this process is transparent for the WebRTC client application.
 
-RTC Reconnect is disabled by default.
+RTC Reconnect notifications are disabled by default.
 
-To enable RTC Reconnect, in general.json, set RTCReconnect to true:
+To enable RTC Reconnect notifications, in general.json, set RTCReconnect to true:
   ```javascript
   {
     ...
     "RTCReconnect": true,
+    ...
+  },
+  ```
+
+Automatic RTC Reconnect is disabled by default.
+
+To disable Automatic RTC Reconnect, in general.json, set RTCReconnect to true:
+
+  ```javascript
+  exported.config = {
+    link                     : {
+      ...
+      reconnectCall            : false,
+      ...
+    },
     ...
   },
   ```
