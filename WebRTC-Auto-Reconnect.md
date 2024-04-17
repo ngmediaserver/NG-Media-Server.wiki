@@ -23,7 +23,7 @@ To compute updated authorization token when a link is up again, set the onauthor
         domain: "*", 
         to: "2001", 
         from: "2001", 
-        authorization: myComputedAuthorization, 
+        authorization: authorizatio, 
         link: { onauthorizationasync: onLinkAuthorizationAsync },
       },
       function(incomingCall) {
