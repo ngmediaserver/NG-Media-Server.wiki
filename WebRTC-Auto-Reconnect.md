@@ -2,7 +2,7 @@
 
 the WebRTC API (ngmedia_rtc.js) enables to make and receive calls with NG Media SBC. With poor network conditions, the link with the NG Media SBC may disconnect.
 
-Starting with ngmedia_rtc.js version 7.4 (BETA), the WebRTC API implements a comprehensive set failover mechanism to restore the link as fast as possible. This version of ngmedia_rtc.js is backward compatible with NG Media SBC 7.1.
+Starting with ngmedia_rtc.js version 7.4 (BETA), the WebRTC API implements a comprehensive set of failover mechanisms to restore the link as fast as possible. This version of ngmedia_rtc.js is backward compatible with NG Media SBC 7.1.
 
 ## Automatic Media reconnection (NEW)
 the WebRTC API now attempts to automatically restart the ice procedures to reconnect the media streams.
@@ -38,6 +38,8 @@ To compute updated authorization token when a link is up again, set the onauthor
   }
 
   ```
+  See [[WebRTC API Authorization]] for additional information.
+
 
 ## Automatic RTC Reconnect (NEW)
 the WebRTC API now attempts to automatically reconnect a call if the underlying WebSocket connection was lost. This requires to enable the RTC Reconnect feature. The WebRTC API will cache the ReconnectId sent by the server upon call connection. If the WebSocket link later disconnects, the WebRTC API still reports the call as connected, but behind the scene it will transparently attempt to reconnect the WebSocket and to initiate a RTC Reconnect. All this process is transparent for the WebRTC client application.
