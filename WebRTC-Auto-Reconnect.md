@@ -11,15 +11,6 @@ the WebRTC API now attempts to automatically restart the ice procedures to recon
 the WebRTC API now attempts to automatically reconnect to NG Media SBC when the signaling WebSocket gets disconnected. 
 New callback functions must be set to enable the API to request for an updated authorization token.
 
-************************************************************************
-*********************** To enable RTC Reconnect, ...
-
-## Automatic RTC Reconnect (NEW)
-the WebRTC API now attempts to automatically reconnect a call if the underlying WebSocket connection was lost. This requires to enable the RTC Reconnect feature. The WebRTC API will cache the ReconnectId sent by the server upon call connection. If the WebSocket link later disconnects, the WebRTC API still reports the call as connected, but behind the scene it will transparently attempt to reconnect the WebSocket and to initiate a RTC Reconnect. All this process is transparent for the WebRTC client application.
-
-Automatic RTC Reconnect is enabled by default.
-
-To disable Automatic RTC Reconnect, in ngmedia_rtc.js, set exported.config.link.reconnectCall to false:
   ```javascript
   exported.config = {
     link                     : {
@@ -31,6 +22,19 @@ To disable Automatic RTC Reconnect, in ngmedia_rtc.js, set exported.config.link.
   },
   ```
 
+## Automatic RTC Reconnect (NEW)
+the WebRTC API now attempts to automatically reconnect a call if the underlying WebSocket connection was lost. This requires to enable the RTC Reconnect feature. The WebRTC API will cache the ReconnectId sent by the server upon call connection. If the WebSocket link later disconnects, the WebRTC API still reports the call as connected, but behind the scene it will transparently attempt to reconnect the WebSocket and to initiate a RTC Reconnect. All this process is transparent for the WebRTC client application.
+
+RTC Reconnect is disabled by default.
+
+To enable RTC Reconnect, in general.json, set RTCReconnect to true:
+  ```javascript
+  {
+    ...
+    "RTCReconnect": true,
+    ...
+  },
+  ```
 
 ## WebSocket connection reuse (NEW)
 when registering for incoming calls, it is now possible to keep the registration active (and the underlying WebSocket connected) once an incoming call was processed. It is no more necessary to register again.
