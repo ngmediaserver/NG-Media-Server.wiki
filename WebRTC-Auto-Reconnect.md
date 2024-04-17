@@ -55,7 +55,7 @@ To enable RTC Reconnect notifications, in general.json, set RTCReconnect to true
   },
   ```
 
-Automatic RTC Reconnect is disabled by default.
+Automatic RTC Reconnect is enabled by default.
 
 To disable Automatic RTC Reconnect, in general.json, set RTCReconnect to true:
 
