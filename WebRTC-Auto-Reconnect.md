@@ -36,7 +36,9 @@ To disable WebSocket connection reuse, set the persistent attribute of the link 
       authorization: myComputedAuthorization, 
       link: { persistent: false },
     },
-    function(incomingCall) { registerCall_onNewCall(incomingCall); }
+    function(incomingCall) {
+      registerCall_onNewCall(incomingCall);
+    }
   );
   ```
 
