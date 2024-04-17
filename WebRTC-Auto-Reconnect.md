@@ -23,8 +23,13 @@ the WebRTC API now attempts to automatically reconnect a call if the underlying 
 ## WebSocket connection reuse (NEW)
 when registering for incoming calls, it is now possible to keep the registration active (and the underlying WebSocket connected) once an incoming call was processed. It is no more necessary to register again.
 
-WebSocket connection reuse is enabled by default. To disable WebSocket connection reuse, set the persistent attribute of the link attribute to false
+WebSocket connection reuse is enabled by default.
 
+To disable WebSocket connection reuse, set the persistent attribute of the link attribute to false:
+
+  ```javascript
+  let call = ngmediaRTC.createCall({ domain: "*", to: "2001", audio: true, video: false, link: { persistent: false } });
+  ```
 
 ## Upcoming
 the upcoming release version should enable to:
