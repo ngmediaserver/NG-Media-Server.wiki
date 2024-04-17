@@ -11,6 +11,10 @@ the WebRTC API now attempts to automatically restart the ice procedures to recon
 the WebRTC API now attempts to automatically reconnect to NG Media SBC when the signaling WebSocket gets disconnected. 
 New callback functions must be set to enable the API to request for an updated authorization token.
 
+Automatic RTC Reconnect is enabled by default.
+
+To disable Automatic WebSocket connection, in ngmedia_rtc.js, set exported.config.link.reconnectCall to false:
+
   ```javascript
   exported.config = {
     link                     : {
