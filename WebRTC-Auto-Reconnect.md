@@ -1,4 +1,4 @@
-# THIS IS BETA FEATURE
+# Warning: BETA FEATURE
 
 the WebRTC API (ngmedia_rtc.js) enables to make and receive calls with NG Media SBC. With poor network conditions, the link with the NG Media SBC may disconnect.
 
@@ -26,5 +26,8 @@ when registering for incoming calls, it is now possible to keep the registration
 ************************************************************************
 *********************** To enable RTC Reconnect, ...
 
+## Upcoming
+the upcoming release version should enable to:
+* 
 
 
