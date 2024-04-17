@@ -39,8 +39,6 @@ To compute updated authorization token when a link is up again, set the onauthor
 
   ```
 
-To compute an authorization parameter, set the persistent attribute of the link attribute to false:
-
 ## Automatic RTC Reconnect (NEW)
 the WebRTC API now attempts to automatically reconnect a call if the underlying WebSocket connection was lost. This requires to enable the RTC Reconnect feature. The WebRTC API will cache the ReconnectId sent by the server upon call connection. If the WebSocket link later disconnects, the WebRTC API still reports the call as connected, but behind the scene it will transparently attempt to reconnect the WebSocket and to initiate a RTC Reconnect. All this process is transparent for the WebRTC client application.
 
