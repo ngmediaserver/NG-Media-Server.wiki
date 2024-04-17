@@ -28,6 +28,7 @@ when registering for incoming calls, it is now possible to keep the registration
 
 ## Upcoming
 the upcoming release version should enable to:
-* 
+* use User credentials based on existing NG Media SBC 7 user management. The computation of the authorization parameter will no more be needed. This feature will be available with NG Media SBC 7.4 and higher.
+* makeCall over an existing registerCall. This will enable to make and receive calls over a single WebSocket. The failover for outgoing calls will also be faster.
 
 
