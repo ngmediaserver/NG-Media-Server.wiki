@@ -23,12 +23,13 @@ the WebRTC API now attempts to automatically reconnect a call if the underlying 
 ## WebSocket connection reuse (NEW)
 when registering for incoming calls, it is now possible to keep the registration active (and the underlying WebSocket connected) once an incoming call was processed. It is no more necessary to register again.
 
-************************************************************************
-*********************** To enable RTC Reconnect, ...
+WebSocket connection reuse is enabled by default. To disable WebSocket connection reuse, set the persistent attribute of the link attribute to false
+
 
 ## Upcoming
 the upcoming release version should enable to:
 * use User credentials based on existing NG Media SBC 7 user management. The computation of the authorization parameter will no more be needed. This feature will be available with NG Media SBC 7.4 and higher.
-* makeCall over an existing registerCall. This will enable to make and receive calls over a single WebSocket. The failover for outgoing calls will also be faster.
+* makeCall over an existing registerCall. This will enable to make and receive calls over a single reusable WebSocket. This will also enable faster failover, as if several servers are configured, the call will be attempted on the first link up.
+* report the state of each server link, in order to provide both a global and a detailed status of the links state.
 
 
