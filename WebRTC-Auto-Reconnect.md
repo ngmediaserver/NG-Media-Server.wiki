@@ -22,10 +22,12 @@ Automatic RTC Reconnect is enabled by default.
 To disable Automatic RTC Reconnect, in ngmedia_rtc.js, set exported.config.link.reconnectCall to false:
   ```javascript
   exported.config = {
-      link                     : {
-	...
-	reconnectCall            : false,
-	...
+    link                     : {
+      ...
+      reconnectCall            : false,
+      ...
+    },
+    ...
   },
   ```
 
