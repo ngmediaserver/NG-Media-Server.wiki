@@ -1,3 +1,5 @@
+# THIS IS A BETA FEATURE
+
 the WebRTC API (ngmedia_rtc.js) enables to make and receive calls with NG Media SBC. With poor quality network links, the connection with the NG Media SBC may fall.
 
 Starting with ngmedia_rtc.js version 7.4 (BETA), the WebRTC API implements some mechanisms to attempt to resume the connection. The ngmedia_rtc.js version 7.4 (BETA) is backward compatible with earlier 7.x versions of NG Media SBC.
