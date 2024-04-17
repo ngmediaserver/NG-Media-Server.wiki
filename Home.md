@@ -6,6 +6,8 @@ Welcome to the NG Media Server documentation.
 
 [[WebRTC API Authorization]]
 
+[[WebRTC Auto Reconnect]]
+
 [[NGMS 6]]
 
 [[UCS API]]
