@@ -13,7 +13,7 @@ New callback functions must be set to enable the API to request for an updated a
 
 Automatic RTC Reconnect is enabled by default.
 
-To compute updated authorization token when a link is up again, set the onLinkAuthorization attribute of the link attribute to a function taking a string representing the data for which an authorization must be generated:
+To compute updated authorization token when a link is up again, set the onauthorization attribute (or onauthorizationasync for an async version) of the link attribute to a function taking a string representing the data for which an authorization must be generated:
 
   ```javascript
   let registration = ngmediaRTC.registerCall(
@@ -28,11 +28,11 @@ To compute updated authorization token when a link is up again, set the onLinkAu
       registerCall_onNewCall(incomingCall);
     }
   );
-  ...
-async function onLinkAuthorizationAsync(data) {
-  const authorization = await GetClientAuthorization(data);
-  return authorization;
-}
+
+  async function onLinkAuthorizationAsync(data) {
+    const authorization = await GetClientAuthorization(data);
+    return authorization;
+  }
 
   ```
 
