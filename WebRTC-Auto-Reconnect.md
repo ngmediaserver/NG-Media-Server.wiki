@@ -11,8 +11,6 @@ the WebRTC API now attempts to automatically reconnect the media streams (ice re
 the WebRTC API now attempts to automatically reconnect to NG Media SBC when the signaling WebSocket gets disconnected. 
 New callback functions must be set to enable the API to request for an updated authorization token.
 
-Automatic RTC Reconnect is enabled by default.
-
 To compute updated authorization token when a link is up again, set the onauthorization attribute (or onauthorizationasync for an async version) of the link attribute to a function taking a string representing the data for which an authorization must be generated:
 
   ```javascript
@@ -96,5 +94,3 @@ the upcoming release version should enable to:
 * use User credentials based on existing NG Media SBC 7 user management. The computation of the authorization parameter will no more be needed. This feature will be available with NG Media SBC 7.4 and higher.
 * makeCall over an existing registerCall. This will enable to make and receive calls over a single reusable WebSocket. This will also enable faster failover, as if several servers are configured, the call will be attempted on the first link up.
 * report the state of each server link, in order to provide both a global and a detailed status of the links state.
-
-
