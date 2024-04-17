@@ -28,7 +28,16 @@ WebSocket connection reuse is enabled by default.
 To disable WebSocket connection reuse, set the persistent attribute of the link attribute to false:
 
   ```javascript
-  let registration = ngmediaRTC.registerCall({ domain: "*", to: "2001", from: "2001", authorization: myComputedAuthorization, link: { persistent: false }, }, function(incomingCall) { registerCall_onNewCall(incomingCall); });
+  let registration = ngmediaRTC.registerCall(
+    { 
+      domain: "*", 
+      to: "2001", 
+      from: "2001", 
+      authorization: myComputedAuthorization, 
+      link: { persistent: false },
+    },
+    function(incomingCall) { registerCall_onNewCall(incomingCall); }
+  );
   ```
 
 ## Upcoming
