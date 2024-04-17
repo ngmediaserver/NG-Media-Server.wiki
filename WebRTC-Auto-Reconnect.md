@@ -26,7 +26,6 @@ when registering for incoming calls, it is now possible to keep the registration
 WebSocket connection reuse is enabled by default.
 
 To disable WebSocket connection reuse, set the persistent attribute of the link attribute to false:
-
   ```javascript
   let registration = ngmediaRTC.registerCall(
     { 
