@@ -22,22 +22,22 @@ When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the
 When Call Analysis is requested, you can specify the types of detection performed, using the Events parameter in the MAKECALL request:
   | Type         | Events            | Description
   | :----------- | :---------------- | :----------
-  | Manifone AMD | `"ca-x-maniterm"` | CPA result is based on Manifone AMD detection only
-  | NGMS CA      | `"ca"`            | CPA result is based on NGMS builtin Call Analysis only
-  | Manifone AMD / NGMS CA | `"ca ca-x-maniterm"` | CPA result is based on Manifone AMD detection. However if Manifone AMD detection result is absent, use NGMS builtin Call Analysis as a fallback.
-
-* **** only: in the MAKECALL request, add the following parameter: `"Events": "ca-x-maniterm"`
-* **NGMS builtin Call Analysis** only: in the MAKECALL request, add the following parameter: `"Events": "ca"`
-* **Manifone AMD response with fallback to NGMS builtin Call Analysis** (if there is no Manifone AMD response): in the MAKECALL request, add the following parameter: `"Events": "ca ca-x-maniterm"`
+  | Manifone AMD | `"ca-x-maniterm"` | CPA result is based on Manifone AMD result only.
+  | NGMS CA      | `"ca"`            | CPA result is based on NGMS builtin Call Analysis result only.
+  | Manifone AMD / NGMS CA | `"ca ca-x-maniterm"` | CPA result is based on Manifone AMD result. However if the AMD result is absent, use NGMS builtin Call Analysis result as a fallback.
 
 ## Manifone AMD results:
-* if the call is detected as answered by a **Human**, the call is reported as CONNECTED (with specific information).
-* if the call is detected as answered by an **Answering Machine**, the call is reported as DISCONNECTED (with specific information).
+  | Result            | INVITE Response
+  | :---------------- | :-------
+  | Human             | 200 OK (CONNECTED) with X-MANITERM-RAMD header
+  | Answering Machine | 603 Voicemail detected (DISCONNECTED) with X-MANITERM-RAMD header
 
-## CPA results based on Manifone AMD
-* on **Human** detection by Manifone AMD, `"CPA": "LiveVoice"` is reported after the CONNECTED event.
-* on **Answering Machine** detection by Manifone AMD, `"CPA": "AnsweringMachine.Recording"` is reported before the DISCONNECTED event, this is a specific behavior with Manifone AMD (which hangs up the call).
-* if the call is answere and there was no Manifone AMD result, if only **Manifone AMD response** was requested then `"CPA": "Unknown"` is reported after the CONNECTED event, indicating that the result could not be determined.
+## CPA results based on Manifone AMD results
+  | AMD Result        | CPA Result | Sequence
+  | :---------------- | :-------
+  | Human             | `"LiveVoice"` | The CPA Result is notified after the CONNECTED event.
+  | Answering Machine | `"AnsweringMachine.Recording"` | The CPA Result is notified before the DISCONNECTED event (and no CONNECTED event occurs).
+  |                   | `"Unknown"` | If the call is answered and there was no Manifone AMD result, then if and only if "Manifone AMD" was requested the CPA Result reported is Unknown.
 
 ## SIP Trunk failover
-NGMS supports creating Maniterm SIP Trunk and to provide failover addresses to other providers in the case of Maniterm SIP Trunk being temporarily out of service. In this case **Manifone AMD response with fallback to NGMS builtin Call Analysis** should be used.
+NGMS supports creating Maniterm SIP Trunk and to provide failover addresses to other providers. In this case the type of Call Analysis to perform should be "Manifone AMD / NGMS CA".
