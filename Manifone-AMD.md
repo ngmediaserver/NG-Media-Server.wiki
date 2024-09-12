@@ -1,7 +1,7 @@
 # Manifone AMD
 Manifone provides Answering Machine Detection (AMD) services on its Maniterm SIP Trunks.
 
-In particular, the AMD services are capable to detect that a call reached the voice mailbox of a called party, based on the signaling provided by some mobile phone operators.
+In particular, the AMD services are capable to detect if a call reached the voice mailbox of a called party, based on the signaling provided by some mobile phone operators.
 
 NGMS 7.4+ (and NGMS 7.3 with Hotfix build 503+) supports Manifone AMD, as part of the NGMS Call Progress Analysis (CPA) feature.
 
