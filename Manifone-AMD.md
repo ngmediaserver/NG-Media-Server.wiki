@@ -20,7 +20,7 @@ When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the
 
 ## Indicating the types of Call Analysis (CA) to perform
 When Call Analysis is requested, you can specify the types of detection performed, using the Events parameter in the MAKECALL request:
-  | Events               | Type              | Description
+  | Events               | Types             | Description
   | :------------------- | :---------------- | :----------
   | `"ca-x-maniterm"`    | Manifone AMD      | CPA result is based on Manifone AMD result only.
   | `"ca"`               | NGMS CA           | CPA result is based on NGMS builtin Call Analysis result only.
