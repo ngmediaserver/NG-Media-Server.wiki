@@ -1,9 +1,7 @@
 # Manifone AMD
-Manifone provides Answering Machine Detection (AMD) services on its Maniterm SIP Trunks. In particular, the AMD services are capable to detect that a call reached the voice mailbox of a called party, based on the signaling provided by some mobile phone operators.
+Manifone provides Answering Machine Detection (AMD) services on its Maniterm SIP Trunks.
 
-Currently, the Maniphone AMD behaves as follow:
-* if the call is detected as answered by a **Human**, the call is reported as CONNECTED (with specific information).
-* if the call is detected as answered by an **Answering Machine**, the call is reported as DISCONNECTED (with specific information).
+In particular, the AMD services are capable to detect that a call reached the voice mailbox of a called party, based on the signaling provided by some mobile phone operators.
 
 NGMS 7.4+ (and NGMS 7.3 with Hotfix build 503+) supports Manifone AMD, as part of the NGMS Call Progress Analysis (CPA) feature.
 
@@ -23,7 +21,11 @@ When Call Analysis is requested, you can request that NGMS returns a CPA result 
 * **NGMS builtin Call Analysis** only: in the MAKECALL request, add the following parameter: `"Events": "ca"`
 * **Manifone AMD response with fallback to NGMS builtin Call Analysis** (if there is no Manifone AMD response): in the MAKECALL request, add the following parameter: `"Events": "ca ca-x-maniterm"`
 
-## CPA results with Manifone AMD
+## Manifone AMD results:
+* if the call is detected as answered by a **Human**, the call is reported as CONNECTED (with specific information).
+* if the call is detected as answered by an **Answering Machine**, the call is reported as DISCONNECTED (with specific information).
+
+## CPA results based on Manifone AMD
 * on **Human** detection by Manifone AMD, `"CPA": "LiveVoice"` is reported after the CONNECTED event.
 * on **Answering Machine** detection by Manifone AMD, `"CPA": "AnsweringMachine.Recording"` is reported before the DISCONNECTED event, this is a specific behavior with Manifone AMD (which hangs up the call).
 * if the call is answere and there was no Manifone AMD result, if only **Manifone AMD response** was requested then `"CPA": "Unknown"` is reported after the CONNECTED event, indicating that the result could not be determined.
