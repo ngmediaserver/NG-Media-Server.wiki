@@ -20,3 +20,4 @@ Welcome to the NG Media Server documentation.
 
 [[Early Media]]
 
+[[Manifone AMD]]
