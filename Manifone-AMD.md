@@ -11,7 +11,7 @@ Contact Manifone to get a Maniterm SIP Trunk.
 No specific configuration is required on the NGMS side, just follow the Maniterm SIP Trunk prerequisites.
 
 ## Indicating if Manifone AMD must be requested
-When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled, using the optional AdditionalHeader in the MAKECALL request:
+When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled, using the optional AdditionalHeader parameter in the MAKECALL request:
   | Request     | AdditionalHeader | Description
   | :---------- | :--------------- | :----------
   | Default	|                  | use the settings configured on the maniterm.com side (see the AMD option in the campaigns). This is the default mode.
@@ -19,8 +19,14 @@ When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the
   | Disabled    | `"X-MANITERM-AMD: 0"` | request to disable Maniphone AMD on the call.
 
 ## Indicating the types of Call Analysis to perform
-When Call Analysis is requested, you can specify the types of detection performed:
-* **Manifone AMD response** only: in the MAKECALL request, add the following parameter: `"Events": "ca-x-maniterm"`
+When Call Analysis is requested, you can specify the types of detection performed, using the Events parameter in the MAKECALL request:
+  | Type         | Events            | Description
+  | :----------- | :---------------- | :----------
+  | Manifone AMD | `"ca-x-maniterm"` | CPA result is based on Manifone AMD detection only
+  | NGMS CA      | `"ca"`            | CPA result is based on NGMS builtin Call Analysis only
+  | Manifone AMD / NGMS CA | `"ca ca-x-maniterm"` | CPA result is based on Manifone AMD detection. However if Manifone AMD detection result is absent, use NGMS builtin Call Analysis as a fallback.
+
+* **** only: in the MAKECALL request, add the following parameter: `"Events": "ca-x-maniterm"`
 * **NGMS builtin Call Analysis** only: in the MAKECALL request, add the following parameter: `"Events": "ca"`
 * **Manifone AMD response with fallback to NGMS builtin Call Analysis** (if there is no Manifone AMD response): in the MAKECALL request, add the following parameter: `"Events": "ca ca-x-maniterm"`
 
