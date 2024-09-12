@@ -33,8 +33,8 @@ When Call Analysis is requested, you can specify the types of detection performe
   | Answering Machine | 603 Voicemail detected (DISCONNECTED) with X-MANITERM-RAMD header
 
 ## CPA results based on Manifone AMD results
-  | CPA Result | AMD Result        | Sequence
-  | :--------- | :---------------- | :-------
+  | CPA Result | AMD Result        | Description
+  | :--------- | :---------------- | :----------
   | `"LiveVoice"` | Human          | The CPA Result is notified after the CONNECTED event.
   | `"AnsweringMachine.Recording"` | Answering Machine | The CPA Result is notified before the DISCONNECTED event (and no CONNECTED event is reported).
   | `"Unknown"` |                  | If the call is answered and there was no Manifone AMD result, then if and only if "Manifone AMD" was requested the CPA Result "Unknown" is notified (and after the CONNECTED event).
