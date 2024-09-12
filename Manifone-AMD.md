@@ -11,20 +11,20 @@ Contact Manifone to get a Maniterm SIP Trunk.
 No specific configuration is required on the NGMS side, just follow the Maniterm SIP Trunk prerequisites.
 
 ## Indicating if Manifone AMD must be requested
-When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled, using the optional AdditionalHeader parameter in the MAKECALL request:
-  | Request     | AdditionalHeader | Description
-  | :---------- | :--------------- | :----------
-  | Default	|                  | use the settings configured on the maniterm.com side (see the AMD option in the campaigns). This is the default mode.
-  | Enabled     | `"X-MANITERM-AMD: 1"` | request to enable Maniphone AMD on the call.
-  | Disabled    | `"X-MANITERM-AMD: 0"` | request to disable Maniphone AMD on the call.
+When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled or if maniterm.com settings should apply, using the optional AdditionalHeader parameter in the MAKECALL request:
+  | AdditionalHeader      | Request  | Description
+  | :-------------------- | :------- | :----------
+  |                       | Default  | use the settings configured on the maniterm.com side (see the AMD option in the campaigns). This is the default mode.
+  | `"X-MANITERM-AMD: 1"` | Enabled  | request to enable Maniphone AMD on the call.
+  | `"X-MANITERM-AMD: 0"` | Disabled | request to disable Maniphone AMD on the call.
 
-## Indicating the types of Call Analysis to perform
+## Indicating the types of Call Analysis (CA) to perform
 When Call Analysis is requested, you can specify the types of detection performed, using the Events parameter in the MAKECALL request:
-  | Type         | Events            | Description
-  | :----------- | :---------------- | :----------
-  | Manifone AMD | `"ca-x-maniterm"` | CPA result is based on Manifone AMD result only.
-  | NGMS CA      | `"ca"`            | CPA result is based on NGMS builtin Call Analysis result only.
-  | Manifone AMD / NGMS CA | `"ca ca-x-maniterm"` | CPA result is based on Manifone AMD result. However if the AMD result is absent, use NGMS builtin Call Analysis result as a fallback.
+  | Events               | Type              | Description
+  | :------------------- | :---------------- | :----------
+  | `"ca-x-maniterm"`    | Manifone AMD      | CPA result is based on Manifone AMD result only.
+  | `"ca"`               | NGMS CA           | CPA result is based on NGMS builtin Call Analysis result only.
+  | `"ca ca-x-maniterm"` | Manifone AMD / NGMS CA | CPA result is based on Manifone AMD result. However if the AMD result is absent, use NGMS builtin Call Analysis result as a fallback.
 
 ## Manifone AMD results:
   | Result            | INVITE Response
