@@ -1,5 +1,5 @@
 # Manifone AMD
-Manifone provides Answering Machine Detection (AMD) services. In particular it is capable to detect - based on the signaling provided by some mobile phone operators - that the call reached the voice mailbox of the called party.
+Manifone provides Answering Machine Detection (AMD) services on its SIP Trunks. In particular, it is capable to detect - based on the signaling provided by some mobile phone operators - that a call reached the voice mailbox of the called party.
 
 Currently, the Maniphone AMD behaves as follow:
 * if the call is detected as answered by a **Human**, the call is reported as CONNECTED (with specific information).
