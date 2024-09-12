@@ -33,11 +33,11 @@ When Call Analysis is requested, you can specify the types of detection performe
   | Answering Machine | 603 Voicemail detected (DISCONNECTED) with X-MANITERM-RAMD header
 
 ## CPA results based on Manifone AMD results
-  | AMD Result        | CPA Result | Sequence
-  | :---------------- | :--------- | :-------
-  | Human             | `"LiveVoice"` | The CPA Result is notified after the CONNECTED event.
-  | Answering Machine | `"AnsweringMachine.Recording"` | The CPA Result is notified before the DISCONNECTED event (and no CONNECTED event is reported).
-  |                   | `"Unknown"` | If the call is answered and there was no Manifone AMD result, then if and only if "Manifone AMD" was requested the CPA Result "Unknown" is notified (and after the CONNECTED event).
+  | CPA Result | AMD Result        | Sequence
+  | :--------- | :---------------- | :-------
+  | `"LiveVoice"` | Human          | The CPA Result is notified after the CONNECTED event.
+  | `"AnsweringMachine.Recording"` | Answering Machine | The CPA Result is notified before the DISCONNECTED event (and no CONNECTED event is reported).
+  | `"Unknown"` |                  | If the call is answered and there was no Manifone AMD result, then if and only if "Manifone AMD" was requested the CPA Result "Unknown" is notified (and after the CONNECTED event).
 
 ## SIP Trunk failover
 NGMS supports creating Maniterm SIP Trunk and to provide failover addresses to other providers. In this case the type of Call Analysis to perform should be "Manifone AMD / NGMS CA".
