@@ -1,24 +1,25 @@
 # Manifone AMD
 Manifone provides Answering Machine Detection (AMD) services on its Maniterm SIP Trunks.
 
-In particular, the AMD services are capable to detect if a call reached the voice mailbox of a called party, based on the signaling provided by some mobile phone operators.
+In particular, the AMD services are capable to detect if a call reached the voice mailbox of the called party, based on the signaling provided by some mobile phone operators.
 
 NGMS 7.4+ (more precisely NGMS 7.3 with Hotfix build 536+) supports Manifone AMD, as part of the NGMS Call Progress Analysis (CPA) feature.
 
 ## Setting up a Maniterm SIP Trunk
 Contact Manifone to get a Maniterm SIP Trunk.
-No specific configuration is required on the NGMS side, just follow the Maniterm SIP Trunks prerequisites.
+
+No specific configuration is required on the NGMS side, just follow the Maniterm SIP Trunk prerequisites.
 
 ## Indicating if Manifone AMD must be requested
 When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled, using the optional AdditionalHeader in the MAKECALL request:
   | Request     | AdditionalHeader | Description
   | :---------- | :--------------- | :----------
-  | Default	|                  | let the Maniterm campaign default settings apply (as configured on maniterm.com, in the campaign AMD option). This is the default mode.
-  | Enabled     | `X-MANITERM-AMD: 1` | request to enable Manifone AMD on the call.
-  | Disabled    | `X-MANITERM-AMD: 0` | request to disable Manifone AMD on the call.
+  | Default	|                  | use the settings configured on the maniterm.com side (see the AMD option in the campaigns). This is the default mode.
+  | Enabled     | `"X-MANITERM-AMD: 1"` | request to enable Maniphone AMD on the call.
+  | Disabled    | `"X-MANITERM-AMD: 0"` | request to disable Maniphone AMD on the call.
 
 ## Indicating the types of Call Analysis to perform
-When Call Analysis is requested, you can specify the type of events on which the CPA result will be based:
+When Call Analysis is requested, you can specify the types of detection performed:
 * **Manifone AMD response** only: in the MAKECALL request, add the following parameter: `"Events": "ca-x-maniterm"`
 * **NGMS builtin Call Analysis** only: in the MAKECALL request, add the following parameter: `"Events": "ca"`
 * **Manifone AMD response with fallback to NGMS builtin Call Analysis** (if there is no Manifone AMD response): in the MAKECALL request, add the following parameter: `"Events": "ca ca-x-maniterm"`
