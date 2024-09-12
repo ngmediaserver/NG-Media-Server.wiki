@@ -10,7 +10,7 @@ Contact Manifone to get a Maniterm SIP Trunk.
 No specific configuration is required on the NGMS side, just follow the Maniterm SIP Trunks prerequisites.
 
 ## Indicating if Manifone AMD must be requested
-When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled: in the MAKECALL request, provide the following AdditionalHeader:
+When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled, using the optional AdditionalHeader in the MAKECALL request:
   | Request     | AdditionalHeader | Description
   | :---------- | :--------------- | :----------
   | Default	|                  | let the Maniterm campaign default settings apply (as configured on maniterm.com, in the campaign AMD option). This is the default mode.
