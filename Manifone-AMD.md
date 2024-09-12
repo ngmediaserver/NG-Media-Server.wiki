@@ -1,7 +1,10 @@
 # Manifone AMD
-early media enables to carry call progress tones and announcements before a call is connected. Early media is typically sent by server-side equipment, like by the PSTN or a PBX. Client-side equipment, like SIP Phones, will typically not send early media. In the absence of early media reception, a phone will typically generate a ringing tone to the caller for convenience.
+Manifone provides Answering Machine Detection (AMD) services, in particular it is capable to detect - based on the signaling - that the call was directed to the voice mailbox of some mobile phone operators.
+NGMS 7.4+ supports Manifone AMD.
 
-Client-side early media (reception of RTP before a call is connected) is supported since v4. Server-side early media (sending of RTP before a call is connected) requires NGMS 7.4 or higher.
+## indicating if Manifone must use AMD
 
-## progress message
+## indicating if Manifone AMD results must be used
+
 NGMS 7.4+ enables to send and report progress messages (SIP 183 Session Progress).
+
