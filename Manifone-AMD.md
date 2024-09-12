@@ -32,6 +32,10 @@ When Call Analysis is requested, you can specify the types of detection performe
   | Human             | 200 OK (CONNECTED) with X-MANITERM-RAMD header
   | Answering Machine | 603 Voicemail detected (DISCONNECTED) with X-MANITERM-RAMD header
 
+Beware of Manifone signaling that does not always reflect the true reality: 
+* 200 OK (CONNECTED) may not reflect the exact second when the call was answered (in the case of AMD on landline phone numbers). This consideration may apply to CDR for example: application CDR connection time may deviate by few seconds from telecom operator CDR for example.
+* 603 Voicemail detected (DISCONNECTED) may reflect in fact that the call was answered by the remote voice mailbox and then immediately dropped by Manifone, so calls with CPA AnsweringMachine.Recording reported before a DISCONNECTED event should not be accounted as a remotely rejected call (with a Q.850 cause 21 = Call Rejected), but rather equivalent to a locally dropped call (with a Q.850 cause 16 = Normal call clearing). This consideration may apply to call rejection statistics for example.
+
 ## CPA results based on Manifone AMD results
   | CPA Result | AMD Result        | Description
   | :--------- | :---------------- | :----------
