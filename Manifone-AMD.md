@@ -11,12 +11,12 @@ No specific configuration is required on the NGMS side, just follow the Maniterm
 
 ## Indicating if Manifone AMD must be requested
 When calling on a Maniterm SIP Trunk, you can request on a per call basis if Maniphone AMD must be used.
-* **Default**: this let the Maniterm campaign default settings apply (on maniterm.com, in the campaign settings, configure the AMD option). In the MAKECALL request, no specific parameter is needed.
+* **Default**: let the Maniterm campaign default settings apply (as configured on maniterm.com, in the campaign AMD option). This is the default mode.
 * **Enabled**: request to enable Manifone AMD on the call. In the MAKECALL request, add the following parameter: `"AdditionalHeader": "X-MANITERM-AMD: 1"`
 * **Disabled**: request to disable Manifone AMD on the call. In the MAKECALL request, add the following parameter: `"AdditionalHeader": "X-MANITERM-AMD: 0"`
 
 ## Indicating the types of Call Analysis to perform
-When Call Analysis is requested, you can request that NGMS returns a CPA result based on the following types:
+When Call Analysis is requested, you can specify the type of events on which the CPA result will be based:
 * **Manifone AMD response** only: in the MAKECALL request, add the following parameter: `"Events": "ca-x-maniterm"`
 * **NGMS builtin Call Analysis** only: in the MAKECALL request, add the following parameter: `"Events": "ca"`
 * **Manifone AMD response with fallback to NGMS builtin Call Analysis** (if there is no Manifone AMD response): in the MAKECALL request, add the following parameter: `"Events": "ca ca-x-maniterm"`
