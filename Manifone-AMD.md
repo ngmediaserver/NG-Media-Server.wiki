@@ -27,14 +27,15 @@ When Call Analysis is requested, you can specify the types of detection to perfo
   | `"ca ca-x-maniterm"` | Manifone AMD / NGMS CA | CPA result is based on Manifone AMD result. However if the AMD result is absent, use NGMS builtin Call Analysis result as a fallback.
 
 ## Manifone AMD results:
+With AMD enabled, Manifone basically replies that the call was answered (200 OK) when a Huan was detected, or that the call was rejected with StatusCode 603 (Voicemail detected) when a voice mailbox was reached, or that the call was rejected for another reason when the call was truly rejected.
   | Result            | INVITE Response
   | :---------------- | :-------
   | Human             | 200 OK (CONNECTED) with X-MANITERM-RAMD header
   | Answering Machine | 603 Voicemail detected (DISCONNECTED) with X-MANITERM-RAMD header
 
-Beware of Manifone signaling that does not always reflect the true reality: 
-* 200 OK (CONNECTED) may not reflect the exact second when the call was answered (in the case of AMD on landline phone numbers). This consideration may apply to CDR for example: application CDR connection time may deviate by few seconds from telecom operator CDR for example.
-* 603 Voicemail detected (DISCONNECTED) may reflect in fact that the call was answered by the remote voice mailbox and then immediately dropped by Manifone, so calls with CPA AnsweringMachine.Recording reported before a DISCONNECTED event should not be accounted as a remotely rejected call (with a Q.850 cause 21 = Call Rejected), but rather equivalent to a locally dropped call (with a Q.850 cause 16 = Normal call clearing). This consideration may apply to call rejection statistics for example.
+Beware of Manifone call setup signaling that does not fully reflect the reality: 
+* 200 OK (CONNECTED) may not reflect the exact second when the call was answered by the remote (in the case of AMD on landline phone numbers). This consideration may apply to CDR for example: application CDR connection time may deviate by few seconds from telecom operator CDR for example.
+* 603 Voicemail detected (DISCONNECTED) reflects that the call reached an answering machine (so potentially the final outbound call leg between Manifone and the telecom operator was answered but Manifone dropped that leg and dropped the one from NGMS without reporting an intermediate CONNECTED), so calls with CPA AnsweringMachine.Recording reported before a DISCONNECTED event should not be accounted as a remotely rejected call (with a Q.850 cause 21 = Call Rejected), but rather equivalent to a locally dropped call (with a Q.850 cause 16 = Normal call clearing). This consideration may apply to call rejection statistics for example, ensure you keep your statistics consistent with Manifone AMD.
 
 ## CPA results based on Manifone AMD results
   | CPA Result | AMD Result        | Description
