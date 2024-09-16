@@ -47,5 +47,5 @@ Beware of Manifone call setup signaling that does not fully reflect the reality:
   | `"Unknown"` |                  | If the call is answered and there was no Manifone AMD result, then if "Manifone AMD" was requested (without fallback to NGMS CA), then a CPA Result "Unknown" is notified immediately after the CONNECTED event.
 
 ## SIP Trunk failover
-NGMS supports creating Maniterm SIP Trunk with failover addresses to other providers. In this case the the types of Call Analysis to perform should be "Manifone AMD / NGMS CA".
+NGMS supports creating Maniterm SIP Trunk with failover addresses to other providers. In this case the types of Call Analysis to perform should be "Manifone AMD / NGMS CA" (Events `"ca ca-x-maniterm"`).
 
