@@ -28,7 +28,7 @@ When Call Analysis is requested, you can specify the types of detection to perfo
   | `"ca"`               | NGMS CA           | CPA result is based on NGMS builtin Call Analysis result only.
   | `"ca ca-x-maniterm"` | Manifone AMD / NGMS CA | CPA result is based on Manifone AMD result. However if the AMD result is absent, use NGMS builtin Call Analysis result as a fallback.
 
-## Manifone AMD results:
+## Manifone AMD results
 With AMD enabled, Manifone basically replies that the call was answered (200 OK) when a Huan was detected, or that the call was rejected with StatusCode 603 (Voicemail detected) when a voice mailbox was reached, or that the call was rejected for another reason when the call was truly rejected.
   | Result            | INVITE Response
   | :---------------- | :-------
