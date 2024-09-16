@@ -10,7 +10,7 @@ Contact Manifone to get a Maniterm SIP Trunk.
 
 * On the NGMS side, no specific configuration is required, just follow the Maniterm SIP Trunk prerequisites (which may support only Transport UDP and may not support SRTP)
 
-* On the maniterm.com side, in the Campaigns settings you MUST enable the "Feedback AMD" option. You SHOULD also enable by default the "Activate A.M.D" option, but this is not mendatory if the Communication Application explicitly enable AMD by sending the AdditionalHeader "X-MANITERM-AMD: 1".
+* On the maniterm.com side, in the Campaigns settings you MUST enable the "Feedback AMD" option. You SHOULD also enable by default the "Activate A.M.D" option, but this is not mendatory if the Communication Application explicitly enables AMD by sending the AdditionalHeader "X-MANITERM-AMD: 1".
 
 ## Indicating if Manifone AMD must be requested
 When calling on a Maniterm SIP Trunk, you can specify on a per call basis if the Maniphone AMD must be enabled or disabled or if maniterm.com settings should apply, using the optional AdditionalHeader parameter in the MAKECALL request:
