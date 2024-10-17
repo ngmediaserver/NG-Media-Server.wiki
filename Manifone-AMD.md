@@ -29,7 +29,7 @@ When Call Analysis is requested, you can specify the types of detection to perfo
   | `"ca ca-x-maniterm"` | Manifone AMD / NGMS CA | CPA result is based on Manifone AMD result. However if the AMD result is absent, use NGMS builtin Call Analysis result as a fallback.
 
 ## Manifone AMD results
-With AMD enabled, Manifone basically replies that the call was answered (200 OK) when a Huan was detected, or that the call was rejected with StatusCode 603 (Voicemail detected) when a voice mailbox was reached, or that the call was rejected for another reason when the call was truly rejected.
+With AMD enabled, Manifone basically replies that the call was answered (200 OK) when a Human was detected, or that the call was rejected with StatusCode 603 (Voicemail detected) when a voice mailbox was reached, or that the call was rejected for another reason when the call was truly rejected.
   | Result            | INVITE Response
   | :---------------- | :-------
   | Human             | 200 OK (CONNECTED) with X-MANITERM-RAMD header
@@ -48,8 +48,8 @@ Beware of Manifone call setup signaling that does not fully reflect the reality:
 
 ## Maniterm SIP Trunk coupling mode
 NGMS can interoperate with the Manifone AMD services in 2 coupling modes:
-* **tight**: NGMS relies exclusively on the X-MANITERM-* SIP headers. This is the finest coupling mode with the Manifone AMD services. This is the recommended mode. This mode is compatible with Maniterm SIP Trunk failover to other providers.
-* **loose**: NGMS relies exclusively on the basic 603 and 200 response codes. This mode is useful if an equipment in the path does not forward the X-MANITERM-* SIP headers, like when the Maniterm SIP Trunk are configured on a PBX that does not forward the X-MANITERM-* SIP headers. This mode is NOT compatible with Maniterm SIP Trunk failover to other providers. If "Manifone AMD / NGMS CA" are both requested, only "Manifone AMD" will be performed.
+* **tight**: NGMS relies on the 200 and 603 response codes and the presence of the X-MANITERM-RAMD SIP headers. This is the finest coupling mode with the Manifone AMD services. This is the recommended mode. This mode enables reliable results in case of SIP Trunk failover from Maniterm to another provider.
+* **loose**: NGMS relies solely on the 200 and 603 response codes. This mode is useful if an equipment in the path does not forward the X-MANITERM-* SIP headers, like when the Maniterm SIP Trunk is configured on a PBX that does not forward the X-MANITERM-* SIP headers. This mode does NOT enable reliable results in case of SIP Trunk failover from Maniterm to another provider. If "Manifone AMD / NGMS CA" are both requested, only "Manifone AMD" will be performed.
 
 ## SIP Trunk failover
 With the **tight** coupling mode, NGMS fully supports to create Maniterm SIP Trunk with failover addresses to other providers. In this case the types of Call Analysis to perform should be "Manifone AMD / NGMS CA" (Events `"ca ca-x-maniterm"`).
