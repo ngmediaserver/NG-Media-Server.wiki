@@ -53,7 +53,7 @@ Manifone AMD results is based primarily on the INVITE response code 200 (Human) 
 
 The Maniterm SIP Trunk also provides X-MANITERM-RAMD headers with finer results. The absence of those headers enables to detect that the Manifone AMD was not performed (like if a failover to another provider occurred) and to fallback with NGMS CA.
 
-We do recommend to rely also on the X-MANITERM-RAMP headers for unambiguous Call Analysis results and to enable failover between Manifone AMD and NGMS CA. However some deployments may not forward the X-MANITERM-RAMP headers, like if the Maniterm SIP Trunk is configured on a PBX that does not enable to forward custom SIP headers. 
+We do recommend to rely also on the X-MANITERM-RAMD headers for unambiguous Call Analysis results and to enable failover between Manifone AMD and NGMS CA. However some deployments may not forward the X-MANITERM-RAMD headers, like if the Maniterm SIP Trunk is configured on a PBX that does not enable to forward custom SIP headers. 
 
 When relying just on the INVITE response code, beware that side effects may be encountered. For example, if for some reasons a PBX does not route the call to the Maniterm SIP Trunk and if the call is rejected by the called user (603 Decline) without leading to a redirection to his mailbox, then the original response code 603 (Decline) will be forwarded to NGMS and an Answering Machine detection will be reported.
 
