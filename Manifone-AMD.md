@@ -48,9 +48,12 @@ Beware of Manifone call setup signaling that does not fully reflect the reality:
 
 ## XManitermRAMD setting
 Manifone AMD results are basically relying on the INVITE response code (200 or 603).
+
 In addition, the Maniterm SIP Trunks deliver X-MANITERM-RAMD SIP headers that provide finer AMD results. The absence of those headers also enables to detect that the Manifone AMD was not performed (like if a failover to another provider occurred) and to fallback with NGMS CA.
+
 We do recommend to rely on the presence of X-MANITERM-RAMP SIP headers for the best Call Analysis results, however some configurations may prevent it, like if the Maniterm SIP Trunk is configured on a PBX that does not forward the X-MANITERM-RAMD SIP headers. 
-In general.json, the XManitermRAMD setting (boolean, with default value false) indicates if NGMS should rely (true) on the presence of the X-MANITERM-RAMD headers or if NGMS should just rely on the INVITE response code (false).
+
+In general.json, the XManitermRAMD setting (boolean, with the default value set to false) indicates if NGMS should rely on the presence of the X-MANITERM-RAMD headers (true) or if NGMS should just rely on the INVITE response code (false).
 
 ## SIP Trunk failover
 NGMS fully supports to create Maniterm SIP Trunk with failover addresses to other providers. In this case the types of Call Analysis to perform should be "Manifone AMD / NGMS CA" (Events `"ca ca-x-maniterm"`).
