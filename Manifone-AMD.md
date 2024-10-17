@@ -46,6 +46,11 @@ Beware of Manifone call setup signaling that does not fully reflect the reality:
   | `"AnsweringMachine.Recording"` | Answering Machine | The CPA Result is notified before the DISCONNECTED event (and no CONNECTED event is reported).
   | `"Unknown"` |                  | If the call is answered and there was no Manifone AMD result, then if "Manifone AMD" was requested (without fallback to NGMS CA), then a CPA Result "Unknown" is notified immediately after the CONNECTED event.
 
+## Maniterm SIP Trunk coupling mode
+NGMS can interoperate with the Manifone AMD services in 2 coupling modes:
+* **tight**: NGMS relies exclusively on the X-MANITERM-* SIP headers. This is the finest coupling mode with the Manifone AMD services. This is the recommended mode. This mode is compatible with SIP Trunk failover from Manifone to other providers.
+* **loose**: NGMS relies exclusively on the basic 603 and 200 response codes. This mode is useful if an equipment in the path does not forward the X-MANITERM-* SIP headers, like when the Maniterm SIP Trunk are configured on a PBX that does not forward the X-MANITERM-* SIP headers. This mode is NOT compatible with SIP Trunk failover from Manifone to other providers. If "Manifone AMD / NGMS CA" are both requested, only "Manifone AMD" will be performed.
+
 ## SIP Trunk failover
-NGMS supports creating Maniterm SIP Trunk with failover addresses to other providers. In this case the types of Call Analysis to perform should be "Manifone AMD / NGMS CA" (Events `"ca ca-x-maniterm"`).
+With the **tight** coupling mode, NGMS fully supports to create Maniterm SIP Trunk with failover addresses to other providers. In this case the types of Call Analysis to perform should be "Manifone AMD / NGMS CA" (Events `"ca ca-x-maniterm"`).
 
