@@ -4,16 +4,18 @@ This document provides information for migrating from the Microsoft Telephony AP
 
 ## Key Differences ##
 
-  | Difference | TAPI-based applications             | UCS API-based application
-  | :--------- | :---------------------------------- | :------------------
-  | Publisher  | Microsoft                           | NG Media
-  | Platform   | Windows                             | Windows, Linux (Ubuntu)
-  | API        | Win32 (tapi32.dll)                  | Web Services API (/ngms/ucs)
+The Telephony Application Programming Interface (TAPI) is a Microsoft Windows API, which provides Computer Telephony Integration and enables PCs running Microsoft Windows to control and monitor telephone services. 
 
+  | Differences | TAPI               | UCS API
+  | :---------- | :----------------- | :------------------
+  | API         | Win32 (TAPI DLL)   | Web Services API (/ngms/ucs)
+  | Language    | C                  | Any
+  | Platform    | Windows            | Windows, Linux (Ubuntu)
+  | Publisher   | Microsoft          | NG Media
 
-  | API        | 
-  | API        | 
+* The `Cause` parameter (in CLEARCALL request) 
 
+TAPI models Line, Calls, Addresses
 
 ## REST Resources
 
@@ -39,13 +41,13 @@ In addition, some operations operate on sub-collection resources of the call:
 
 Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeechs).
 
-## Requests
+## Line Device Functions
  Messages sent by the Client to NG Media Server.
 
-| Command (Web Services)		| operationId			| Method 	| Path						| Remarks
+| Line Device Functions (TAPI)		| operationId			| Method 	| Path						| Remarks
 | :------------------------------------ | :---------------------------- | :------------ | :-------------------------------------------- | :------
 | - 				 	| GetCalls  			| GET   	| /calls    				 	|
-| MAKECALL 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
+| lineMakeCall 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
 | - 				 	| GetCall			| GET		| /calls/{id}					|
 | CLEARCALL 				| ClearCall			| POST		| /calls/{id}/clear				| 
 | - 				 	| AcceptCall			| POST		| /calls/{id}/accept				| The Client is now responsible to accept the call 
