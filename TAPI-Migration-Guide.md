@@ -2,6 +2,13 @@
 
 This document provides information for migrating from the Microsoft Telephony API (TAPI) to the [[UCS API]].
 
+## Key Differences ##
+
+  | TAPI-based applications             | UCS API-based application
+  | :---------------------------------- | :------------------
+  | /calls/{id}/conferences		| Yes (each sub-item is a conferenced call)
+
+
 ## REST Resources
 
 ![Alt text](https://github.com/ngmediaserver/Images/blob/main/20201115%20REST%20Call.svg)
