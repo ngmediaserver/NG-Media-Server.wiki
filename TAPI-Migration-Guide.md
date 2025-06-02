@@ -4,9 +4,15 @@ This document provides information for migrating from the Microsoft Telephony AP
 
 ## Key Differences ##
 
-  | TAPI-based applications             | UCS API-based application
-  | :---------------------------------- | :------------------
-  | /calls/{id}/conferences		| Yes (each sub-item is a conferenced call)
+  | Difference | TAPI-based applications             | UCS API-based application
+  | :--------- | :---------------------------------- | :------------------
+  | Publisher  | Microsoft                           | NG Media
+  | Platform   | Windows                             | Windows, Linux (Ubuntu)
+  | API        | Win32 (tapi32.dll)                  | Web Services API (/ngms/ucs)
+
+
+  | API        | 
+  | API        | 
 
 
 ## REST Resources
