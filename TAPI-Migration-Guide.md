@@ -15,24 +15,20 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 
   | TAPI               | UCS API
   | :----------------- | :------------------
-  | Provider (dwProviderID            | ❌ not applicable (no TAPI provider concept)
-  | Application (hLineApp)            | ❌ not applicable (no TAPI application concept)
-  | Line Device (hLine, dwDevicID)    | ❌ not applicable (no TAPI line concept)
+  | Provider (dwProviderID            | ❌ not applicable (no TAPI provider concept, just this implicit provider)
+  | Application (hLineApp)            | ❌ not applicable (no TAPI application concept, just this implicit application)
+  | Line Device (hLine, dwDevicID)    | ❌ not applicable (no TAPI line concept, just this implicit line capable of many calls)
   | Phone Device (hPhone, dwDeviceID) | ❌ not applicable (no TAPI phone concept ; see WebRTC)
   | Address (dwAddressID)             | ❌ not applicable (no TAPI address concept)
   | Call (hCall)                      | ✅ applicable
   | Conference Calls (hCall)          | ❌ not applicable (no TAPI conference call concept, only calls conferenced together)
-  | LINE_REPLY                        | ❌ not applicable (no TAPI asynchronous concept) ; with MakeCall, the call id is now allocated by the server and returned in the Response
-* TODO: DevSpecific
+  | Device Specific                   | ❌ not applicable (no TAPI device specific concept, all functions have a separate Method and Path)
+  | LINE_REPLY                        | ❌ not applicable (no TAPI asynchronous concept ; with MakeCall, the call id is returned in the Response)
 * TODO: Messages
 * TODO: WAVE
 * TODO: FAX
 * TODO: VIDEO
 * TODO: SIP, WebRTC
-
-* TODO: The `Line` architecture, which often models is not relevant in the UCS API. In the UCS API you can only make and receive calls
-
-TODO: TAPI models Line, Calls, Addresses
 
 ## REST Resources
 
@@ -134,11 +130,17 @@ Line Device Functions (TAPI) currently not supported
 | lineSendUserUserInfo		        | ❌ currently not supported
 | lineReleaseUserUserInfo		| ❌ currently not supported
 | lineGatherDigits			| ❌ currently not supported
+| lineSetCallData                       | ❌ currently not supported (no TAPI application concept)
+| lineGetConfRelatedCalls               | ❌ not applicable (no TAPI conference call concept)
 | linePrepareAddToConference            | ❌ not applicable (no TAPI conference call concept)
 | lineSetupTransfer                     | split as HoldCall and then MakeCall
 | lineSetupConference                   | split as HoldCall and then MakeCall
 | lineSwapHold                          | split as HoldCall and then RetrieveCall
+| lineDevSpecific                       | ❌ not applicable (no TAPI Device Specific context)
+| lineDevSpecificFeature                | ❌ not applicable (no TAPI Device Specific context)
 | lineDeallocateCall                    | ❌ not applicable (disconnected calls are always released)
+| lineGetCallInfo                       | ❌ not applicable (call info and status changed are notified)
+| lineGetCallStatus                     | ❌ not applicable (call info and status changed are notified)
 | lineGetProviderList                   | ❌ not applicable (no TAPI provider concept)
 | lineAddProvider                       | ❌ not applicable (no TAPI provider concept)
 | lineRemoveProvider                    | ❌ not applicable (no TAPI provider concept)
@@ -149,11 +151,16 @@ Line Device Functions (TAPI) currently not supported
 | lineGetIcon                           | ❌ not applicable (no TAPI line concept)
 | lineGetID                             | ❌ not applicable (no TAPI line concept)
 | lineGetLineDevStatus                  | ❌ not applicable (no TAPI line concept)
-| lineGetDevConfig                      | ❌ not applicable (no TAPI line concept)
+| lineSetLineDevStatus                  | ❌ not applicable (no TAPI line concept)
+| lineGetDevConfig                      | ❌ not applicable (no TAPI line concept ; the REST API enables to read the configuration)
+| lineSetDevConfig                      | ❌ not applicable (no TAPI line concept ; the REST API enables to update the configuration)
 | lineOpen                              | ❌ not applicable (no TAPI line concept)
 | lineClose                             | ❌ not applicable (no TAPI line concept)
 | lineNegotiateAPIVersion               | ❌ not applicable (no TAPI line concept)
 | lineNegotiateExtVersion               | ❌ not applicable (no TAPI line concept)
+| lineSetNumRings                       | ❌ not applicable (no TAPI line concept)
+| lineGetStatusMessages                 | ❌ not applicable (no TAPI line concept)
+| lineSetStatusMessages                 | ❌ not applicable (no TAPI line concept)
 | lineGetAddressCaps                    | ❌ not applicable (no TAPI address concept)
 | lineGetAddressID                      | ❌ not applicable (no TAPI address concept)
 | lineGetAddressStatus                  | ❌ not applicable (no TAPI address concept)
@@ -168,36 +175,25 @@ Line Device Functions (TAPI) currently not supported
 
 
 [lineCallbackFunc](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nc-tapi-linecallback)
-[lineDevSpecific](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedevspecific)
-[lineDevSpecificFeature](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedevspecificfeature)
-[lineGetCallInfo](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetcallinfo)
-[lineGetCallStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetcallstatus)
-[lineGetConfRelatedCalls](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetconfrelatedcalls)
 
 [lineGetCountry](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetcountry)
 [lineGetMessage](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetmessage)
 [lineGetNewCalls](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetnewcalls)
 [lineGetNumRings](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetnumrings)
 [lineGetRequest](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetrequest)
-[lineGetStatusMessages](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetstatusmessages)
 [lineGetTranslateCaps](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegettranslatecaps)
 
 [lineMonitorMedia](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitormedia)
 
 [lineRegisterRequestRecipient](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineregisterrequestrecipient)
 [lineSetAppSpecific](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetappspecific)
-[lineSetCallData](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcalldata)
 [lineSetCallParams](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallparams)
 [lineSetCallPrivilege](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallprivilege)
 [lineSetCallQualityOfService](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallqualityofservice)
 [lineSetCallTreatment](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcalltreatment)
 [lineSetCurrentLocation](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcurrentlocation)
-[lineSetDevConfig](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetdevconfig)
-[lineSetLineDevStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetlinedevstatus)
 [lineSetMediaControl](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetmediacontrol)
 [lineSetMediaMode](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetmediamode)
-[lineSetNumRings](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetnumrings)
-[lineSetStatusMessages](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetstatusmessages)
 [lineSetTerminal](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetterminal)
 [lineSetTollList](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesettolllist)
 
