@@ -20,7 +20,7 @@ Except for the DELETERECORD and KEEPALIVE, all requests and responses manipulate
 In addition, some operations operate on sub-collection resources of the call:
 
   | Sub-collection resources            | Multiple sub-items support
-  | ----------------------------------- | -------------------
+  | :---------------------------------- | :------------------
   | /calls/{id}/conferences		| Yes (each sub-item is a conferenced call)
   | /calls/{id}/playMedias		| Yes (each sub-item is a file in the playlist)
   | /calls/{id}/recordMedias		| No
@@ -37,7 +37,7 @@ Most call sub-collection resources currently support having only a Single sub-it
  Messages sent by the Client to NG Media Server.
 
 | Command (Web Services)		| operationId			| Method 	| Path						| Remarks
-| ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
+| :------------------------------------ | :---------------------------- | :------------ | :-------------------------------------------- | :------
 | - 				 	| GetCalls  			| GET   	| /calls    				 	|
 | MAKECALL 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
 | - 				 	| GetCall			| GET		| /calls/{id}					|
@@ -130,7 +130,7 @@ Also a **response** may be requested with other **requests** for debugging purpo
  Messages sent by NG Media Server to the Client.
 
 | Event (Web Services)				| operationId 	| Method 	| Path						| Remarks
-| ----------------------------- | ------------------------- | --------- | ----------------------------------------- | -------
+| :-------------------------------------------- | :------------ | :------------ | :-------------------------------------------- | :------
 | DIALIN 					| onMakeCall	| POST		| /calls					|
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: acceptAck }
 | RINGING 	 				| onModifyCall	| PATCH		| /calls/{id}					| { Op: accept, State: delivered }
@@ -188,7 +188,7 @@ Exceptions:
 * `Number` parameter name postfixes were renamed into `Uri` (for example, `CalledNumber` was renamed into `ToUri`): the new names and meaning natively match most recent protocols coming from the web standards (rfcs). The meaning evolved from describing a phone Number to describing a Uri. To easily switch from a phone Number to a Uri, you can use the "callto" Uri scheme: the phone number 2000 can be expressed as the URL callto:2000. Note that this also perfectly matches numbers with some special characters, like callto:+12345678901 (number with E.164 international prefix), callto:34#2000 (number with a function code interpreted by a PBX or operator), or callto:bob (translated as sip:bob@host with SIP, the host being the remote domain of the trunk used). Phone Numbers support is still available, but Uri should be used instead. Version 6.0 up to 6.1.8 support only raw phone Numbers (numbers with an optional leading "+" sign followed by digits, "*" or "#" characters). Starting with version 6.1.9, 'visual-separator' characters are now supported in phone Numbers: space, ".", "-", "(", ")" are now accepted and are removed when dialing.
 * The `Cause` parameter (in CLEARCALL request) was encoded as a 16-bit hexadecimal number with the format 0x34XX for Q.850 cause and 0x33YY for error protocol layer 1/2/3. It is now a signed integer with positive values representing a Q.850 cause (as a decimal number) and negative values representing other causes.
   | Web Services API				| UCS API	 				
-  | ----------------------------- | -------------------------
+  | :------------------------------------------ | :------------------------
   | 0x3401 			 		| 1
   | 0x3402 			 		| 2
   | ... 				 	| ...
@@ -208,7 +208,7 @@ Exceptions:
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
 * The `Tone` parameter (in SENDTONE request) accepts tone names in addition to tone frequency (in hertz).
   | Tone names
-  | -----------------------------
+  | :----------------------------
   | busy
   | callWaiting
   | congestion
@@ -221,7 +221,7 @@ Exceptions:
   | pay
 * The `Country` parameter (in SENDTONE request) was added in Release 6.2. When a tone name is used, the Country parameter enables to generate the tone for the indicated country. This value should be ISO 3166-1 Alpha-2 code or an international phone number or prefix in E.164 format. If the Country parameter is not specified, the default country for the computer applies.
   | Country format | Example
-  | ---------------|--------------
+  | :------------- | :-------------
   | ISO 3166-1 Alpha-2 code (recommended) | US (United States), GB (United Kingdom), FR (France), DE (Germany), ...
   | ISO 3166-1 Alpha-3 code | USA (United States), GBR (United Kingdom), FRA (France), DEU (Germany), ...
   | County name (for test purposes only\*) | United States, United Kingdom, France, Germany, ...
