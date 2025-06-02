@@ -21,6 +21,10 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 * TODO: DevSpecific
 * TODO: LINE_REPLY
 * TODO: Messages
+* WAVE
+* FAX
+* VIDEO
+* SIP, WebRTC
 
 * TODO: The `Line` architecture, which often models is not relevant in the UCS API. In the UCS API you can only make and receive calls
 
@@ -65,13 +69,13 @@ Most call sub-collection resources currently support having only a Single sub-it
 | lineHold 				| HoldCall			| POST		| /calls/{id}/hold				| 
 | lineUnhold 				| RetrieveCall			| POST		| /calls/{id}/retrieve				| 
 | lineBlindTransfer			| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer		| 
-| TRANSFERCALL 				| TransferCall			| POST		| /calls/{id}/transfer				| 
-| ~~REMOTEANSWERCALL?~~ 		| RemoteAnswerCall		| POST		| /calls/{id}/remoteAnswer			| 
-| ~~REMOTEHOLDCALL?~~ 			| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
-| ~~REMOTERETRIEVECALL?~~ 		| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve			|
+| lineCompleteTransfer LINETRANSFERMODE_TRANSFER | TransferCall			| POST		| /calls/{id}/transfer				| 
+| - 				 	| RemoteAnswerCall		| POST		| /calls/{id}/remoteAnswer			| 
+| - 				 	| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
+| - 				 	| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve			|
 | - 				 	| GetCallConferences		| GET		| /calls/{id}/conferences			|
-| ADDTOCONF 				| AddCallConference		| POST		| /calls/{id}/conferenceAdd			| 
-| REMFROMCONF 				| RemoveCallConference		| POST		| /calls/{id}/conferenceRemove			| 
+| lineAddToConference			| AddCallConference		| POST		| /calls/{id}/conferenceAdd			| 
+| lineRemoveFromConference		| RemoveCallConference		| POST		| /calls/{id}/conferenceRemove			| 
 | - 				 	| GetCallPlayMedias		| GET		| /calls/{id}/playMedias			|
 | PLAY 				 	| StartCallPlayMedia		| POST		| /calls/{id}/playMedias			| 
 | - 				 	| GetCallPlayMedia		| GET		| /calls/{id}/playMedias/{mediaId}		|
@@ -113,20 +117,18 @@ Most call sub-collection resources currently support having only a Single sub-it
 
 
 
+lineCompleteTransfer LINETRANSFERMODE_CONFERENCE
 
 [lineAddProvider](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineaddprovider)
 
 [linePark](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linepark)
 [linePickup](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linepickup)
 
-[lineAddToConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineaddtoconference)
-
 [lineClose](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineclose)
 
 [lineCompleteCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linecompletecall)
 
 [lineCallbackFunc](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nc-tapi-linecallback)
-[lineCompleteTransfer](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linecompletetransfer)
 [lineConfigDialog](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineconfigdialog)
 [lineConfigDialogEdit](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineconfigdialogedit)
 [lineConfigProvider](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineconfigprovider)
@@ -173,7 +175,6 @@ Most call sub-collection resources currently support having only a Single sub-it
 [linePrepareAddToConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineprepareaddtoconference)
 [lineRegisterRequestRecipient](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineregisterrequestrecipient)
 [lineReleaseUserUserInfo](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linereleaseuseruserinfo)
-[lineRemoveFromConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineremovefromconference)
 [lineRemoveProvider](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineremoveprovider)
 [lineSecureCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesecurecall)
 [lineSendUserUserInfo](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesenduseruserinfo)
