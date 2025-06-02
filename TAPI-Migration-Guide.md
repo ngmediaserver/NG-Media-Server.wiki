@@ -118,31 +118,31 @@ Line Device Functions (TAPI) currently not supported
 
 | Line Device Functions (TAPI)		| Remarks
 | :------------------------------------ | :------
-| lineDial				| NOT supported (currently)
-| linePark				| NOT supported (currently)
-| lineUnpark				| NOT supported (currently)
-| linePickup				| NOT supported (currently)
-| lineForward				| NOT supported (currently)
-| lineCompleteCall			| NOT supported (currently)
-| lineUncompleteCall			| NOT supported (currently)
-| lineForward				| NOT supported (currently)
-| lineGatherDigits			| NOT supported (currently)
+| lineDial				| ❌ currently not supported
+| linePark				| ❌ currently not supported
+| lineUnpark				| ❌ currently not supported
+| linePickup				| ❌ currently not supported
+| lineForward				| ❌ currently not supported
+| lineCompleteCall			| ❌ currently not supported
+| lineUncompleteCall			| ❌ currently not supported
+| lineForward				| ❌ currently not supported
+| lineGatherDigits			| ❌ currently not supported
 | lineSetupTransfer                     | split as HoldCall and then MakeCall
 | lineSetupConference                   | split as HoldCall and then MakeCall
 | lineSwapHold                          | split as HoldCall and then RetrieveCall
-| lineDeallocateCall                    | NOT applicable (disconnected calls are always released)
-| lineAddProvider                       | NOT applicable (no provider concept)
-| lineOpen                              | NOT applicable (no line concept)
-| lineClose                             | NOT applicable (no line concept)
-| lineGetDevCaps                        | NOT applicable (no line concept)
-| lineGetIcon                           | NOT applicable (no line concept)
-| lineGetID                             | NOT applicable (no line concept)
-| lineGetLineDevStatus                  | NOT applicable (no line concept)
-| lineGetDevConfig                      | NOT applicable (no line concept)
-| lineGetAddressCaps                    | NOT applicable (no address concept)
-| lineGetAddressID                      | NOT applicable (no address concept)
-| lineGetAddressStatus                  | NOT applicable (no address concept)
-| lineGetAppPriority                    | NOT applicable (no application priority concept)
+| lineDeallocateCall                    | ❌ not applicable (disconnected calls are always released)
+| lineAddProvider                       | ❌ not applicable (no provider concept)
+| lineOpen                              | ❌ not applicable (no line concept)
+| lineClose                             | ❌ not applicable (no line concept)
+| lineGetDevCaps                        | ❌ not applicable (no line concept)
+| lineGetIcon                           | ❌ not applicable (no line concept)
+| lineGetID                             | ❌ not applicable (no line concept)
+| lineGetLineDevStatus                  | ❌ not applicable (no line concept)
+| lineGetDevConfig                      | ❌ not applicable (no line concept)
+| lineGetAddressCaps                    | ❌ not applicable (no address concept)
+| lineGetAddressID                      | ❌ not applicable (no address concept)
+| lineGetAddressStatus                  | ❌ not applicable (no address concept)
+| lineGetAppPriority                    | ❌ NOT applicable (no application priority concept)
 | lineConfigDialog                      | configuration available through the Web Admin UI: /ngms/admin
 | lineConfigDialogEdit                  | configuration available through the Web Admin UI: /ngms/admin
 | lineConfigProvider                    | configuration available through the Web Admin UI: /ngms/admin
