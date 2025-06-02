@@ -4,7 +4,7 @@ This document provides information for migrating from the Microsoft Telephony AP
 
 ## Key Differences ##
 
-The Telephony Application Programming Interface (TAPI) is a Microsoft Windows API, which provides Computer Telephony Integration and enables PCs running Microsoft Windows to control and monitor telephone services. 
+TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Windows API, which provides Computer Telephony Integration and enables PCs running Microsoft Windows to control and monitor telephone services. 
 
   | Differences | TAPI               | UCS API
   | :---------- | :----------------- | :------------------
@@ -13,9 +13,18 @@ The Telephony Application Programming Interface (TAPI) is a Microsoft Windows AP
   | Platform    | Windows            | Windows, Linux (Ubuntu)
   | Publisher   | Microsoft          | NG Media
 
-* The `Cause` parameter (in CLEARCALL request) 
+* TODO: Line Device (hLine, dwDevicID)
+* TODO: Phone Device (hPhone, dwDeviceID)
+* TODO: Addresses (dwAddress)
+* TODO: Calls (hCall)
+* TODO: hLineApp
+* TODO: DevSpecific
+* TODO: LINE_REPLY
+* TODO: Messages
 
-TAPI models Line, Calls, Addresses
+* TODO: The `Line` architecture, which often models is not relevant in the UCS API. In the UCS API you can only make and receive calls
+
+TODO: TAPI models Line, Calls, Addresses
 
 ## REST Resources
 
