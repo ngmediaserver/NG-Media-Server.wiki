@@ -58,13 +58,13 @@ Most call sub-collection resources currently support having only a Single sub-it
 | - 				 	| GetCalls  			| GET   	| /calls    				 	|
 | lineMakeCall 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
 | - 				 	| GetCall			| GET		| /calls/{id}					|
-| CLEARCALL 				| ClearCall			| POST		| /calls/{id}/clear				| 
-| - 				 	| AcceptCall			| POST		| /calls/{id}/accept				| The Client is now responsible to accept the call 
-| ANSWERCALL 				| AnswerCall			| POST		| /calls/{id}/answer				| 
-| DEFLECTCALL 				| DeflectCall			| POST		| /calls/{id}/deflect				| 
-| HOLDCALL 				| HoldCall			| POST		| /calls/{id}/hold				| 
-| RETRIEVECALL 				| RetrieveCall			| POST		| /calls/{id}/retrieve				| 
-| SINGLESTEPTRANSFERCALL 		| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer		| 
+| lineDrop 				| ClearCall			| POST		| /calls/{id}/clear				| 
+| lineAccept			 	| AcceptCall			| POST		| /calls/{id}/accept				| The Client is now responsible to accept the call 
+| lineAnswer 				| AnswerCall			| POST		| /calls/{id}/answer				| 
+| lineRedirect 				| DeflectCall			| POST		| /calls/{id}/deflect				| 
+| lineHold 				| HoldCall			| POST		| /calls/{id}/hold				| 
+| lineUnhold 				| RetrieveCall			| POST		| /calls/{id}/retrieve				| 
+| lineBlindTransfer			| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer		| 
 | TRANSFERCALL 				| TransferCall			| POST		| /calls/{id}/transfer				| 
 | ~~REMOTEANSWERCALL?~~ 		| RemoteAnswerCall		| POST		| /calls/{id}/remoteAnswer			| 
 | ~~REMOTEHOLDCALL?~~ 			| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
@@ -109,6 +109,112 @@ Most call sub-collection resources currently support having only a Single sub-it
 | - 				 	| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
 | STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
 | KEEPALIVE \*\*			| -				| -		| -						|
+
+
+
+
+
+[lineAddProvider](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineaddprovider)
+
+[linePark](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linepark)
+[linePickup](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linepickup)
+
+[lineAddToConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineaddtoconference)
+
+[lineClose](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineclose)
+
+[lineCompleteCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linecompletecall)
+
+[lineCallbackFunc](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nc-tapi-linecallback)
+[lineCompleteTransfer](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linecompletetransfer)
+[lineConfigDialog](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineconfigdialog)
+[lineConfigDialogEdit](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineconfigdialogedit)
+[lineConfigProvider](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineconfigprovider)
+[lineDeallocateCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedeallocatecall)
+[lineDevSpecific](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedevspecific)
+[lineDevSpecificFeature](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedevspecificfeature)
+[lineDial](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedial)
+[lineForward](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineforward)
+[lineGatherDigits](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegatherdigits)
+[lineGenerateDigits](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegeneratedigits)
+[lineGenerateTone](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegeneratetone)
+[lineGetAddressCaps](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetaddresscaps)
+[lineGetAddressID](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetaddressid)
+[lineGetAddressStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetaddressstatus)
+[lineGetAppPriority](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetapppriority)
+[lineGetCallInfo](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetcallinfo)
+[lineGetCallStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetcallstatus)
+[lineGetConfRelatedCalls](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetconfrelatedcalls)
+[lineGetCountry](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetcountry)
+[lineGetDevCaps](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetdevcaps)
+[lineGetDevConfig](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetdevconfig)
+[lineGetIcon](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegeticon)
+[lineGetID](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetid)
+[lineGetLineDevStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetlinedevstatus)
+[lineGetMessage](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetmessage)
+[lineGetNewCalls](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetnewcalls)
+[lineGetNumRings](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetnumrings)
+[lineGetProviderList](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetproviderlist)
+[lineGetRequest](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetrequest)
+[lineGetStatusMessages](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetstatusmessages)
+[lineGetTranslateCaps](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegettranslatecaps)
+[lineHandoff](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linehandoff)
+[lineInitialize](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineinitialize)
+[lineInitializeEx](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineinitializeexa)
+[lineMakeCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemakecall)
+[lineMonitorDigits](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitordigits)
+[lineMonitorMedia](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitormedia)
+[lineMonitorTones](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitortones)
+[lineNegotiateAPIVersion](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linenegotiateapiversion)
+[lineNegotiateExtVersion](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linenegotiateextversion)
+[lineOpen](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineopen)
+
+
+[linePrepareAddToConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineprepareaddtoconference)
+[lineRegisterRequestRecipient](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineregisterrequestrecipient)
+[lineReleaseUserUserInfo](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linereleaseuseruserinfo)
+[lineRemoveFromConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineremovefromconference)
+[lineRemoveProvider](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineremoveprovider)
+[lineSecureCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesecurecall)
+[lineSendUserUserInfo](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesenduseruserinfo)
+[lineSetAppPriority](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetapppriority)
+[lineSetAppSpecific](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetappspecific)
+[lineSetCallData](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcalldata)
+[lineSetCallParams](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallparams)
+[lineSetCallPrivilege](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallprivilege)
+[lineSetCallQualityOfService](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallqualityofservice)
+[lineSetCallTreatment](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcalltreatment)
+[lineSetCurrentLocation](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcurrentlocation)
+[lineSetDevConfig](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetdevconfig)
+[lineSetLineDevStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetlinedevstatus)
+[lineSetMediaControl](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetmediacontrol)
+[lineSetMediaMode](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetmediamode)
+[lineSetNumRings](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetnumrings)
+[lineSetStatusMessages](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetstatusmessages)
+[lineSetTerminal](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetterminal)
+[lineSetTollList](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesettolllist)
+[lineSetupConference](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetupconference)
+[lineSetupTransfer](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetuptransfer)
+[lineShutdown](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineshutdown)
+[lineSwapHold](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineswaphold)
+[lineTranslateAddress](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linetranslateaddress)
+[lineTranslateDialog](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linetranslatedialog)
+[lineUncompleteCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineuncompletecall)
+[lineUnpark](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineunpark)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \* : DELETERECORD is supported starting with Release 6.1.1:
 * The {call_recordingId} holds the URL encoded filename. The "." character must be explicitly URL encoded (%2E).
