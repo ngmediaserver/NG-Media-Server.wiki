@@ -50,7 +50,7 @@ Documentation:
 Input parameters:
 
   | Parameters | Type | Description
-  | --------- | ---- | --------------
+  | :--------- | :--- | :-------------
   | to, toName, from, fromName, domain, subject, uui | string            | parameters of the makeCall or registerCall request
   | credentialUsername, credentialPassword | string | Username and Password of the User computing the authorization
   | credentialTimestamp | number | Time when the generation of the Authorization token was required, expressed as the number of seconds elapsed since 00:00:00 UTC, January 1, 1970 (Unix timestamp). When not provisioned by the client, the current server time is used.
@@ -58,7 +58,7 @@ Input parameters:
 
 Output parameters:
   | Parameter | Type | Description
-  | --------- | ---- | -----------
+  | :-------- | :--- | :----------
   | authorization | string | the computed authorization token
 
 Authorization token validity period:
