@@ -63,13 +63,13 @@ Most call sub-collection resources currently support having only a Single sub-it
 | lineMakeCall 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
 | - 				 	| GetCall			| GET		| /calls/{id}					|
 | lineDrop 				| ClearCall			| POST		| /calls/{id}/clear				| 
-| lineAccept			 	| AcceptCall			| POST		| /calls/{id}/accept				| The Client is now responsible to accept the call 
+| lineAccept			 	| AcceptCall			| POST		| /calls/{id}/accept				|  
 | lineAnswer 				| AnswerCall			| POST		| /calls/{id}/answer				| 
 | lineRedirect 				| DeflectCall			| POST		| /calls/{id}/deflect				| 
 | lineHold 				| HoldCall			| POST		| /calls/{id}/hold				| 
 | lineUnhold 				| RetrieveCall			| POST		| /calls/{id}/retrieve				| 
 | lineBlindTransfer			| SingleStepTransferCall	| POST		| /calls/{id}/singleStepTransfer		| 
-| lineCompleteTransfer LINETRANSFERMODE_TRANSFER | TransferCall			| POST		| /calls/{id}/transfer				| 
+| lineCompleteTransfer LINETRANSFERMODE_TRANSFER | TransferCall		| POST		| /calls/{id}/transfer				| 
 | - 				 	| RemoteAnswerCall		| POST		| /calls/{id}/remoteAnswer			| 
 | - 				 	| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
 | - 				 	| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve			|
@@ -89,21 +89,21 @@ Most call sub-collection resources currently support having only a Single sub-it
 | RESUMERECORD 				| ResumeCallRecordMedia		| POST		| /calls/{id}/recordMediaResume			|
 | DELETERECORD \*			| DeleteCallRecording		| DELETE	| /call_recordings/{call_recordingId}		|
 | - 				 	| GetCallGenerateDigits		| GET		| /calls/{id}/generateDigits			|
-| SENDDTMF 				| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits			|
+| lineGenerateDigits			| StartCallGenerateDigit	| POST		| /calls/{id}/generateDigits			|
 | - 				 	| GetCallGenerateDigit		| GET		| /calls/{id}/generateDigits/{digitId}		|
 | - 				 	| StopCallGenerateDigit		| POST		| /calls/{id}/generateDigitStop			|
 | - 				 	| GetCallDetectDigits		| GET		| /calls/{id}/detectDigits			|
-| - 				 	| StartCallDetectDigit		| POST		| /calls/{id}/detectDigits			| The client is now responsible to start DTMF detection on the call
+| lineMonitorDigits	 	 	| StartCallDetectDigit		| POST		| /calls/{id}/detectDigits			|
 | - 				 	| GetCallDetectDigit		| GET		| /calls/{id}/detectDigits/{digitId}		|
-| - 				 	| StopCallDetectDigit		| POST		| /calls/{id}/detectDigitStop			|
+| lineMonitorDigits dwDigitModes=0 	| StopCallDetectDigit		| POST		| /calls/{id}/detectDigitStop			|
 | - 				 	| GetCallGenerateTones		| GET		| /calls/{id}/generateTones			|
-| SENDTONE 				| StartCallGenerateTone		| POST		| /calls/{id}/generateTones			| { id: ..., Tone: ..., Duration: ..., Country: ... }
+| lineGenerateTone			| StartCallGenerateTone		| POST		| /calls/{id}/generateTones			| { id: ..., Tone: ..., Duration: ..., Country: ... }
 | - 				 	| GetCallGenerateTone		| GET		| /calls/{id}/generateTones/{toneId}		|
-| STOPSENDTONE			 	| StopCallGenerateTone		| POST		| /calls/{id}/generateToneStop			|
+| lineGenerateTone dwToneMode=0	 	| StopCallGenerateTone		| POST		| /calls/{id}/generateToneStop			|
 | - 				 	| GetCallDetectTones		| GET		| /calls/{id}/detectTones			|
-| RECOGNIZETONE				| StartCallDetectTone		| POST		| /calls/{id}/detectTones			|
+| lineMonitorTones			| StartCallDetectTone		| POST		| /calls/{id}/detectTones			|
 | - 				 	| GetCallDetectTone		| GET		| /calls/{id}/detectTones/{toneId}		|
-| STOPRECOGNIZETONE			| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop			|
+| lineMonitorTones lpToneList=NULL	| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop			|
 | - 				 	| GetCallSynthesizeSpeechs	| GET		| /calls/{id}/synthesizeSpeechs			|
 | SPEAK			 		| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechs			|
 | - 				 	| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeechs/{speechId}	|	
@@ -138,8 +138,6 @@ lineCompleteTransfer LINETRANSFERMODE_CONFERENCE
 [lineDial](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linedial)
 [lineForward](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineforward)
 [lineGatherDigits](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegatherdigits)
-[lineGenerateDigits](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegeneratedigits)
-[lineGenerateTone](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegeneratetone)
 [lineGetAddressCaps](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetaddresscaps)
 [lineGetAddressID](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetaddressid)
 [lineGetAddressStatus](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetaddressstatus)
@@ -161,12 +159,12 @@ lineCompleteTransfer LINETRANSFERMODE_CONFERENCE
 [lineGetStatusMessages](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetstatusmessages)
 [lineGetTranslateCaps](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegettranslatecaps)
 [lineHandoff](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linehandoff)
+
 [lineInitialize](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineinitialize)
 [lineInitializeEx](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineinitializeexa)
-[lineMakeCall](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemakecall)
-[lineMonitorDigits](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitordigits)
 [lineMonitorMedia](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitormedia)
 [lineMonitorTones](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linemonitortones)
+
 [lineNegotiateAPIVersion](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linenegotiateapiversion)
 [lineNegotiateExtVersion](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linenegotiateextversion)
 [lineOpen](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-lineopen)
