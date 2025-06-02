@@ -20,15 +20,15 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Line Device (hLine, dwDevicID)    | ❌ not applicable (no TAPI line concept)
   | Phone Device (hPhone, dwDeviceID) | ❌ not applicable (no TAPI phone concept ; see WebRTC)
   | Address (dwAddressID)             | ❌ not applicable (no TAPI address concept)
-  | Call (hCall)                      | Applicable
+  | Call (hCall)                      | ✅ applicable
   | Conference Calls (hCall)          | ❌ not applicable (no TAPI conference call concept, only calls conferenced together)
   | LINE_REPLY                        | ❌ not applicable (no TAPI asynchronous concept) ; with MakeCall, the call id is now allocated by the server and returned in the Response
 * TODO: DevSpecific
 * TODO: Messages
-* WAVE
-* FAX
-* VIDEO
-* SIP, WebRTC
+* TODO: WAVE
+* TODO: FAX
+* TODO: VIDEO
+* TODO: SIP, WebRTC
 
 * TODO: The `Line` architecture, which often models is not relevant in the UCS API. In the UCS API you can only make and receive calls
 
