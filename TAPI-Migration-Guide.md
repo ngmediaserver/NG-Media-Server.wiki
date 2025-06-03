@@ -29,14 +29,15 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Resource      | TAPI | UCS API | Remarks
   | :------------ | :--- | :------ | :------
   | Server        | ❌   | ✅ | A client requires one WebSocket to access the UCS API of one NG Media Server.
-  | Provider      | ✅   | ❌ | unnecessary TAPI Provider resources (dwProviderID) was deprecated.
-  | Application   | ✅   | ❌ | unnecessary TAPI Application resources (HLINEAPP) was deprecated.
-  | Line          | ✅   | ❌ | unnecessary TAPI Line resources (HLINE) was deprecated.
-  | Phone         | ✅   | ❌ | unnecessary TAPI Phone resources (HPHONE) was deprecated.
-  | Address       | ✅   | ❌ | unnecessary TAPI Address resources (dwAddressID) was deprecated.
+  | Provider      | ✅   | ❌ | unnecessary TAPI Provider resources (dwProviderID) were deprecated.
+  | Application   | ✅   | ❌ | unnecessary TAPI Application resources (HLINEAPP) were deprecated.
+  | Line          | ✅   | ❌ | unnecessary TAPI Line resources (HLINE) were deprecated.
+  | Phone         | ✅   | ❌ | unnecessary TAPI Phone resources (HPHONE) were deprecated.
+  | Address       | ✅   | ❌ | unnecessary TAPI Address resources (dwAddressID) were deprecated.
   | Call          | ✅   | ✅ | TAPI Call resources (HCALL) are equivalent to UCS API Call resources (/calls/{id}).
 
-UCS API Server resource may be mapped as equivalent to a TAPI Line resource.
+The UCS API may be seen as equivalent to a single TAPI Provider supporting one TAPI Line per Server and zero TAPI Phone.
+The TAPI Lines supporting a single TAPI Address supporting multiple Calls.
 
 WebRTC Softphone support may be seen as an alternative to TAPI Phone resource support.
 
