@@ -9,6 +9,10 @@ This document provides information for migrating from the Microsoft Telephony AP
 TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Windows API, which provides Computer Telephony Integration and enables PCs running Microsoft Windows to control and monitor telephone services. 
 
 - Translating TAPI Functions
+    Call functions
+    Caps functions
+    Info and Status functions
+    Other functions
 - Translating TAPI LINE_REPLY
 - Translating TAPI error ocdes
 - Translating TAPI callbacks
