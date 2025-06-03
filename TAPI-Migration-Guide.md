@@ -22,13 +22,12 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 * TODO: FAX
 * TODO: VIDEO
 * TODO: SIP, WebRTC
-* TODO: server
 
-## Basic Resources
+## TAPI Resources
 
   | Resource      | TAPI | UCS API | Remarks
   | :------------ | :--- | :------ | :------
-  | Server        | ❌   | ✅ | A client requires one WebSocket to access the UCS API of one NG Media Server.
+  | Server        | ❌   | ✅ | A client requires a WebSocket to access the UCS API of a NG Media Server.
   | Provider      | ✅   | ❌ | unnecessary TAPI Provider resources (dwProviderID) were deprecated.
   | Application   | ✅   | ❌ | unnecessary TAPI Application resources (HLINEAPP) were deprecated.
   | Line          | ✅   | ❌ | unnecessary TAPI Line resources (HLINE) were deprecated.
@@ -41,7 +40,7 @@ The TAPI Lines supporting a single TAPI Address supporting multiple Calls.
 
 WebRTC Softphone support may be seen as an alternative to TAPI Phone resource support.
 
-REST API SIP Registration resources (/sip_registrations/{id}) identify SIP phones and WebRTC phones registered with NG Media SBC.
+REST SIP Registration resources (/sip_registrations/{id}) identify SIP phones and WebRTC phones registered with the NG Media SBC.
 
 
 ## REST Resources
