@@ -135,6 +135,8 @@ Line Device Functions (TAPI) currently not supported
 | lineSetMediaMode			| ❌ currently not supported
 | lineSetCallData                       | ❌ currently not supported
 | lineSetAppSpecific	                | ❌ currently not supported
+| lineSetMediaControl	                | ❌ currently not supported
+| lineSetTerminal	                | ❌ currently not supported (to route the audio of a call on the microphone and speaker of a PC, conference a WebRTC call instead)
 | lineGetConfRelatedCalls               | ❌ not applicable (no TAPI conference call concept)
 | linePrepareAddToConference            | ❌ not applicable (no TAPI conference call concept)
 | lineSetupTransfer                     | split as HoldCall and then MakeCall
@@ -187,40 +189,10 @@ Line Device Functions (TAPI) currently not supported
 | lineSetCallQualityOfService           | ❌ not supported
 | lineSetCallTreatment                  | ❌ not supported
 | lineSetCallParams                     | ❌ not supported                   
-| lineGetMessage                        | us the UCS API notification mechanism                  
+| lineGetRequest                        | ❌ not supported                   
+| lineCallbackFunc                      | use the UCS API WebSocket notifications
+| lineGetMessage                        | use the UCS API WebSocket notifications
 
-
-[lineCallbackFunc](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nc-tapi-linecallback)
-
-[lineGetMessage](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetmessage)
-[lineGetRequest](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linegetrequest)
-
-
-[](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetcallparams)
-[lineSetMediaControl](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetmediacontrol)
-[lineSetTerminal](https://learn.microsoft.com/en-us/windows/desktop/api/Tapi/nf-tapi-linesetterminal)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\* : DELETERECORD is supported starting with Release 6.1.1:
-* The {call_recordingId} holds the URL encoded filename. The "." character must be explicitly URL encoded (%2E).
-
-With Release 6.1:
-* Workaround #1: use the Web Services API to perform DELETERECORD.
-* Workaround #2: if the client application is located on the same PC than NG Media Server, the client application may be able to delete recorded files directly.
 
 \*\* : KEEPALIVE is currently not supported under the UCS API:
 * Workaround #1: instead the UCS API is using the Ping/Pong frames of the WebSocket protocol.
@@ -234,6 +206,11 @@ MAKECALL is now a 2 step process:
 1. The Client later receives a response, with the matching request id, and with the body containing the call id allocated by the server.
 
 TRACE and STOPTRACE are now part of the /traces collection.
+
+## Phone Device Functions
+ Messages sent by the Client to NG Media Server.
+
+  ❌ Phone Device Functions are not supported (to route the audio of a call on the microphone and speaker of a PC, conference a WebRTC call instead)
 
 ### Responses
 Communications are based on messages exchanged over networks:
