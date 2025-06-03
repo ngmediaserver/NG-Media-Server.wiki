@@ -13,16 +13,6 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Platform    | Windows            | Windows, Linux (Ubuntu)
   | Publisher   | Microsoft          | NG Media
 
-  | Conference Calls (hCall)          | ❌ not applicable (no TAPI conference call concept, only calls conferenced together)
-  | Device Specific                   | ❌ not applicable (no TAPI device specific concept, all functions have a separate Method and Path)
-  | LINE_REPLY                        | ❌ not applicable (no TAPI asynchronous concept ; with MakeCall, the call id is returned in the Response)
-* TODO: Privilege (OWNER, MONITOR) LINECALLPRIVILEGE_
-* TODO: Messages
-* TODO: WAVE
-* TODO: FAX
-* TODO: VIDEO
-* TODO: SIP, WebRTC
-
 ## TAPI Resources
 
   | Resource      | TAPI | UCS API | Remarks
@@ -44,13 +34,25 @@ WebRTC Softphone support may be seen as an alternative to TAPI Phone resource su
 REST SIP Registration resources (/sip_registrations/{id}) identify SIP phones and WebRTC phones registered with the NG Media SBC.
 
 
+## Other TAPI Concepts
+
+  | TAPI | UCS API
+  | :--- | :------
+  | Conference Calls | TAPI Conference Call concept (a call handle representing the conference) was deprecated. Instead there are only normal calls that may be conferenced together, with fine mixing matrix options.
+  | Device Specific  | TAPI Device Specific concept (opaque buffer for provider specific extensions) was deprecated. Instead API extensibility is by design with REST: new Resources and Properties can be added.
+  | Asynchronous Function Completion | Some TAPI Functions are synchronous, some other are asynchronous (use LINE_REPLY to report the Asynchronous Function Completion). With the UCS API, all functions are asynchronous by design (because executed remotely), but often the Function Completion is not required, except for MakeCall. See Responses below for more details.
+  | Privileges       | TAPI Privilege concept (LINECALLPRIVILEGE_ OWNER and MONITOR) is currently not used. Application currently act as OWNER.
+  | Messages         | TAPI Messages concept (lineCallbackFunc, lineGetMessage), notifying events with only four 32-bits integers (dwMessageID, dwParam1, dwParam2, dwParam3) that often required to then read the updated data using separate functions (lineGetCallInfo, ...), was superseded by notification messages carrying the updated data directl.
+  | WAVE API         | TAPI is designed for Call Control. Audio Playback and Recording was accessible through the WAVE API. The UCS API now integrates builtin Audio playback and Recording functionalities (including with media encryption and stereo recording)
+  | Speech API       | TAPI is designed for Call Control. Speech Services (like for Speech Synthesis and Speech Recognition) was accessible through the Speech API (SAPI). The UCS API now integrates builtin support using Speech Services based on third party MRCPv2 servers.
+
 ## REST Resources
 
 ![Alt text](https://github.com/ngmediaserver/Images/blob/main/20201115%20REST%20Call.svg)
 
 The UCS API is a REST API, therefore it models resources.
 
-Except for the DELETERECORD and KEEPALIVE, all requests and responses manipulate a call resource.
+Except for the DeleteCallRecording and KEEPALIVE, all requests and responses manipulate a call resource.
 
 In addition, some operations operate on sub-collection resources of the call:
 
