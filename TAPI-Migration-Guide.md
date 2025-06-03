@@ -88,7 +88,8 @@ Most call sub-collection resources currently support having only a Single sub-it
 | - 				 	| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
 | - 				 	| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve			|
 | - 				 	| GetCallConferences		| GET		| /calls/{id}/conferences			|
-| lineAddToConference, lineCompleteTransfer LINETRANSFERMODE_CONFERENCE | AddCallConference | POST | /calls/{id}/conferenceAdd		| (no TAPI conference call concept)
+| lineCompleteTransfer LINETRANSFERMODE_CONFERENCE | AddCallConference  | POST          | /calls/{id}/conferenceAdd		        | (no TAPI conference call concept)
+| lineAddToConference                   | AddCallConference             | POST          | /calls/{id}/conferenceAdd		        | (no TAPI conference call concept)
 | lineRemoveFromConference		| RemoveCallConference		| POST		| /calls/{id}/conferenceRemove			| 
 | - 				 	| GetCallPlayMedias		| GET		| /calls/{id}/playMedias			|
 | (waveOutWrite)		 	| StartCallPlayMedia		| POST		| /calls/{id}/playMedias			| 
