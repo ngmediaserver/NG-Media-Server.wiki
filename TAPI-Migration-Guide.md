@@ -15,17 +15,20 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 
 ## TAPI Resources
 
-  | Resource      | TAPI | UCS API | Remarks
-  | :------------ | :--- | :------ | :------
-  | Server        | ❌   | ✅ | A client requires a WebSocket to access the UCS API of a NG Media Server.
-  | Provider      | ✅   | ❌ | unnecessary TAPI Provider resources (dwProviderID) were deprecated.
-  | Application   | ✅   | ❌ | unnecessary TAPI Application resources (HLINEAPP) were deprecated.
-  | Line          | ✅   | ❌ | unnecessary TAPI Line resources (HLINE) were deprecated.
-  | Phone         | ✅   | ❌ | unnecessary TAPI Phone resources (HPHONE) were deprecated.
-  | Address       | ✅   | ❌ | unnecessary TAPI Address resources (dwAddressID) were deprecated.
-  | Call          | ✅   | ✅ | TAPI Call resources (HCALL) are equivalent to UCS API Call resources (/calls/{id}).
+  | TAPI          | UCS API
+  | :------------ | :------
+  | Provider      | -
+  | Application   | -
+  | Line          | -
+  | Address       | -
+  | Phone         | -
+  | Call          | Call
 
-The UCS API is based on Call resources, providing a simple and efficient model. Legacy TAPI concepts of multiple Line, Phone, Address were removed, as well as multiple Provider and Application.
+The UCS API is based on Call resources, providing a simple and efficient model.
+
+Legacy TAPI concepts of multiple Line, Phone, Address were removed, as well as multiple Provider and Application.
+
+A client Application connects to the UCS API of a NG Media Server using a WebSocket (/ngms/ucs). The connection is typically secured (WSS) and uses credentials.
 
 The UCS API may be seen as equivalent to a single TAPI Provider supporting one TAPI Line per Server and zero TAPI Phone, the TAPI Line supporting a single TAPI Address supporting multiple Calls.
 
