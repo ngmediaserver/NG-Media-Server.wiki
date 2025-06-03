@@ -31,6 +31,7 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | API         | Win32 (TAPI DLL)   | Web Services API (/ngms/ucs)
   | Language    | C                  | Any
   | Platform    | Windows            | Windows, Linux (Ubuntu)
+  | Component   | OS                 | Network
   | Publisher   | Microsoft          | NG Media
 
 ## TAPI Resources
