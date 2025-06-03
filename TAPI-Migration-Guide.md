@@ -76,7 +76,7 @@ Most call sub-collection resources currently support having only a Single sub-it
 | Line Device Functions (TAPI)		| operationId			| Method 	| Path						| Remarks
 | :------------------------------------ | :---------------------------- | :------------ | :-------------------------------------------- | :------
 | - 				 	| GetCalls  			| GET   	| /calls    				 	|
-| lineMakeCall 				| MakeCall			| POST		| /calls					| The call id is now allocated by the server and returned in the Response
+| lineMakeCall 				| MakeCall			| POST		| /calls					| The call id is allocated by the server and returned in the Response
 | - 				 	| GetCall			| GET		| /calls/{id}					|
 | lineDrop 				| ClearCall			| POST		| /calls/{id}/clear				| 
 | lineAccept			 	| AcceptCall			| POST		| /calls/{id}/accept				|  
@@ -90,8 +90,8 @@ Most call sub-collection resources currently support having only a Single sub-it
 | - 				 	| RemoteHoldCall		| POST		| /calls/{id}/remoteHold			|
 | - 				 	| RemoteRetrieveCall		| POST		| /calls/{id}/remoteRetrieve			|
 | - 				 	| GetCallConferences		| GET		| /calls/{id}/conferences			|
-| lineCompleteTransfer LINETRANSFERMODE_CONFERENCE | AddCallConference  | POST          | /calls/{id}/conferenceAdd		        | (no TAPI conference call concept)
-| lineAddToConference                   | AddCallConference             | POST          | /calls/{id}/conferenceAdd		        | (no TAPI conference call concept)
+| lineCompleteTransfer LINETRANSFERMODE_CONFERENCE | AddCallConference  | POST          | /calls/{id}/conferenceAdd		        |
+| lineAddToConference                   | AddCallConference             | POST          | /calls/{id}/conferenceAdd		        |
 | lineRemoveFromConference		| RemoveCallConference		| POST		| /calls/{id}/conferenceRemove			| 
 | - 				 	| GetCallPlayMedias		| GET		| /calls/{id}/playMedias			|
 | (waveOutWrite)		 	| StartCallPlayMedia		| POST		| /calls/{id}/playMedias			| 
