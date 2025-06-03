@@ -29,12 +29,12 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Resource      | TAPI | UCS API | Remarks
   | :------------ | :--- | :------ | :------
   | Server        | ❌   | ✅ | (WebSocekt)
-  | Provider      | ✅   | ❌ | no TAPI Provider (dwProviderID) resource concept.
-  | Application   | ✅   | ❌ | no TAPI Application (HLINEAPP) resource model.
-  | Line          | ✅   | ❌ | no TAPI Line (HLINE) resource model. A Server may be seen as a separate Line.
-  | Phone         | ✅   | ❌ | no TAPI Phone (HPHONE) resource support ; see WebRTC
-  | Address       | ✅   | ❌ | no TAPI Address (dwAddressID) resource model
-  | Call          | ✅   | ✅ | a TAPI Call (HCALL) resource is mapped as a UCS API Call resource (/calls/{id})
+  | Provider      | ✅   | ❌ | simplified: no TAPI Provider (dwProviderID) resource model.
+  | Application   | ✅   | ❌ | simplified: no TAPI Application (HLINEAPP) resource model.
+  | Line          | ✅   | ❌ | simplified: no TAPI Line (HLINE) resource model. A Server may be seen as a separate Line.
+  | Phone         | ✅   | ❌ | unsupported: no TAPI Phone (HPHONE) resource support. See WebRTC support for an alternative (and sip_registrations/{id}).
+  | Address       | ✅   | ❌ | simplified: no TAPI Address (dwAddressID) resource model.
+  | Call          | ✅   | ✅ | supported: a TAPI Call (HCALL) resource is mapped as a UCS API Call resource (/calls/{id})
 
 ## REST Resources
 
