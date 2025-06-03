@@ -38,13 +38,13 @@ REST SIP Registration resources (/sip_registrations/{id}) identify SIP phones an
 
   | TAPI | UCS API
   | :--- | :------
-  | Conference Calls | TAPI Conference Call concept (a call handle representing the conference) was deprecated. Instead there are only normal calls that may be conferenced together, with fine mixing matrix options.
-  | Device Specific  | TAPI Device Specific concept (opaque buffer for provider specific extensions) was deprecated. Instead API extensibility is by design with REST: new Resources and Properties can be added.
-  | Asynchronous Function Completion | Some TAPI Functions are synchronous, some other are asynchronous (use LINE_REPLY to report the Asynchronous Function Completion). With the UCS API, all functions are asynchronous by design (because executed remotely), but often the Function Completion is not required, except for MakeCall. See Responses below for more details.
-  | Privileges       | TAPI Privilege concept (LINECALLPRIVILEGE_ OWNER and MONITOR) is currently not used. Application currently act as OWNER.
-  | Messages         | TAPI Messages concept (lineCallbackFunc, lineGetMessage), notifying events with only four 32-bits integers (dwMessageID, dwParam1, dwParam2, dwParam3) that often required to then read the updated data using separate functions (lineGetCallInfo, ...), was superseded by notification messages carrying the updated data directl.
-  | WAVE API         | TAPI is designed for Call Control. Audio Playback and Recording was accessible through the WAVE API. The UCS API now integrates builtin Audio playback and Recording functionalities (including with media encryption and stereo recording)
-  | Speech API       | TAPI is designed for Call Control. Speech Services (like for Speech Synthesis and Speech Recognition) was accessible through the Speech API (SAPI). The UCS API now integrates builtin support using Speech Services based on third party MRCPv2 servers.
+  | Conference Calls | TAPI Conference Call concept (a specific call handle representing the conference) was deprecated. The UCS API only uses normal calls that can be conferenced together and provide fine mixing matrix options.
+  | Device Specific  | TAPI Device Specific concept (opaque buffer for provider specific extensions) was deprecated. The UCS API is extensible by design with REST: new Resources and Properties can be added.
+  | Asynchronous Function Completion | Some TAPI Functions are synchronous, some other are asynchronous (use LINE_REPLY to report the Asynchronous Function Completion). With the UCS API, all functions are asynchronous by design (because executed remotely), but often the Function Completion is not required (except for MakeCall), . See Responses below for more details.
+  | Privileges       | TAPI Privilege concept (LINECALLPRIVILEGE_ OWNER and MONITOR) is currently not used. The UCS API provides OWNER privileges.
+  | Messages         | TAPI Messages concept (lineCallbackFunc, lineGetMessage), notifying events with only four 32-bits integers (dwMessageID, dwParam1, dwParam2, dwParam3) and often requiring to then read the updated data buffers using separate functions (lineGetCallInfo, ...), was superseded by notification messages carrying the updated data directly.
+  | WAVE API         | TAPI is designed for Call Control. Audio Playback and Recording was accessible through the WAVE API. The UCS API now integrates builtin Audio playback and Recording functionalities (including with playback queue, media encryption, stereo recording)
+  | Speech API       | TAPI is designed for Call Control. Speech Services (like for Speech Synthesis and Speech Recognition) was accessible through the Speech API (SAPI). The UCS API now integrates builtin support using Speech Services based on third party MRCPv2 servers, which is the industry standard.
 
 ## REST Resources
 
