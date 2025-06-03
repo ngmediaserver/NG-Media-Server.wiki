@@ -68,7 +68,7 @@ In addition, some operations operate on sub-collection resources of the call:
 
 Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeechs).
 
-### Functions - Line Device
+### Requests (TAPI Line Device Functions)
  Messages sent by the Client to NG Media Server.
 
 | Line Device Functions (TAPI)		| operationId			| Method 	| Path						| Remarks
@@ -221,7 +221,7 @@ MAKECALL is now a 2 step process:
 
 TRACE and STOPTRACE are now part of the /traces collection.
 
-### Functions - Phone Device
+### Requests (TAPI Phone Device Functions)
  Messages sent by the Client to NG Media Server.
 
   ❌ Phone Device Functions are not supported (to route the audio of a call on the microphone and speaker of a PC, conference a WebRTC call instead)
