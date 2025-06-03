@@ -28,7 +28,7 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 
   | Resource      | TAPI | UCS API | Remarks
   | :------------ | :--- | :------ | :------
-  | Server        | ❌   | ✅ | The UCS API requires one Server resources (WebSocket) to exchange with each NG Media Server.
+  | Server        | ❌   | ✅ | A client requires one WebSocket to access the UCS API of one NG Media Server.
   | Provider      | ✅   | ❌ | unnecessary TAPI Provider resources (dwProviderID) was deprecated.
   | Application   | ✅   | ❌ | unnecessary TAPI Application resources (HLINEAPP) was deprecated.
   | Line          | ✅   | ❌ | unnecessary TAPI Line resources (HLINE) was deprecated.
