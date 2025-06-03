@@ -1,10 +1,26 @@
 # TAPI Migration Guide
 
+THIS DOCUMENT IS UNDER CONSTRUCTION
+
 This document provides information for migrating from the Microsoft Telephony API (TAPI) to the [[UCS API]].
 
 ## Key Differences ##
 
 TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Windows API, which provides Computer Telephony Integration and enables PCs running Microsoft Windows to control and monitor telephone services. 
+
+Translating TAPI Functions
+Translating TAPI LINE_REPLY
+Translating TAPI error ocdes
+Translating TAPI callbacks
+Translating Audio Playback and Recording
+Translating Speech Services
+Basic Access
+  Initializing
+  Requesting notification
+  Calling
+  Clearing
+
+
 
   | Differences | TAPI               | UCS API
   | :---------- | :----------------- | :------------------
