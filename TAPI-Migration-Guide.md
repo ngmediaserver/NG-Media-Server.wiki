@@ -24,7 +24,7 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 * TODO: SIP, WebRTC
 * TODO: server
 
-## TAPI Resources
+## Basic Resources
 
   | Resource      | TAPI | UCS API | Remarks
   | :------------ | :--- | :------ | :------
