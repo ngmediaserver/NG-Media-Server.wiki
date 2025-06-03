@@ -125,13 +125,12 @@ Most call sub-collection resources currently support having only a Single sub-it
 | - 				 	| GetCallDetectTone		| GET		| /calls/{id}/detectTones/{toneId}		|
 | lineMonitorTones lpToneList=NULL	| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop			|
 | - 				 	| GetCallSynthesizeSpeechs	| GET		| /calls/{id}/synthesizeSpeechs			|
-| SPEAK			 		| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechs			|
+| lineSendUserUserInfo cx_EncodeManufacturerSpecific_SpeakSpeak | StartCallSynthesizeSpeech | POST | /calls/{id}/synthesizeSpeechs			|
 | - 				 	| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeechs/{speechId}	|	
-| STOPSPEAK				| StopCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechStop		|
-| - 				 	| GetCallRecognizeSpeechs	| GET		| /calls/{id}/recognizeSpeechs			|
-| RECOGNIZE				| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs			|
+| lineSendUserUserInfo cx_EncodeManufacturerSpecific_SpeakStop | StopCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechStop		| - 				 	| GetCallRecognizeSpeechs	| GET		| /calls/{id}/recognizeSpeechs			|
+| lineSendUserUserInfo cx_EncodeManufacturerSpecific_RecognizeRecognize | StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs			|
 | - 				 	| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
-| STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
+| lineSendUserUserInfo cx_EncodeManufacturerSpecific_RecognizeStop | StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
 
 
 Line Device Functions (TAPI) currently not supported
