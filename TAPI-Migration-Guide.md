@@ -28,13 +28,20 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 
   | Resource      | TAPI | UCS API | Remarks
   | :------------ | :--- | :------ | :------
-  | Server        | ❌   | ✅ | (WebSocekt)
-  | Provider      | ✅   | ❌ | simplified: no TAPI Provider (dwProviderID) resource model.
-  | Application   | ✅   | ❌ | simplified: no TAPI Application (HLINEAPP) resource model.
-  | Line          | ✅   | ❌ | simplified: no TAPI Line (HLINE) resource model. A Server may be seen as a separate Line.
-  | Phone         | ✅   | ❌ | unsupported: no TAPI Phone (HPHONE) resource support. See WebRTC support for an alternative (and sip_registrations/{id}).
-  | Address       | ✅   | ❌ | simplified: no TAPI Address (dwAddressID) resource model.
-  | Call          | ✅   | ✅ | supported: a TAPI Call (HCALL) resource is mapped as a UCS API Call resource (/calls/{id})
+  | Server        | ❌   | ✅ | added Server resources: a WebSocket enables to exchange with each NG Media Server.
+  | Provider      | ✅   | ❌ | removed unnecessary TAPI Provider resources (dwProviderID).
+  | Application   | ✅   | ❌ | removed unnecessary TAPI Application resources (HLINEAPP).
+  | Line          | ✅   | ❌ | removed unnecessary TAPI Line resources (HLINE).
+  | Phone         | ✅   | ❌ | removed unnecessary TAPI Phone resources (HPHONE).
+  | Address       | ✅   | ❌ | removed unnecessary TAPI Address (dwAddressID) resources.
+  | Call          | ✅   | ✅ | UCS API Call resources (/calls/{id}) are equivalent to TAPI Call resources (HCALL).
+
+UCS API Server resource may be mapped as equivalent to a TAPI Line resource.
+
+WebRTC Softphone support may be seen as an alternative to TAPI Phone resource support.
+
+REST API SIP Registration resources (/sip_registrations/{id}) identify SIP phones and WebRTC phones registered with NG Media SBC.
+
 
 ## REST Resources
 
