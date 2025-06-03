@@ -35,8 +35,9 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Address       | ✅   | ❌ | unnecessary TAPI Address resources (dwAddressID) were deprecated.
   | Call          | ✅   | ✅ | TAPI Call resources (HCALL) are equivalent to UCS API Call resources (/calls/{id}).
 
-The UCS API may be seen as equivalent to a single TAPI Provider supporting one TAPI Line per Server and zero TAPI Phone.
-The TAPI Lines supporting a single TAPI Address supporting multiple Calls.
+The UCS API is based on Call resources, providing a simple and efficient model. Legacy TAPI concepts of multiple Line, Phone, Address were removed, as well as multiple Provider and Application.
+
+The UCS API may be seen as equivalent to a single TAPI Provider supporting one TAPI Line per Server and zero TAPI Phone, the TAPI Line supporting a single TAPI Address supporting multiple Calls.
 
 WebRTC Softphone support may be seen as an alternative to TAPI Phone resource support.
 
