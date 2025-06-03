@@ -264,15 +264,15 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | lineBlindTransfer succeeded			| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferAck }
 | lineBlindTransfer failed			| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferRej }
 | UPDATE					| onModifyCall	| PATCH		| /calls/{id}					| { Op: transfer }
-| DTMF				 		| onModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| { Digit: ... }
-| TONE				 		| onModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| { Tone: ... }
+| LINE_MONITORDIGITS		 		| onModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| { Digit: ... }
+| LINE_MONITORTONE		 		| onModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| { Tone: ... }
 | CALLANALYSIS		 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: cpa }
 | LINKDOWN (5.3)	 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: linkDown, LinkUp: false } 
 | LINKUP (5.3)		 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: linkUp, LinkUp: true }
 | - (6.1.7)				 	| onModifyCall	| PATCH		| /calls/{id}					| { Op: webClientUp, Web: true, Video: ..., Audio: ... } 
 | - (6.1.7)				 	| onModifyCall	| PATCH		| /calls/{id}					| { Op: webClientDown, Web: false, Video: ..., Audio: ... } 
 | - (7)				 		| onModifyCall	| PATCH		| /calls/{id}					| { Op: failover, ToAddress: ..., FromAddress: ..., Transport: ... } 
-| - 				 		| onDeleteCall	| DELETE	| /calls/{id}					|
+| LINECALLSTATE_IDLE		 		| onDeleteCall	| DELETE	| /calls/{id}					|
 | PLAYENDED 				 	| onCompleteCallPlayMedia	| DELETE	| /calls/{id}/playMedias/{mediaId}		| { State: completed, Success: ..., Comment: ... }
 | RECORDENDED			 		| onCompleteCallRecordMedia	| DELETE	| /calls/{id}/recordMedias/{mediaId}		| { State: completed, Success: ..., Comment: ... }
 | SENDTONEENDED				 	| onCompleteCallGenerateTone	| DELETE	| /calls/{id}/generateTones/{toneId}		| { State: completed, Success: ..., Comment: ... }
