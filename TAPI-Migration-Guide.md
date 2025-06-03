@@ -13,14 +13,6 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Platform    | Windows            | Windows, Linux (Ubuntu)
   | Publisher   | Microsoft          | NG Media
 
-  | TAPI               | UCS API
-  | :----------------- | :------------------
-  | Provider (dwProviderID            | ❌ not applicable (no TAPI provider concept, just this implicit provider)
-  | Application (hLineApp)            | ❌ not applicable (no TAPI application concept, just this implicit application)
-  | Line Device (hLine, dwDevicID)    | ❌ not applicable (no TAPI line concept, just this implicit line capable of many calls)
-  | Phone Device (hPhone, dwDeviceID) | ❌ not applicable (no TAPI phone concept ; see WebRTC)
-  | Address (dwAddressID)             | ❌ not applicable (no TAPI address concept)
-  | Call (hCall)                      | ✅ applicable
   | Conference Calls (hCall)          | ❌ not applicable (no TAPI conference call concept, only calls conferenced together)
   | Device Specific                   | ❌ not applicable (no TAPI device specific concept, all functions have a separate Method and Path)
   | LINE_REPLY                        | ❌ not applicable (no TAPI asynchronous concept ; with MakeCall, the call id is returned in the Response)
@@ -30,6 +22,19 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
 * TODO: FAX
 * TODO: VIDEO
 * TODO: SIP, WebRTC
+* TODO: server
+
+## TAPI Resources
+
+  | Resource      | TAPI | UCS API | Remarks
+  | :------------ | :--- | :------ | :------
+  | Server        | ❌   | ✅ | (WebSocekt)
+  | Provider      | ✅   | ❌ | no TAPI Provider (dwProviderID) resource concept.
+  | Application   | ✅   | ❌ | no TAPI Application (HLINEAPP) resource model.
+  | Line          | ✅   | ❌ | no TAPI Line (HLINE) resource model. A Server may be seen as a separate Line.
+  | Phone         | ✅   | ❌ | no TAPI Phone (HPHONE) resource support ; see WebRTC
+  | Address       | ✅   | ❌ | no TAPI Address (dwAddressID) resource model
+  | Call          | ✅   | ✅ | a TAPI Call (HCALL) resource is mapped as a UCS API Call resource (/calls/{id})
 
 ## REST Resources
 
