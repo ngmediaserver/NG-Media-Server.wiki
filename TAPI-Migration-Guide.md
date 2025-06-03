@@ -16,7 +16,7 @@ TODO: The Telephony Application Programming Interface (TAPI) is a Microsoft Wind
   | Conference Calls (hCall)          | ❌ not applicable (no TAPI conference call concept, only calls conferenced together)
   | Device Specific                   | ❌ not applicable (no TAPI device specific concept, all functions have a separate Method and Path)
   | LINE_REPLY                        | ❌ not applicable (no TAPI asynchronous concept ; with MakeCall, the call id is returned in the Response)
-* TODO: Privilege (OWNER, MONITOR)
+* TODO: Privilege (OWNER, MONITOR) LINECALLPRIVILEGE_
 * TODO: Messages
 * TODO: WAVE
 * TODO: FAX
@@ -242,27 +242,27 @@ Also a **response** may be requested with other **requests** for debugging purpo
 ## Notifications
  Messages sent by NG Media Server to the Client.
 
-| Event (Web Services)				| operationId 	| Method 	| Path						| Remarks
+| Event (TAPI)					| operationId 	| Method 	| Path						| Remarks
 | :-------------------------------------------- | :------------ | :------------ | :-------------------------------------------- | :------
-| DIALIN 					| onMakeCall	| POST		| /calls					|
+| LINE_APPNEWCALL				| onMakeCall	| POST		| /calls					|
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: acceptAck }
-| RINGING 	 				| onModifyCall	| PATCH		| /calls/{id}					| { Op: accept, State: delivered }
+| LINECALLSTATE_RINGBACK			| onModifyCall	| PATCH		| /calls/{id}					| { Op: accept, State: delivered }
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: deflectAck }
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: deflect }
-| CONNECTED					| onModifyCall	| PATCH		| /calls/{id}					| Incoming call. { Op: answerAck, State: connected }
-| CONNECTED					| onModifyCall	| PATCH		| /calls/{id}					| Outgoing call. { Op: answer, State: connected }
-| DISCONNECTED					| onModifyCall	| PATCH		| /calls/{id}					| Cleared localy. { Op: clearAck, State: disconnected, LocalClear: true }
-| DISCONNECTED					| onModifyCall	| PATCH		| /calls/{id}					| Cleared remotely. { Op: clear, State: disconnected, LocalClear: true }
-| HOLDCALLENDED Success:true 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: holdAck, LocalHold: true }
-| HOLDCALLENDED Success:false 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: holdRej }
+| LINECALLSTATE_CONNECTED			| onModifyCall	| PATCH		| /calls/{id}					| Incoming call. { Op: answerAck, State: connected }
+| LINECALLSTATE_CONNECTED			| onModifyCall	| PATCH		| /calls/{id}					| Outgoing call. { Op: answer, State: connected }
+| LINECALLSTATE_DISCONNECTED			| onModifyCall	| PATCH		| /calls/{id}					| Cleared localy. { Op: clearAck, State: disconnected, LocalClear: true }
+| LINECALLSTATE_DISCONNECTED			| onModifyCall	| PATCH		| /calls/{id}					| Cleared remotely. { Op: clear, State: disconnected, LocalClear: true }
+| lineHold succeeded (LINECALLSTATE_ONHOLD) 	| onModifyCall	| PATCH		| /calls/{id}					| { Op: holdAck, LocalHold: true }
+| lineHold failed 			| onModifyCall	| PATCH		| /calls/{id}					| { Op: holdRej }
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: hold, RemoteHold: true }
-| RETRIEVECALLENDED Success:true		| onModifyCall	| PATCH		| /calls/{id}					| { Op: retrieveAck, LocalHold: false }
-| RETRIEVECALLENDED Success:false		| onModifyCall	| PATCH		| /calls/{id}					| { Op: retrieveRej }
+| lineUnhold succeeded (LINECALLSTATE_CONNECTED)| onModifyCall	| PATCH		| /calls/{id}					| { Op: retrieveAck, LocalHold: false }
+| lineUnhold failed				| onModifyCall	| PATCH		| /calls/{id}					| { Op: retrieveRej }
 | -						| onModifyCall	| PATCH		| /calls/{id}					| { Op: retrieve, RemoteHold: false }
-| TRANSFERCALLENDED Success:true		| onModifyCall	| PATCH		| /calls/{id}					| { Op: transferAck }
-| TRANSFERCALLENDED Success:false		| onModifyCall	| PATCH		| /calls/{id}					| { Op: transferRej }
-| SINGLESTEPTRANSFERCALLENDED Success:true 	| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferAck }
-| SINGLESTEPTRANSFERCALLENDED Success:false	| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferRej }
+| lineCompleteTransfer succeeded		| onModifyCall	| PATCH		| /calls/{id}					| { Op: transferAck }
+| lineCompleteTransfer failed			| onModifyCall	| PATCH		| /calls/{id}					| { Op: transferRej }
+| lineBlindTransfer succeeded			| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferAck }
+| lineBlindTransfer failed			| onModifyCall	| PATCH		| /calls/{id}					| { Op: singleStepTransferRej }
 | UPDATE					| onModifyCall	| PATCH		| /calls/{id}					| { Op: transfer }
 | DTMF				 		| onModifyCall	| PATCH		| /calls/{id}/detectDigits/{digitId}		| { Digit: ... }
 | TONE				 		| onModifyCall	| PATCH		| /calls/{id}/detectTones/{toneId}		| { Tone: ... }
