@@ -68,7 +68,7 @@ In addition, some operations operate on sub-collection resources of the call:
 
 Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeechs).
 
-## Line Device Functions
+### Functions - Line Device
  Messages sent by the Client to NG Media Server.
 
 | Line Device Functions (TAPI)		| operationId			| Method 	| Path						| Remarks
@@ -221,25 +221,25 @@ MAKECALL is now a 2 step process:
 
 TRACE and STOPTRACE are now part of the /traces collection.
 
-## Phone Device Functions
+### Functions - Phone Device
  Messages sent by the Client to NG Media Server.
 
   ❌ Phone Device Functions are not supported (to route the audio of a call on the microphone and speaker of a PC, conference a WebRTC call instead)
 
-### Responses
+### Responses (TAPI Asynchronous Function Completion)
 Communications are based on messages exchanged over networks:
-* **Requests** from the Client can send messages to the network.
-* Messages received from the network can deliver **notifications** to the Client.
+* **Requests** from the Client (TAPI Functions) can send messages to the network.
+* Messages received from the network can deliver **notifications** (TAPI Callbacks) to the Client.
 
-Typically, a **request** does not need a **response**, because if the request is well-formed, the **response** should be 200 OK. And if the operation cannot complete (because a state changed in the meantime, like remote disconnected), then a **notification** should report the state change.
+Typically, a **request** (TAPI Function) does not need a **response** (TAPI Asynchronous Function Completion), because if the request is well-formed, the **response** should be 200 OK (TAPI succeeded). And if the operation cannot complete (because a state changed in the meantime, like remote disconnected), then a **notification** (TAPI Callback) should report the state change.
 
-One exception is **MAKECALL**:
+One exception is **MakeCall** (TAPI lineMakeCall):
 
-the MAKECALL **request** requires a **response**, because MAKECALL creates a new /call resource on the server, and the response is used to convey the id of the created resource back.
+the MakeCall **request** requires a **response**, because MakeCall creates a new /call resource on the server, and the response is used to convey the id of the created resource back.
 Also a **response** may be requested with other **requests** for debugging purposes, like in development, but it should not be needed in production.
 
 
-## Notifications
+## Notifications (TAPI Callbacks)
  Messages sent by NG Media Server to the Client.
 
 | Event (TAPI)					| operationId 	| Method 	| Path						| Remarks
