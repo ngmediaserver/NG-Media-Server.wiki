@@ -42,7 +42,7 @@ We are evaluating adding again TAPI support in NG Media Server 8.
   | - TAPI lineSendUserUserInfo	| ✅ supported (1). Similar (VOIP support only)
   | WAVE Driver        	        | ✅ supported (deprecating). We encourage to move on our new builtin extended Play and Record functions.
   | FAX  Support :      	|
-  | - Direct Fax       		| ❌ unsupported, but Planned back (or through other simple extension)
+  | - Direct Fax       		| ❌ unsupported, but Planned back (like as a v8.2 or through other simple extension)
   | - FSP       		| ❌ unsupported (may be deprecated)
   | NGMS SDK            	| ✅ supported (1). Note that comisdn_sdk.dll is now ngmedia_sdk.dll (since v5)
   | Other :                     |
@@ -58,7 +58,7 @@ this way the TAPI client can use:
 - old TAPI for all legacy TAPI Call Control (lineMakeCall, lineDrop, ...) and Media Control (lineMonitorDigits, lineGenerateTone, ...),
 - old WAVE for all legacy Speech Services (Media Stream access)
 - New RESTfull API to access new functionalities which are not accessible (or accessible with limited access) from TAPI
-  - In particular TAPI is based on a poor model for reporting detailed events to applications (except with 3 x 32 bits dwParams), whereas the UCS API enables to have notifications as rich as requests.
+  - In particular TAPI is based on a poor model for reporting detailed events to applications (except with 3 x 32 bits dwParams), whereas the UCS API enables to have notifications as detailed as requests.
   - ✅ Encrypted Call Recording
   - ✅ Multi Channel Call Recording (to have separate tracks of each participant)
   - ✅ Upcoming Play and Record files on a separate server (through HTTP Live Streaming)
