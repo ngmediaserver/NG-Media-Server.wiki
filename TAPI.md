@@ -13,7 +13,8 @@ Starting with version 6, NG Media Server made a major leap forward and became a 
 - builtin VoIP support.
 - builtin Unified Communications Server (UCS) API support.
 - dual Windows and Linux support.
-- independence from Microsoft changing plans, including from the risk to have TAPI or the WAVE API removed from new OS. 
+- independence from Microsoft changing plans and in particular from the risk to see TAPI or the WAVE API removed from next Windows versions. 
+
 TAPI support was scheduled, but the success of the new version 6 architecture powered by scalable RESTful Web Services modified the priorities.
 
 We are evaluating adding again TAPI support in NG Media Server 8.
