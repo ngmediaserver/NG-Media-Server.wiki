@@ -14,6 +14,8 @@ Welcome to the NG Media Server documentation.
 
 [[UCS API Upgrade Guide]]
 
+[[TAPI]]
+
 [[TAPI Migration Guide]]
 
 [[REST over WebSocket]]
