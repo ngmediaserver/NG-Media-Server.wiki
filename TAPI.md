@@ -9,12 +9,12 @@ TAPI is a Microsoft API which provides Computer Telephony Integration (CTI) on W
 
 Up to version 5, NG Media Server was designed as a fully featured first-party TAPI Service Provider (TSP). It was running in the context of the Microsoft TAPI service.
 
-Starting with version 6, NG Media Server made a major leap forward and became a standalone service, based on:
+Starting with version 6, NG Media Server made a major leap forward and became a standalone service, with:
 - builtin VoIP support.
 - builtin Unified Communications Server (UCS) API support.
 - dual Windows and Linux support.
-- free from Microsoft changing plans, including from the risk to have TAPI or the WAVE API removed from new OS. 
-TAPI support was scheduled, but the success of the new highly scalable architecture and RESTful API modified the priorities.
+- independence from Microsoft changing plans, including from the risk to have TAPI or the WAVE API removed from new OS. 
+TAPI support was scheduled, but the success of the new version 6 architecture powered by scalable RESTful Web Services modified the priorities.
 
 We are evaluating adding again TAPI support in NG Media Server 8.
 
