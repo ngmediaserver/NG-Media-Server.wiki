@@ -1,5 +1,7 @@
 # TAPI
 
+# !!! THIS DOCUMENT IS UNDER CONSTRUCTION !!!
+
 This document provides information about the NG Media Server support for the Telephony Application Programming Interface (TAPI).
 
 
