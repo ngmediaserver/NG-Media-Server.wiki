@@ -88,6 +88,7 @@ Most call sub-collection resources currently support having only a Single sub-it
 
 \* : DELETERECORD is supported starting with Release 6.1.1:
 * The {call_recordingId} holds the URL encoded filename. The "." character must be explicitly URL encoded (%2E).
+* DELETERECORD is a synchronous operation and may degrade the real time performances of NG Media Server. Use this command when there is no call activity on the server.
 
 With Release 6.1:
 * Workaround #1: use the Web Services API to perform DELETERECORD.
