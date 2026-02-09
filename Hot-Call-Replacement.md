@@ -10,3 +10,10 @@ This opaque identifier can be used on another NGMS server to initiate a replacem
 ## ReplacedId
 NGMS 8+ enables to replace an existing call leg owned by another NGMS 8+.
 To proceed, simply create a new outgoing call leg XXX-MakeCall-XXX and provide a ReplacedId parameter containing the opaque identifier reported by the ReplacementId of the call leg to be replaced.
+
+
+
+
+## Licensing
+
+Hot Call Replacement requires a HA (High Availability) licence.
