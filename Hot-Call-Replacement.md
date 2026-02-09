@@ -25,6 +25,7 @@ Both NGMS SHOULD have exactly the same configuration
 
 ## Compatibility
 The equipment in front of NGMS must support and enable the processing of SIP INVITE Replaces messages.
+All versions of NG Media Server and NG Media SBC support SIP INVITE Replaces messages. To enable the processing of SIP INVITE Replaces messages, in the SIP Trunk configuration, enable **Accept Replaces**.
 
 ## Other considerations
 The replaced call leg is expected to report XXX-connected-XXX within few milliseconds and to take over the audio stream.
