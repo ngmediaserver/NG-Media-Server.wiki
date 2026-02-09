@@ -1,3 +1,5 @@
+# !!! THIS DOCUMENT IS UNDER CONSTRUCTION !!!
+
 # Call Replacement
 call replacement enables a NGMS #2 to replace an existing call leg handled by another NGMS #1. This feature can typically be used for hot failover, like if a client application detected that a NGMS #1 server is no more responding. This features requires that the equipment in front of the NGMS enables the processing of SIP INVITE Replaces messages.
 
