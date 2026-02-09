@@ -8,7 +8,7 @@ Both NGMS instances should have the same Trunk configuration, because they both 
 
 ## ReplacementId
 NGMS 8+ reports a ReplacementId parameter on XXX-Ringing-XXX and XXX-Connected-XXX.
-This specific call identifier can be used on another NGMS server to initiate a replacement call leg.
+This identifier contains opaque call replacement information that can be used on another NGMS server to initiate a replacement call leg.
 
 ## ReplacedId
 NGMS 8+ enables to replace an existing call leg owned by another NGMS 8+.
