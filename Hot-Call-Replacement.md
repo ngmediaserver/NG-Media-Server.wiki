@@ -14,6 +14,25 @@ This identifier contains opaque call replacement information that can be used on
 NGMS 8+ enables to replace an existing call leg owned by another NGMS 8+.
 To proceed, simply create a new outgoing call leg XXX-MakeCall-XXX and provide a ReplacedId parameter containing the identifier reported by the ReplacementId of the call leg to be replaced.
 
+## Additional parameters
+In addition to providing the ReplacedId, the equipment initiating the replacing call leg should also provide the same XXX-FromUri-XXX and XXX-ToUri-XXX parameter (XXX-Pay-Attention-To-Direction:From/To-vs-Local/Remote-XXX) than the replaced call leg. Both NGMS SHOULD have exactly the same configuration. If they have exactly the same configuration, the sames XXX-TrunkId-XXX SHOULD also be indicated.
+
+## Call State
+The replaced call leg must be in the XXX-Connected-XXX state.
+
+## Trunk Configuration
+Both NGMS SHOULD have exactly the same configuration
+
+## Other considerations
+The replaced call leg is expected to report XXX-connected-XXX within few milliseconds and to take over the audio stream.
+Pay attention that only the basic call leg signaling and audio path are reconstructed.
+Additional high level processing previously in use must be restarted, like:
+- DTMF, Tone generation and detection
+- Conferencing
+- Recording
+- Playback
+- ...
+
 
 ## Licensing
 
