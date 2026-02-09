@@ -2,7 +2,7 @@
 
 # Hot Call Replacement
 
-call replacement enables a NGMS instance to create a new call leg replacing an existing call leg handled by another NGMS instance. This feature can typically be used for hot failover, like if a client application detected that a NGMS instance is no more responding. This features requires that the equipment in front of the NGMS enables the processing of SIP INVITE Replaces messages.
+call replacement enables a NGMS instance to create a new call leg replacing an existing call leg handled by another NGMS instance. This feature can typically be used for hot failover, like if a client application detected that a NGMS instance is no more responding. 
 
 Both NGMS instances should have the same Trunk configuration, because they both access the same equipment in front.
 
@@ -22,6 +22,9 @@ The replaced call leg must be in the XXX-Connected-XXX state.
 
 ## Trunk Configuration
 Both NGMS SHOULD have exactly the same configuration
+
+## Compatibility
+The equipment in front of NGMS must support and enable the processing of SIP INVITE Replaces messages.
 
 ## Other considerations
 The replaced call leg is expected to report XXX-connected-XXX within few milliseconds and to take over the audio stream.
