@@ -7,12 +7,12 @@ call replacement enables a NGMS instance to create a new call leg immediately re
 Both NGMS instances should have the same Trunk configuration, because they both access the same equipment in front.
 
 ## ReplacementId
-NGMS 8+ reports a ReplacementId parameter on XXX-Ringing-XXX and XXX-Connected-XXX.
-This identifier contains opaque call replacement information that can be used on another NGMS server to initiate a replacement call leg.
+NGMS 8+ reports a ReplacementId parameter. This identifier contains opaque call replacement information that can be used on another NGMS server to initiate a replacement call leg.
+The ReplacementId is reported on the connected state (on op answer or answerAck) [XXX-FUTURE??? and ringback state???-XXX].
+Once connected, the ReplacementId can change if the call was replaced by the opposite side (on op transfer).
 
 ## ReplacedId
-NGMS 8+ enables to replace an existing call leg owned by another NGMS 8+.
-To proceed, simply create a new outgoing call leg XXX-MakeCall-XXX and provide a ReplacedId parameter containing the identifier reported by the ReplacementId of the call leg to be replaced.
+To replace an existing call leg owned by another NGMS 8+, simply create a new outgoing call leg (send a MakeCall = POST /calls) and provide a ReplacedId parameter containing the identifier reported by the ReplacementId of the call leg to be replaced.
 
   &gt;&gt; Sample request to make a replacement call leg:
   ```javascript
@@ -23,20 +23,20 @@ To proceed, simply create a new outgoing call leg XXX-MakeCall-XXX and provide a
 In addition to providing the ReplacedId, the equipment initiating the replacing call leg should also provide the same XXX-FromUri-XXX and XXX-ToUri-XXX parameter (XXX-Pay-Attention-To-Direction:From/To-vs-Local/Remote-XXX) than the replaced call leg. Both NGMS SHOULD have exactly the same configuration. If they have exactly the same configuration, the sames XXX-TrunkId-XXX SHOULD also be indicated.
 
 ## Call State
-The replaced call leg must be in the XXX-Connected-XXX state.
+The replaced call leg must be in the connected state.
 
 ## Trunk Configuration
 Both NGMS SHOULD have exactly the same configuration
 
 ## Compatibility
 The equipment in front of NGMS must support and enable the processing of SIP Replaces headers.
-An equipment not supporting or enabling Replaces headers may process the replacement call leg as a new ordinary call leg
-All versions of NG Media Server and NG Media SBC support SIP Replaces headers. To enable the processing of SIP Replaces headers, in the SIP Trunk configuration, enable **Accept Replaces**.
+An equipment not supporting or enabling Replaces headers may process the replacement call leg as a new ordinary call leg.
+All versions of NG Media Server and NG Media SBC support SIP Replaces headers ; to enable the processing of SIP Replaces headers, in the SIP Trunk configuration, enable **Accept Replaces**.
 
 ## Other considerations
-The replaced call leg is expected to report XXX-connected-XXX within few milliseconds and to take over the audio stream.
+The replaced call leg is expected to report a connected state within few milliseconds and to take over the audio stream.
 Pay attention that only the basic call leg signaling and audio path are reconstructed.
-Additional high level processing previously in use must be restarted, like:
+Additional high level processing in force on the replaced call must be restarted (or resumed) on the replacing call, like:
 - DTMF, Tone generation and detection
 - Conferencing
 - Recording
