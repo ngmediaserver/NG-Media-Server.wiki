@@ -1,5 +1,3 @@
-# !!! THIS DOCUMENT IS UNDER CONSTRUCTION !!!
-
 # Hot Call Replacement
 
 call replacement enables a NGMS instance to create a new call leg immediately replacing an existing call leg handled by another NGMS instance. This feature can typically be used for hot failover, like if a client application detected that a NGMS instance is no more responding. 
@@ -8,7 +6,7 @@ Both NGMS instances should have the same Trunk configuration, because they both 
 
 ## ReplacementId
 NGMS 8+ reports a ReplacementId parameter. This identifier contains opaque call replacement information that can be used on another NGMS server to initiate a replacement call leg.
-The ReplacementId is reported on the connected state (on op answer or answerAck) [XXX-FUTURE??? and ringback state???-XXX].
+The ReplacementId is reported on the connected state (on op answer or answerAck). [note: in the future the delivered state may be supported].
 Once connected, the ReplacementId can change if the call was replaced by the opposite side (on op transfer).
 
   &gt;&gt; Sample notification of ReplacementId:
@@ -16,6 +14,8 @@ Once connected, the ReplacementId can change if the call was replaced by the opp
   { "method":"PATCH", "path":"/calls/-2", "body": { "Op":"answerAck", "State":"connected", "ReplacementId":"abcdef..."} }
   { "method":"PATCH", "path":"/calls/-6", "body": { "Op":"transfer", "RedirectedUri":"sip:3001@192.168.1.201", "RedirectedReason":"transfer", "ReplacementId":"zyxwvu..."}}
   ```
+
+As a general rule, simply pay attention to the ReplacementId that can be delivered on any new call (&gt;&gt; POST) or call update (&gt;&gt; PATCH).
 
 ## ReplacedId
 To replace an existing call leg owned by another NGMS 8+, simply create a new outgoing call leg (send a MakeCall = POST /calls) and provide a ReplacedId parameter containing the identifier reported by the ReplacementId of the call leg to be replaced.
