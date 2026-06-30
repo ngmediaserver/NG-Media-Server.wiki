@@ -9,13 +9,13 @@ NGMS 8+ reports a ReplacementId parameter. This identifier contains opaque call 
 The ReplacementId is reported on the connected state (on op answer or answerAck). [note: in the future the delivered state may be supported].
 Once connected, the ReplacementId can change if the call was replaced by the opposite side (on op transfer).
 
+As a general rule, simply pay attention to the ReplacementId that can be delivered on any new call (&gt;&gt; POST) or call update (&gt;&gt; PATCH).
+
   &gt;&gt; Sample notification of ReplacementId:
   ```javascript
   { "method":"PATCH", "path":"/calls/-2", "body": { "Op":"answerAck", "State":"connected", "ReplacementId":"abcdef..."} }
   { "method":"PATCH", "path":"/calls/-6", "body": { "Op":"transfer", "RedirectedUri":"sip:3001@192.168.1.201", "RedirectedReason":"transfer", "ReplacementId":"zyxwvu..."}}
   ```
-
-As a general rule, simply pay attention to the ReplacementId that can be delivered on any new call (&gt;&gt; POST) or call update (&gt;&gt; PATCH).
 
 ## ReplacedId
 To replace an existing call leg owned by another NGMS 8+, simply create a new outgoing call leg (send a MakeCall = POST /calls) and provide a ReplacedId parameter containing the identifier reported by the ReplacementId of the call leg to be replaced.
