@@ -6,8 +6,8 @@ Both NGMS instances should have the same Trunk configuration, because they both 
 
 ## ReplacementId
 NGMS 8+ reports a ReplacementId parameter. This identifier contains opaque call replacement information that can be used on another NGMS server to initiate a replacement call leg.
-The ReplacementId is reported on the connected state (on op answer or answerAck). [note: in the future the delivered state may be supported].
-Once connected, the ReplacementId can change if the call was replaced by the opposite side (on op transfer).
+The ReplacementId is reported on the connected state (on op answer or answerAck). [note: in the future the delivered state may be supported too].
+Once connected, the ReplacementId will change if the call gets replaced by the opposite side (on op transfer).
 
 As a generic rule, simply pay attention to the ReplacementId that can be set or updated on any message (whether on a new call ```<< POST``` or on a call update ```<< PATCH```).
 
