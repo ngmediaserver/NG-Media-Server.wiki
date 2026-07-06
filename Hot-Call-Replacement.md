@@ -1,6 +1,6 @@
 # Hot Call Replacement
 
-call replacement enables a NGMS instance to create a new call leg immediately replacing an existing call leg handled by another NGMS instance. This feature can typically be used for hot failover, like if a client application detected that a NGMS instance is no more responding. 
+call replacement enables a NGMS instance to create a call leg replacing a call leg handled by another NGMS instance. This feature can typically be used for hot failover, like if a client application detected that a NGMS instance is no more responding. 
 
 Both NGMS instances should have the same Trunk configuration, because they both access the same equipment in front.
 
