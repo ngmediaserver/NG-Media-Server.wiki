@@ -50,7 +50,9 @@ Additional high level processing in force on the replaced call must be restarted
 - ...
 
 ## Related features
-
+Solutions providing global Hot Call Replacement typically also rely on:
+- Q850 Cause Location: to detect if a disconnect request was sent by the remote user, or by an intermediate equipment. Once a call is established, if the disconnect request is sent by an intermediate equipment (in other words, not by the local user and not by the remote user), this indicates an abnormal call termination and hot call failover may be applied.
+- Call direction: as a guideline, to avoid call replacement collisions and to reuse the same routing strategies, hot call replacement should be initiated from the calling side to the called side.
 
 ## Licensing
 
