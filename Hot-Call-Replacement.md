@@ -53,7 +53,7 @@ Additional high level processing in force on the replaced call must be restarted
 ## Related features
 Solutions providing global Hot Call Replacement typically also rely on:
 - Q850 Cause Location: to detect if a disconnect request was sent by the remote user, or by an intermediate equipment. Once a call is established, if the disconnect request is sent by an intermediate equipment (in other words, not by the local user and not by the remote user), this indicates an abnormal call termination and hot call failover may be applied.
-- Call direction: as a guideline, to avoid call leg replacement collisions and to reuse the same routing strategies, Hot Call Replacement should be initiated from the calling side to the called side, so on the outgoing call leg. At least this is the strategy adopted internally between the NG Media components. For calls originating from third party SIP Trunk, the UCS based application should also initiate Hot Call Replacement on those incoming calls.
+- Call direction: as a guideline, to avoid call leg replacement collisions and to reuse the same routing strategies, Hot Call Replacement should be initiated from the calling side to the called side, so on the outgoing call leg. At least this is the strategy adopted internally between the NG Media components. For calls originating from third party SIP Trunk, the UCS based application should also initiate Hot Call Replacement on those incoming calls, because the UCS based application wants to select the NGMS on which to make the replacing call (⚠️⚠️⚠️ TODO; clarify this, see also what to do with inbound replacement call ?! this is not the strategy ...).
 
 ## Licensing
 
