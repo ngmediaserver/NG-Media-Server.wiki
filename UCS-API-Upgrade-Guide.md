@@ -21,10 +21,10 @@ In addition, some operations operate on sub-collection resources of the call:
   | /calls/{id}/detectTones		| No
   | /calls/{id}/generateDigits		| No
   | /calls/{id}/detectDigits		| No
-  | /calls/{id}/synthesizeSpeechs	| (No)
-  | /calls/{id}/recognizeSpeechs	| No
+  | /calls/{id}/synthesizeSpeeches	| (No)
+  | /calls/{id}/recognizeSpeeches	| No
 
-Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeechs).
+Most call sub-collection resources currently support having only a Single sub-item (0 or 1 more precisely); in this case, if 1 sub-item already exists, creating a new sub-item will delete the currently existing one before adding the newly created one. This Single sub-item support may evolve to Multiple sub-items support in the future (especially with generateTones, generateDigits, synthesizeSpeeches).
 
 ## Requests
  Messages sent by the Client to NG Media Server.
@@ -76,13 +76,13 @@ Most call sub-collection resources currently support having only a Single sub-it
 | RECOGNIZETONE				| StartCallDetectTone		| POST		| /calls/{id}/detectTones			|
 | - 				 	| GetCallDetectTone		| GET		| /calls/{id}/detectTones/{toneId}		|
 | STOPRECOGNIZETONE			| StopCallDetectTone		| POST		| /calls/{id}/detectToneStop			|
-| - 				 	| GetCallSynthesizeSpeechs	| GET		| /calls/{id}/synthesizeSpeechs			|
-| SPEAK			 		| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechs			|
-| - 				 	| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeechs/{speechId}	|	
+| - 				 	| GetCallSynthesizeSpeeches	| GET		| /calls/{id}/synthesizeSpeeches		|
+| SPEAK			 		| StartCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeeches		|
+| - 				 	| GetCallSynthesizeSpeech	| GET		| /calls/{id}/synthesizeSpeeches/{speechId}	|	
 | STOPSPEAK				| StopCallSynthesizeSpeech	| POST		| /calls/{id}/synthesizeSpeechStop		|
-| - 				 	| GetCallRecognizeSpeechs	| GET		| /calls/{id}/recognizeSpeechs			|
-| RECOGNIZE				| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechs			|
-| - 				 	| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeechs/{speechId}	|
+| - 				 	| GetCallRecognizeSpeeches	| GET		| /calls/{id}/recognizeSpeeches			|
+| RECOGNIZE				| StartCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeeches			|
+| - 				 	| GetCallRecognizeSpeech	| GET		| /calls/{id}/recognizeSpeeches/{speechId}	|
 | STOPRECOGNIZE				| StopCallRecognizeSpeech	| POST		| /calls/{id}/recognizeSpeechStop		|
 | KEEPALIVE \*\*			| -				| -		| -						|
 
@@ -160,8 +160,8 @@ Also a **response** may be requested with other **requests** for debugging purpo
 | - 				 		| onCompleteCallDetectTone	| DELETE	| /calls/{id}/detectTones/{toneId}		| { Success: ..., Comment: ... }
 | - 				 		| ~~onCompleteCallGenerateDigit \*~~	| ~~DELETE~~	| ~~/calls/{id}/generateDigits/{digitId}~~		| ~~Not yet implemented in 6.1. { State: completed, Success: ..., Comment: ... }~~
 | - 				 		| onCompleteCallDetectDigit	| DELETE	| /calls/{id}/detectDigits/{digitId}		| { Success: ..., Comment: ... }
-| SPEAKENDED			 		| onCompleteCallSynthesizeSpeech| DELETE	| /calls/{id}/synthesizeSpeechs/{speechId}	| { State: completed, Success: ..., Comment: ... }
-| RECOGNIZEENDED		 		| onCompleteCallRecognizeSpeech	| DELETE	| /calls/{id}/recognizeSpeechs/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ... }
+| SPEAKENDED			 		| onCompleteCallSynthesizeSpeech| DELETE	| /calls/{id}/synthesizeSpeeches/{speechId}	| { State: completed, Success: ..., Comment: ... }
+| RECOGNIZEENDED		 		| onCompleteCallRecognizeSpeech	| DELETE	| /calls/{id}/recognizeSpeeches/{speechId}	| { State: completed, Success: ..., Choice: ..., Confidence: ..., Instance: ..., Input: ..., Content: ..., Comment: ... }
 
 \* : The onCompleteCallGenerateDigit is not yet implemented in 6.1.
 
@@ -198,7 +198,7 @@ Exceptions:
   ```javascript
   { "method":"POST", "path":"/calls", "body":{"ToUri":"callto:2005", "CallId":"myAppGeneratedCallId"} }
   ```
-* An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
+* An optional `id` parameter can be provided in playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeeches, recognizeSpeeches. When not provided, the server will allocate a unique negative number. If the `id` is provided, it must be unique for the resource of that call and it must not be a negative number.
 * The `Key` parameter (in DTMF notification) was renamed into `Digit`.
 * The `Tone` parameter (in SENDTONE request) accepts tone names in addition to tone frequency (in hertz).
   | Tone names
@@ -238,7 +238,7 @@ Exceptions:
   ```javascript
   { "method":"POST", "path":"/calls/1/conferenceRemove", "body":{"Participants":[{"id":"-1"}, {"id":"-2"}]} }
   ```
-* An optional `State` parameter can be reported on notifications with playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeechs, recognizeSpeechs resources. When not provided, the default assumed value is completed. When completed, this indicates that the operation on the resource is now finished. In future versions other State value may be reported to notify of progress on the resource (like a PATCH may be received with a state indicating queued, started). When the State value is not understood, the other parameters may be ignored.
+* An optional `State` parameter can be reported on notifications with playMedias, recordMedias, generateTones, detectTones, generateDigits, detectDigits, synthesizeSpeeches, recognizeSpeeches resources. When not provided, the default assumed value is completed. When completed, this indicates that the operation on the resource is now finished. In future versions other State value may be reported to notify of progress on the resource (like a PATCH may be received with a state indicating queued, started). When the State value is not understood, the other parameters may be ignored.
 * ToDo: --- Listen/Subscribe for digits and Digit(DTMF) event : is it part of the call ?!
 * ToDo: --- Listen/Subscribe for calls and other events
 
